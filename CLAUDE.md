@@ -52,7 +52,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.62**, cache buster **?v=56**
+- Huidige versie: **v1.63**, cache buster **?v=57**
 
 ### Build & deploy
 
@@ -127,7 +127,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.62)
+## Huidige staat (v1.63)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -168,7 +168,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | `fill-in-blank-mc` | Zin met gat, kies het juiste woord (4 opties) |
 | `fill-in-blank-type` | Zin met gat, typ het ontbrekende woord |
 | `matching` | Koppel 4 Italiaanse woorden aan hun Nederlandse vertaling |
-| `find-error` | Fout zoeken: Italiaanse zin met één fout woord, tik op het foute woord (v1.42) |
+| `find-error` | Fout zoeken: zin met één fout woord, tik op het foute woord (v1.42). Toont sinds v1.63 de Nederlandse vertaling van de bedoelde zin (`exNl`) — zonder die hint is een afleider uit dezelfde categorie (bijv. een ander getal) niet te herkennen; TTS spreekt de getoonde (foute) zin |
 | `sentence-dictation` | Zinsdictee: TTS spreekt een hele zin uit, typ de zin (Levenshtein-tolerantie per woord); zonder TTS fallback naar word-order (v1.42) |
 | `category-sort` | Categorie sorteren: 6 woorden (2 categorieën × 3) aan de juiste categorie toewijzen (v1.42) |
 | `conjugation` | Vervoegen: infinitief + persoon + tijd, kies (MC) of typ de vorm; bij fout het volledige schema (v1.45) |
@@ -254,6 +254,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.63 | Fout zoeken: audio werkte nooit (`errorSentence` was niet gedefinieerd), NL-vertaling als hint, luidsprekerknop gestyled; zinsdictee: Controleer-knop had klasse zonder CSS; iOS-stemkeuze slaat nieuwigheidsstemmen over |
 | v1.62 | Android-geluid: audio.js herschreven (cancel/speak-race, geen retry na interrupted, lazy stemkeuze, melding bij ontbrekende taal); module-imports gelijkgetrokken (één instantie per module); SW `ignoreSearch` |
 | v1.61 | iPhone: onderkant viel buiten beeld — opgeslagen maximumhoogte (v1.54) verwijderd, hoogte volgt live meting; 30 px nav-padding in iOS-app |
 | v1.60 | Sprint 15: Spaans B1 blok 3 — 60 lessen (241–300), 480 woorden, 6 leesteksten; Spaans compleet (300 lessen, 2402 woorden) |
@@ -361,3 +362,4 @@ Tot B2 = circa **600–800 uur** totale studie.
 7. **Commit-formaat**: `vX.XX — Korte beschrijving van wat er veranderd is`
 8. **Changelog**: voeg bij elke release bovenaan `www/data/changelog.json` een entry toe in gebruikerstaal (geen technische termen); de build controleert dat de versie overeenkomt
 9. **Module-imports**: elke module moet overal met **hetzelfde** `?v=N` worden geïmporteerd (app.js, exercises.js, srs.js, …). Verschillende versienummers geven twee module-instanties met eigen state — zo bereikten de stemkeuze en de TTS-snelheid de oefeningen nooit (ontdekt in v1.62). Bij een wijziging: het nummer in álle importerende bestanden ophogen. De productie-build bundelt alles en heeft hier geen last van, GitHub Pages serveert losse modules wél
+10. **Rooktest na wijzigingen in exercises.js**: er is geen linter; een niet-bestaande variabele in een klik- of timer-handler geeft geen zichtbare fout (zo was de audio van fout zoeken stuk van v1.42 t/m v1.62). Render daarom na een wijziging elk oefentype in de browser, klik de knoppen en lees `window.onerror`. Controleer ook dat elke nieuwe CSS-klasse in de markup echt in index.html bestaat

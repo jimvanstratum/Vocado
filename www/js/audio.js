@@ -28,7 +28,10 @@ function findVoice() {
   const voices = window.speechSynthesis.getVoices() || [];
   const exact = voices.filter(v => norm(v.lang) === code.toLowerCase());
   const same  = voices.filter(v => norm(v.lang).startsWith(short));
-  voice = exact.find(v => !/compact/i.test(v.name)) || exact[0] || same.find(v => v.localService) || same[0] || null;
+  // iOS biedt per taal ook nieuwigheidsstemmen (Eddy, Flo, Grandma, …): die klinken robotachtig, dus alleen als laatste keus
+  const odd = v => /compact|^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name);
+  voice = exact.find(v => !odd(v)) || same.find(v => !odd(v) && v.localService) || same.find(v => !odd(v))
+       || exact[0] || same[0] || null;
   voiceLang = code;
   return !!voice;
 }

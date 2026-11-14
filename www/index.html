@@ -588,12 +588,16 @@
     .fe-chip.correct { border-color: var(--red) !important; background: rgba(255,59,48,0.12) !important; color: var(--red) !important; }
     .fe-chip.wrong   { border-color: var(--red) !important; background: rgba(255,59,48,0.10) !important; animation: shake 0.4s; }
     .fe-chip.highlight { border-color: var(--green) !important; background: rgba(0,200,81,0.12) !important; color: var(--green) !important; }
-    .fe-tts-btn { display: block; margin: 0 auto 4px; background: none; border: none; font-size: 22px; cursor: pointer; padding: 4px 12px; }
+    .fe-tts-btn { display: block; margin: 0 auto 4px; background: var(--surface); border: 2px solid var(--border); border-radius: 12px; font-size: 20px; cursor: pointer; padding: 8px 18px; transition: all 0.15s; }
+    .fe-tts-btn:active { transform: scale(0.94); }
+    /* v1.63: Nederlandse vertaling van de bedoelde zin — zonder die hint is het foute woord niet te vinden */
+    .fe-nl { font-size: 17px; font-style: italic; color: var(--text); text-align: center; padding: 0 20px 14px; line-height: 1.4; }
 
     /* ── ZINSDICTEE (sentence-dictation) ────────────────────────────────── */
     .sd-play-btn { display: block; margin: 0 auto 16px; background: var(--surface); border: 2px solid var(--border); color: var(--text); border-radius: 14px; padding: 14px 28px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
     .sd-play-btn:active { transform: scale(0.96); }
     .sd-hint { font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 12px; }
+    .sd-check-btn { margin-top: 0; margin-bottom: 12px; }
 
     /* ── CATEGORIE SORTEREN (category-sort) ─────────────────────────────── */
     .cs-pool { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 16px; justify-content: center; min-height: 52px; }
@@ -1121,7 +1125,7 @@
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.62 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.63 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1294,7 +1298,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=56';
+  import './js/app.js?v=57';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {

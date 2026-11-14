@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.63",
+    "date": "2026-11-14",
+    "title": "Fout zoeken en zinsdictee verbeterd",
+    "items": [
+      "Bij 'Tik op het foute woord' speelde het geluid nooit af. Dat werkt nu, en het luidsprekertje is een duidelijke knop geworden.",
+      "Dezelfde oefening toont nu de Nederlandse vertaling van de bedoelde zin, zodat je kunt zien welk woord niet klopt.",
+      "De knop 'Controleer' bij het zinsdictee had geen opmaak; die ziet er nu uit als de andere knoppen.",
+      "Op iPhone kiest de app niet langer een robotachtige stem als er een gewone stem beschikbaar is."
+    ]
+  },
+  {
     "version": "1.62",
     "date": "2026-10-04",
     "title": "Geluid op Android hersteld",

@@ -4,7 +4,7 @@
  * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro
  */
 
-import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=18';
+import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=19';
 import { updateWordState, qualityFromResult } from './srs.js?v=20';
 import { recordAnswer } from './progress.js?v=19';
 import { getLang } from './lang.js?v=2';
@@ -507,12 +507,14 @@ export function renderFindError(exercise, container, allWords, onComplete) {
   const errorTokens = [...tokens];
   errorTokens[targetIdx] = errorWord;
   const wrongIdx = targetIdx;
+  const errorSentence = errorTokens.join(' ');   // v1.63: ontbrak, waardoor de audio hier nooit afspeelde
 
   let answered = false;
 
   container.innerHTML = `
     <div class="ex-label">Tik op het foute woord</div>
-    ${hasTTS ? `<button class="fe-tts-btn" id="fe-tts">🔊</button>` : ''}
+    ${word.exNl ? `<div class="fe-nl">${word.exNl}</div>` : ''}
+    ${hasTTS ? `<button class="fe-tts-btn" id="fe-tts" aria-label="Speel zin af">🔊</button>` : ''}
     <div class="fe-sentence" id="fe-sentence">
       ${errorTokens.map((t, i) => `<button class="fe-chip" data-idx="${i}">${t}</button>`).join('')}
     </div>
@@ -576,7 +578,7 @@ export function renderSentenceDictation(exercise, container, onComplete) {
     <div class="type-input-wrap">
       <input class="type-input" id="sd-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ de ${getLang().adj} zin...">
     </div>
-    <button class="type-check-btn" id="sd-check">Controleer</button>
+    <button class="ex-next-btn sd-check-btn" id="sd-check">Controleer</button>
     <div class="type-feedback" id="sd-feedback"></div>
     <button class="ex-next-btn" id="ex-next" style="display:none">Volgende →</button>
   `;
@@ -594,6 +596,7 @@ export function renderSentenceDictation(exercise, container, onComplete) {
     answered = true;
     input.disabled = true;
     checkBtn.disabled = true;
+    checkBtn.style.display = 'none';   // 'Volgende' neemt de plek over
 
     const result = checkSentenceAnswer(input.value.trim(), word.ex);
     const isCorrect = result === 'correct';
