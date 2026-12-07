@@ -94,7 +94,7 @@ print(f'    ✓ changelog bijgewerkt voor v{_ui_version}')
 print('📦  JavaScript bundelen...')
 
 # Volgorde is belangrijk: afhankelijkheden eerst
-MODULE_ORDER = ['lang.js', 'idmap.js', 'srs.js', 'progress.js', 'settings.js', 'audio.js', 'mascot.js', 'conjugation_es.js', 'conjugation_en.js', 'exercises.js', 'app.js']
+MODULE_ORDER = ['lang.js', 'idmap.js', 'srs.js', 'progress.js', 'settings.js', 'audio.js', 'fx.js', 'mascot.js', 'conjugation_es.js', 'conjugation_en.js', 'exercises.js', 'app.js']
 parts = []
 
 for fname in MODULE_ORDER:

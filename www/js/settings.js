@@ -11,7 +11,13 @@ const SETTINGS_DEFAULTS = {
   ttsRate:        1.0,   // TTS spreeksnelheid (0.7 = langzaam, 1.0 = normaal, 1.3 = snel)
   placementDone:  false, // plaatsingstoets al afgerond?
   theme:          'auto', // 'auto' | 'light' | 'dark'
-  playful:        true    // v1.64: speelse modus (mascotte, animaties, plaatjes); uit te zetten in Instellingen
+  playful:        true,   // v1.64: speelse modus (mascotte, animaties, plaatjes); uit te zetten in Instellingen
+  sounds:         true,   // v1.65: geluidseffecten (goed/fout, reeks, les afgerond)
+  haptics:        true,   // v1.65: trillingen bij antwoorden
+  name:           '',     // v1.65: voornaam van de gebruiker (komt terug in begroeting en feedback)
+  ttsGender:      'auto', // v1.65: voorkeur stem 'auto' | 'f' | 'm'
+  ttsVoices:      {},     // v1.65: zelf gekozen toestelstem per taal { it: voiceURI, … }
+  ttsStudio:      true    // v1.65: opgenomen studiostem gebruiken als die voor de taal beschikbaar is
 };
 
 export function getSettings() {
@@ -39,3 +45,10 @@ export function migrateSettingsV10() {
 // v1.48: plaatsingstoets per taal (Italiaans houdt de oude sleutel 'placementDone')
 export function isPlacementDone()  { return !!getSettings()[getLang().keys.placement]; }
 export function markPlacementDone(){ saveSettings({ [getLang().keys.placement]: true }); }
+
+// v1.65: naam van de gebruiker. Wordt in HTML gezet, dus bij het opslaan ontdaan van tekens die opmaak kunnen breken.
+export function cleanName(raw) {
+  return String(raw || '').replace(/[<>&"'`\\\/{}\[\]\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20).trim();
+}
+export function getName() { return cleanName(getSettings().name); }
+export function setName(raw) { return saveSettings({ name: cleanName(raw), nameAsked: true }).name; }

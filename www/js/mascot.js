@@ -11,7 +11,7 @@
  * de aanroepers tonen de gewone weergave.
  */
 
-import { getSettings, saveSettings } from './settings.js?v=19';
+import { getSettings, saveSettings, getName } from './settings.js?v=20';
 
 // Alles zit in één afgesloten blok: de productie-build (build.py) plakt alle modules in één bestand,
 // en daar mogen hulpnamen als P, C of split niet botsen met die van andere modules.
@@ -82,13 +82,25 @@ const Mascot = (() => {
     oops:   () => eyePair(eyeOpen('l'), eyeOpen('r')) + mouthWavy + sweat,
     hmm:    () => eyePair(eyeOpen('l'), eyeOpen('r')) + mouthSmall,
     brave:  () => eyePair(eyeOpen('l'), eyeOpen('r')) + brows + mouthSmile,
+    // v1.65: zes extra gezichten
+    laugh:  () => eyePair(eyeArc(EYE_L), eyeArc(EYE_R)) + mouthGrin + blush +
+                  `<path fill="${C.blue}" d="M420 300q-16 20 -6 32q14 8 20 -8zM608 300q16 20 6 32q-14 8 -20 -8z"/>`,
+    smirk:  () => eyePair(eyeOpen('l'), eyeOpen('r')) + `<path ${LINE} d="M544 256l44 -10"/><path ${LINE} d="M490 344Q520 364 546 334"/>`,
+    dizzy:  () => eyePair(`<path ${LINE} d="M442 286l36 36M478 286l-36 36"/>`, `<path ${LINE} d="M550 286l36 36M586 286l-36 36"/>`) + mouthWavy,
+    shock:  () => eyePair(`<g transform="translate(${EYE_L.x} ${EYE_L.y}) scale(1.42) translate(${-EYE_L.x} ${-EYE_L.y})">${eyeOpen('l')}</g>`,
+                          `<g transform="translate(${EYE_R.x} ${EYE_R.y}) scale(1.42) translate(${-EYE_R.x} ${-EYE_R.y})">${eyeOpen('r')}</g>`) +
+                  `<g transform="translate(513 354) scale(1.3) translate(-513 -352)">${mouthO}</g>`,
+    proud:  () => eyePair(eyeArc(EYE_L), eyeArc(EYE_R)) + mouthSmile + blush,
+    think:  () => eyePair(eyeOpen('l'), eyeOpen('r')) + `<path ${LINE} d="M440 262l40 -6"/>` + mouthSmall +
+                  `<text class="mas-zzz" x="640" y="214" font-size="96" font-weight="800" fill="${C.dark}" font-family="inherit">?</text>`,
     sleep:  () => eyePair(eyeArc(EYE_L, false), eyeArc(EYE_R, false)) + mouthSmall +
                   `<text class="mas-zzz" x="640" y="210" font-size="72" font-weight="800" fill="${C.dark}" font-family="inherit">z</text>` +
                   `<text class="mas-zzz mas-zzz2" x="690" y="150" font-size="54" font-weight="800" fill="${C.dark}" font-family="inherit">z</text>`,
   };
 
   // ── Accessoires ──────────────────────────────────────────────────────────────
-  // Hoeden zitten op de kruin (± y 170), handdingen bewegen mee met de rechterarm.
+  // Hoeden zitten op de kruin (± y 170), handdingen bewegen mee met de arm. v1.65: 11 erbij (24 in totaal).
+  const PURPLE = '#7A5BB5', DARKGLASS = '#20262B';
   const HATS = {
     party: `<g transform="rotate(-9 512 190)"><path fill="${C.red}" ${ACC} d="M436 196L512 -16L588 196Z"/>
             <path fill="none" stroke="${C.gold}" stroke-width="13" stroke-linecap="round" d="M471 110l66 -22M455 158l102 -34"/>
@@ -101,16 +113,34 @@ const Mascot = (() => {
     beanie:`<path fill="${C.red}" ${ACC} d="M424 190c0 -116 176 -116 176 0z"/><path fill="${C.white}" ${ACC} d="M414 178h196a12 12 0 0 1 0 30h-196a12 12 0 0 1 0 -30z"/><circle cx="512" cy="96" r="24" fill="${C.white}" ${ACC}/>`,
     tophat:`<path fill="${C.navy}" ${ACC} d="M448 180v-136a10 10 0 0 1 10 -10h108a10 10 0 0 1 10 10v136z"/><path fill="${C.red}" d="M453 140h118v32h-118z"/>
             <path fill="${C.navy}" ${ACC} d="M396 174h232a12 12 0 0 1 0 28h-232a12 12 0 0 1 0 -28z"/>`,
+    cowboy:`<path fill="${C.pitLight}" ${ACC} d="M350 196q20 -34 76 -22q10 -110 86 -92q76 -18 86 92q56 -12 76 22q-162 34 -324 0z"/>
+            <path fill="${C.pitShade}" d="M430 150q82 18 164 0v20q-82 18 -164 0z"/>`,
+    pirate:`<path fill="${DARKGLASS}" ${ACC} d="M376 200q30 -150 136 -128q106 -22 136 128q-136 -44 -272 0z"/>
+            <circle cx="512" cy="132" r="19" fill="${C.white}"/><path fill="none" stroke="${C.white}" stroke-width="9" stroke-linecap="round" d="M478 164l68 22M546 164l-68 22"/>`,
+    wizard:`<path fill="${PURPLE}" ${ACC} d="M432 196Q470 60 560 -60Q566 60 596 196Z"/><path fill="${PURPLE}" ${ACC} d="M388 184h252a12 12 0 0 1 0 28h-252a12 12 0 0 1 0 -28z"/>
+            <polygon fill="${C.gold}" points="${starPts(520, 110, 22, 10)}"/><polygon fill="${C.gold}" points="${starPts(548, 20, 13, 6)}"/><circle cx="486" cy="158" r="7" fill="${C.gold}"/>`,
+  };
+  // Onder de ogen (masker) en over het gezicht (brillen, snor)
+  const UNDERFACE = {
+    mask: `<path fill="${C.red}" ${ACC} d="M402 280q111 -34 222 0q10 30 0 52q-56 20 -111 -6q-55 26 -111 6q-10 -22 0 -52z"/>`,
   };
   const FACEWEAR = {
-    shades: `<path fill="#20262B" ${ACC} d="M420 280h78a10 10 0 0 1 10 10v20a28 28 0 0 1 -28 28h-42a28 28 0 0 1 -28 -28v-20a10 10 0 0 1 10 -10zM530 280h78a10 10 0 0 1 10 10v20a28 28 0 0 1 -28 28h-42a28 28 0 0 1 -28 -28v-20a10 10 0 0 1 10 -10z"/>
+    shades: `<path fill="${DARKGLASS}" ${ACC} d="M420 280h78a10 10 0 0 1 10 10v20a28 28 0 0 1 -28 28h-42a28 28 0 0 1 -28 -28v-20a10 10 0 0 1 10 -10zM530 280h78a10 10 0 0 1 10 10v20a28 28 0 0 1 -28 28h-42a28 28 0 0 1 -28 -28v-20a10 10 0 0 1 10 -10z"/>
              <path fill="none" stroke="${C.dark}" stroke-width="10" d="M506 292h28"/><path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55" d="M436 296l16 -8M546 296l16 -8"/>`,
+    glasses: `<circle cx="${EYE_L.x}" cy="${EYE_L.y}" r="36" fill="#fff" fill-opacity=".28" ${ACC}/><circle cx="${EYE_R.x}" cy="${EYE_R.y}" r="36" fill="#fff" fill-opacity=".28" ${ACC}/>
+             <path fill="none" stroke="${C.dark}" stroke-width="10" stroke-linecap="round" d="M496 300q18 -12 36 0M424 296l-28 -10M604 296l28 -10"/>`,
+    moustache: `<path fill="${C.pitShade}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round" d="M513 330c-12 -18 -44 -12 -62 8c22 10 46 8 62 -4c16 12 40 14 62 4c-18 -20 -50 -26 -62 -8z"/>`,
     headphones: `<path fill="none" stroke="${C.dark}" stroke-width="20" stroke-linecap="round" d="M352 300C352 40 672 40 672 300"/>
              <path fill="${C.red}" ${ACC} d="M326 262h34a12 12 0 0 1 12 12v76a12 12 0 0 1 -12 12h-34a12 12 0 0 1 -12 -12v-76a12 12 0 0 1 12 -12zM664 262h34a12 12 0 0 1 12 12v76a12 12 0 0 1 -12 12h-34a12 12 0 0 1 -12 -12v-76a12 12 0 0 1 12 -12z"/>`,
   };
   const BACK = {
     cape: `<path class="mas-cape" fill="${C.red}" ${ACC} d="M392 318C330 470 290 600 268 742q62 -34 122 0q62 -34 122 0q62 -34 122 0q62 -34 122 0C734 600 694 470 632 318Z"/>`,
   };
+  // Vóór op het lijf
+  const FRONT = {
+    bowtie: `<path fill="${C.red}" ${ACC} d="M513 396L462 368V424ZM513 396L564 368V424Z"/><circle cx="513" cy="396" r="12" fill="${C.red}" ${ACC}/>`,
+  };
+  const pompom = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="46" fill="${C.gold}" ${ACC}/><path fill="none" stroke="${C.red}" stroke-width="9" stroke-linecap="round" d="M${cx - 22} ${cy - 14}l16 14M${cx + 20} ${cy - 18}l-12 18M${cx - 6} ${cy + 26}l8 -20M${cx + 26} ${cy + 16}l-18 -8"/>`;
   const HAND = {
     balloon: `<path fill="none" stroke="${C.dark}" stroke-width="7" stroke-linecap="round" d="M812 332C840 280 800 230 846 168"/>
               <ellipse cx="852" cy="92" rx="64" ry="76" fill="${C.red}" ${ACC}/><path fill="${C.red}" ${ACC} d="M840 166h24l-12 -16z"/><path fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".6" d="M822 66q8 -26 30 -34"/>`,
@@ -119,10 +149,16 @@ const Mascot = (() => {
     flag:    `<path fill="none" stroke="${C.dark}" stroke-width="12" stroke-linecap="round" d="M812 346V132"/><path fill="${C.red}" ${ACC} d="M812 136L912 172L812 208Z"/><polygon fill="${C.gold}" points="${starPts(842, 172, 15, 7)}"/>`,
     wand:    `<path fill="none" stroke="${C.dark}" stroke-width="13" stroke-linecap="round" d="M810 344L852 196"/><polygon fill="${C.gold}" ${ACC} points="${starPts(858, 168, 44, 19)}"/>
               <path class="mas-twinkle" fill="none" stroke="${C.gold}" stroke-width="9" stroke-linecap="round" d="M918 108l18 -18M932 176h26M790 104l-16 -18"/>`,
+    flower:  `<path fill="none" stroke="${C.dark}" stroke-width="11" stroke-linecap="round" d="M812 344Q820 280 838 222"/>
+              ${[0, 72, 144, 216, 288].map(a => `<circle cx="${(838 + 30 * Math.cos(a * Math.PI / 180)).toFixed(0)}" cy="${(196 + 30 * Math.sin(a * Math.PI / 180)).toFixed(0)}" r="20" fill="${C.pink}" ${ACC}/>`).join('')}<circle cx="838" cy="196" r="17" fill="${C.gold}" ${ACC}/>`,
+    icecream:`<path fill="${C.pitLight}" ${ACC} d="M782 262h64l-32 84z"/><circle cx="814" cy="238" r="38" fill="${C.pink}" ${ACC}/><circle cx="814" cy="190" r="30" fill="${C.white}" ${ACC}/><circle cx="814" cy="156" r="10" fill="${C.red}"/>`,
+    mic:     `<path fill="none" stroke="${C.dark}" stroke-width="17" stroke-linecap="round" d="M812 344L838 262"/><circle cx="846" cy="236" r="30" fill="#AEB8B0" ${ACC}/><path fill="none" stroke="${C.dark}" stroke-width="6" d="M826 226h40M830 244h34"/>`,
+    pompoms: pompom(812, 318),
   };
+  const HAND_L = { pompoms: pompom(214, 318) };
 
   const MOODS = Object.keys(FACES);
-  const ACCESSORIES = [...Object.keys(HATS), ...Object.keys(FACEWEAR), ...Object.keys(BACK), ...Object.keys(HAND)];
+  const ACCESSORIES = [...new Set([HATS, UNDERFACE, FACEWEAR, BACK, FRONT, HAND].flatMap(m => Object.keys(m)))];
 
   /**
    * Bouw de mascotte als inline SVG.
@@ -145,10 +181,10 @@ const Mascot = (() => {
     const inner =
       pick(BACK) +
       piv('mas-leg mas-leg-l', 438, 722, limb(P.legL)) + piv('mas-leg mas-leg-r', 608, 718, limb(P.legR)) +
-      piv('mas-arm mas-arm-l', 294, 452, limb(P.armL)) +
+      piv('mas-arm mas-arm-l', 294, 452, limb(P.armL) + pick(HAND_L)) +
       piv('mas-arm mas-arm-r', 734, 452, limb(P.armR) + pick(HAND)) +
-      `<g class="mas-body">${body}</g>` +
-      piv('mas-face', 513, 330, face + pick(FACEWEAR)) +
+      `<g class="mas-body">${body}${pick(FRONT)}</g>` +
+      piv('mas-face', 513, 330, pick(UNDERFACE) + face + pick(FACEWEAR)) +
       piv('mas-hat', 512, 190, pick(HATS));
     const h = Math.round(size * 940 / 790);
     return `<svg class="mas mas-a-${anim} ${cls}" width="${size}" height="${h}" viewBox="120 -90 790 940" aria-hidden="true" focusable="false">` +
@@ -229,51 +265,106 @@ const Mascot = (() => {
     }
   }
 
-  // ── Reacties tijdens de les ──────────────────────────────────────────────────
-  const PRAISE = ['Goed zo!', 'Top!', 'Lekker bezig!', 'Knap hoor!', 'Guac-tastisch!', 'Avo-geweldig!', 'Pit-tig goed!', 'Helemaal goed!', 'Wauw!',
-                  'Yes!', 'Jij kunt het!', 'Zo doe je dat!', 'Kei-goed!', 'Super!', 'Rijp voor meer!', 'Bam, raak!', 'Wat een held!', 'Smullen!'];
-  const COMFORT = ['Bijna!', 'Geeft niks!', 'Oeps, volgende keer!', 'Fouten maken mag!', 'Kop op!', 'Daar leer je van!', 'Nog even oefenen!', 'Je komt er wel!', 'Rustig aan, komt goed!'];
+  // ── Teksten (v1.65: ruim drie keer zoveel, en met je naam) ───────────────────
+  // Regels met {naam} doen alleen mee als er een naam is ingesteld; {n} is het aantal op rij.
+  const withName = (list) => { const n = getName(); return n ? list : list.filter(t => !t.includes('{naam}')); };
+  const fill = (t, extra = {}) => t.replace('{naam}', getName()).replace('{n}', extra.n ?? '');
+  /** Kies een verse regel uit `list` (nooit één van de laatste `avoid`) en vul de naam in. */
+  const say = (key, list, avoid = 8, extra) => fill(pickFresh(key + (getName() ? ':n' : ''), withName(list), avoid), extra);
+
+  const PRAISE = [
+    'Goed zo!', 'Top!', 'Lekker bezig!', 'Knap hoor!', 'Guac-tastisch!', 'Avo-geweldig!', 'Pit-tig goed!', 'Helemaal goed!', 'Wauw!', 'Yes!',
+    'Jij kunt het!', 'Zo doe je dat!', 'Kei-goed!', 'Super!', 'Rijp voor meer!', 'Bam, raak!', 'Wat een held!', 'Smullen!', 'Dat zat er goed in!',
+    'Precies goed!', 'Boem, goed!', 'Jij staat in brand!', 'Dit gaat lekker!', 'Hoppa!', 'Raak!', 'Wat ben jij snel!', 'Daar word ik blij van!',
+    'Kat in het bakkie!', 'Appeltje-eitje!', 'Avocadootje-eitje!', 'Slim bezig!', 'Dat wist je gewoon!', 'Je hersenen staan aan!',
+    'Tien met een griffel!', 'En een zoen van de juf erbij!', 'Mijn pit springt ervan!', 'Zo groen als ik ben, zo goed ben jij!',
+    'Daar lust ik er nog wel een paar van!', 'Zie je wel, je kunt het!', 'Topper!', 'Geniaal!', 'Meesterlijk!', 'Wat een antwoord!', 'Lekker hoor!',
+    'Dat smaakt naar meer!', 'Goed gezien!', 'Scherp!', 'Kampioen!', 'Je groeit als een avocadoboom!', 'Olé!', 'Bingo!', 'Bravo!', 'Joepie!',
+    'Vet goed!', 'Strak!', 'Als een zonnetje!', 'Daar zeg je me wat!', 'Recht in de roos!', 'Ik klap mijn handjes blauw!', 'Dat ging gesmeerd!',
+    'Goed zo, {naam}!', 'Top, {naam}!', '{naam}, jij bent een kei!', 'Knap, {naam}!', '{naam} scoort!', 'High five, {naam}!', 'Lekker bezig, {naam}!',
+    '{naam}, wat een held!', 'Zo doe je dat, {naam}!', '{naam} weet het gewoon!',
+  ];
+  const COMFORT = [
+    'Bijna!', 'Geeft niks!', 'Oeps, volgende keer!', 'Fouten maken mag!', 'Kop op!', 'Daar leer je van!', 'Nog even oefenen!', 'Je komt er wel!',
+    'Rustig aan, komt goed!', 'Net niet!', 'Dat was een lastige!', 'Deze onthoud je nu voor altijd.', 'Niet erg, ik had hem ook fout.',
+    'Zelfs avocado\'s vallen weleens uit de boom.', 'Foutje, bedankt!', 'Daar groeit iets moois uit.', 'Volgende keer raak!',
+    'Ook slimme koppen missen er eentje.', 'Adem in, adem uit, verder!', 'Dit woord komt nog terug, beloofd.', 'Even een pitstop.',
+    'Oefening baart kunst.', 'Je was er dichtbij!', 'Geen paniek, wel een pit.', 'Morgen weet je hem wél.', 'Hup, door!',
+    'Vallen, opstaan, guacamole.', 'Zo leer je het snelst.', 'Ik zag wat je bedoelde.', 'Niemand is in één dag rijp.',
+    'Geeft niks, {naam}!', 'Kop op, {naam}!', 'Bijna, {naam}!', 'Komt goed, {naam}.', '{naam}, deze pakken we de volgende keer.',
+  ];
+  // Hoe de mascotte eruitziet en beweegt bij een goed antwoord (los van de tekst: 42 × 70 combinaties)
   const REACT_OK = [
-    { anim: 'jump',   mood: 'joy',    fx: 'confetti' },
-    { anim: 'dance',  mood: 'happy',  fx: 'notes', acc: ['headphones'] },
-    { anim: 'spin',   mood: 'wink',   fx: 'stars' },
-    { anim: 'cheer',  mood: 'joy',    fx: 'hearts' },
-    { anim: 'flip',   mood: 'wow',    fx: 'sparkles' },
-    { anim: 'nod',    mood: 'cool',   fx: null, acc: ['shades'] },
-    { anim: 'hop',    mood: 'love',   fx: 'hearts' },
-    { anim: 'shimmy', mood: 'tongue', fx: 'avocados' },
-    { anim: 'wave',   mood: 'happy',  fx: null },
-    { anim: 'bow',    mood: 'wink',   fx: 'stars', acc: ['tophat'] },
-    { anim: 'cheer',  mood: 'star',   fx: 'sparkles', acc: ['wand'] },
-    { anim: 'jump',   mood: 'star',   fx: 'fruit' },
-    { anim: 'dance',  mood: 'joy',    fx: 'confetti', acc: ['party'] },
-    { anim: 'hop',    mood: 'happy',  fx: null, acc: ['flag'] },
+    { anim: 'jump',   mood: 'joy',    fx: 'confetti' },                  { anim: 'dance',  mood: 'happy',  fx: 'notes', acc: ['headphones'] },
+    { anim: 'spin',   mood: 'wink',   fx: 'stars' },                     { anim: 'cheer',  mood: 'joy',    fx: 'hearts' },
+    { anim: 'flip',   mood: 'wow',    fx: 'sparkles' },                  { anim: 'nod',    mood: 'cool',   fx: null, acc: ['shades'] },
+    { anim: 'hop',    mood: 'love',   fx: 'hearts' },                    { anim: 'shimmy', mood: 'tongue', fx: 'avocados' },
+    { anim: 'wave',   mood: 'happy',  fx: null },                        { anim: 'bow',    mood: 'wink',   fx: 'stars', acc: ['tophat'] },
+    { anim: 'cheer',  mood: 'star',   fx: 'sparkles', acc: ['wand'] },   { anim: 'jump',   mood: 'star',   fx: 'fruit' },
+    { anim: 'dance',  mood: 'joy',    fx: 'confetti', acc: ['party'] },  { anim: 'hop',    mood: 'happy',  fx: null, acc: ['flag'] },
+    { anim: 'moonwalk', mood: 'cool', fx: 'notes', acc: ['shades'] },    { anim: 'cartwheel', mood: 'laugh', fx: 'stars' },
+    { anim: 'clap',   mood: 'proud',  fx: 'sparkles' },                  { anim: 'flex',   mood: 'smirk',  fx: null },
+    { anim: 'rocket', mood: 'wow',    fx: 'sparkles' },                  { anim: 'roll',   mood: 'laugh',  fx: 'avocados' },
+    { anim: 'headbang', mood: 'tongue', fx: 'notes', acc: ['headphones'] }, { anim: 'salute', mood: 'proud', fx: null, acc: ['pirate'] },
+    { anim: 'splitjump', mood: 'joy', fx: 'confetti' },                  { anim: 'wiggle', mood: 'laugh',  fx: 'hearts' },
+    { anim: 'zoom',   mood: 'star',   fx: 'stars' },                     { anim: 'moonbounce', mood: 'happy', fx: 'balloons' },
+    { anim: 'tapdance', mood: 'wink', fx: 'notes', acc: ['tophat', 'bowtie'] }, { anim: 'conga', mood: 'joy', fx: 'fruit', acc: ['flower'] },
+    { anim: 'lap',    mood: 'laugh',  fx: 'confetti', acc: ['flag'] },   { anim: 'heartbeat', mood: 'love', fx: 'hearts' },
+    { anim: 'tada',   mood: 'star',   fx: 'sparkles', acc: ['wizard', 'wand'] }, { anim: 'hula', mood: 'happy', fx: 'fruit', acc: ['flower'] },
+    { anim: 'disco',  mood: 'cool',   fx: 'notes', acc: ['shades', 'bowtie'] }, { anim: 'robot', mood: 'smirk', fx: null, acc: ['glasses'] },
+    { anim: 'drumroll', mood: 'joy',  fx: 'stars' },                     { anim: 'hattip', mood: 'wink',   fx: null, acc: ['cowboy'] },
+    { anim: 'excited', mood: 'laugh', fx: 'confetti', acc: ['pompoms'] }, { anim: 'swim',  mood: 'tongue', fx: null },
+    { anim: 'twist',  mood: 'joy',    fx: 'notes', acc: ['mic'] },       { anim: 'skip',   mood: 'happy',  fx: 'hearts', acc: ['icecream'] },
+    { anim: 'cheer',  mood: 'proud',  fx: 'confetti', acc: ['pompoms'] }, { anim: 'flex',  mood: 'cool',   fx: 'stars', acc: ['mask', 'cape'] },
   ];
   const REACT_NO = [
-    { anim: 'shake',   mood: 'oops' },
-    { anim: 'wobble',  mood: 'hmm' },
-    { anim: 'nod',     mood: 'happy' },
-    { anim: 'stretch', mood: 'brave' },
-    { anim: 'bow',     mood: 'hmm' },
-    { anim: 'wave',    mood: 'wink' },
+    { anim: 'shake',   mood: 'oops' },   { anim: 'wobble',  mood: 'hmm' },    { anim: 'nod',     mood: 'happy' },
+    { anim: 'stretch', mood: 'brave' },  { anim: 'bow',     mood: 'hmm' },    { anim: 'wave',    mood: 'wink' },
+    { anim: 'shrug',   mood: 'smirk' },  { anim: 'dizzy',   mood: 'dizzy' },  { anim: 'duck',    mood: 'oops' },
+    { anim: 'sway',    mood: 'think' },  { anim: 'tiptoe',  mood: 'hmm' },    { anim: 'limbo',   mood: 'shock' },
+    { anim: 'heartbeat', mood: 'happy' }, { anim: 'shrug',  mood: 'think', acc: ['glasses'] }, { anim: 'nod', mood: 'proud' },
+    { anim: 'sway',    mood: 'wink', acc: ['flower'] }, { anim: 'stretch', mood: 'happy', acc: ['beanie'] }, { anim: 'wobble', mood: 'brave', acc: ['mask'] },
   ];
-  const COMBOS = {
-    3:  { text: '3 op rij!',  anim: 'cheer', mood: 'joy',  acc: ['party'],  fx: 'stars',    count: 22 },
-    5:  { text: '5 op rij! 🔥', anim: 'dance', mood: 'cool', acc: ['shades'], fx: 'confetti', count: 30 },
-    10: { text: '10 op rij!! 🚀', anim: 'flip', mood: 'star', acc: ['crown', 'cape'], fx: 'confetti', count: 44 },
-    15: { text: '15 op rij! Ongelooflijk!', anim: 'spin', mood: 'love', acc: ['crown', 'wand'], fx: 'hearts', count: 44 },
-    20: { text: '20 op rij! Avocado-kampioen! 🏆', anim: 'cheer', mood: 'star', acc: ['crown', 'trophy'], fx: 'confetti', count: 56 },
+  // Beloning bij een reeks goede antwoorden. Bewust pas vanaf 5: drie op rij komt te vaak voor en werd druk.
+  const COMBO_LOOKS = {
+    5:  { anim: 'cheer', mood: 'joy',   acc: ['party'],           fx: 'stars',    count: 26 },
+    10: { anim: 'flip',  mood: 'star',  acc: ['crown', 'cape'],   fx: 'confetti', count: 44 },
+    15: { anim: 'disco', mood: 'cool',  acc: ['shades', 'bowtie'], fx: 'hearts',  count: 44 },
+    20: { anim: 'cheer', mood: 'star',  acc: ['crown', 'trophy'], fx: 'confetti', count: 56 },
+    30: { anim: 'rocket', mood: 'laugh', acc: ['mask', 'cape'],   fx: 'stars',    count: 56 },
+    40: { anim: 'lap',   mood: 'proud', acc: ['crown', 'pompoms'], fx: 'fruit',   count: 56 },
+    50: { anim: 'tada',  mood: 'star',  acc: ['wizard', 'trophy'], fx: 'confetti', count: 64 },
   };
+  const COMBO_TEXT = {
+    5:  ['5 op rij! 🔥', 'Vijf op rij, je staat in brand! 🔥', 'High five! ✋', 'Vijf op rij, {naam}! 🔥'],
+    10: ['10 op rij!! 🚀', 'Tien op rij, naar de maan! 🚀', 'Dubbele cijfers! 🔟', 'Tien op rij, {naam}! 🚀'],
+    15: ['15 op rij! Ongelooflijk!', 'Vijftien! Wie houdt jou tegen?', 'Vijftien op rij, {naam}!'],
+    20: ['20 op rij! Avocado-kampioen! 🏆', 'Twintig! Ik val van mijn tak! 🏆', '{naam}, twintig op rij! 🏆'],
+    more: ['{n} op rij! Dit is niet normaal meer!', '{n} op rij! Ik kan het bijna niet bijhouden!', '{n} op rij, {naam}! Legendarisch!'],
+  };
+  const comboAt = (n) => COMBO_LOOKS[n] ? { ...COMBO_LOOKS[n], text: say('combo' + n, COMBO_TEXT[n] || COMBO_TEXT.more, 1, { n }) } : null;
   let _streak = 0;
-  function resetCombo() { _streak = 0; }
+  let _quiet = 0;        // zoveel antwoorden blijft de mascotte nog stil
+  function resetCombo() { _streak = 0; _quiet = 1; }   // de eerste oefening van een sessie begint rustig
 
-  /** Laat de mascotte kort reageren op een antwoord. Wordt aangestuurd door het event 'vocado-answer'. */
-  function react(correct) {
+  /**
+   * Laat de mascotte kort reageren op een antwoord. Wordt aangestuurd door het event 'vocado-answer'.
+   * Niet na elk antwoord (dat wordt snel te druk): na een reactie blijft hij 2 tot 4 antwoorden stil.
+   * Een mijlpaal in de reeks (3, 5, 10, … op rij) is de uitzondering: die wordt altijd gevierd.
+   * @param {boolean} correct
+   * @param {boolean} [force]  altijd tonen (voor tests en voorbeelden)
+   */
+  function react(correct, force = false) {
     if (!isPlayful()) return;
     _streak = correct ? _streak + 1 : 0;
-    const combo = correct ? COMBOS[_streak] : null;
-    const r = combo || pickFresh(correct ? 'ok' : 'no', correct ? REACT_OK : REACT_NO);
-    const text = combo ? combo.text : pickFresh(correct ? 'praise' : 'comfort', correct ? PRAISE : COMFORT, 5);
+    const combo = correct ? comboAt(_streak) : null;
+    if (!combo && !force) {
+      if (_quiet > 0) { _quiet--; return; }
+      if (correct && COMBO_LOOKS[_streak + 1]) return;   // het volgende goede antwoord is een mijlpaal: niet twee keer achter elkaar
+    }
+    _quiet = 2 + Math.floor(Math.random() * 3);
+    const r = combo || pickFresh(correct ? 'ok' : 'no', correct ? REACT_OK : REACT_NO, correct ? 12 : 6);
+    const text = combo ? combo.text : say(correct ? 'praise' : 'comfort', correct ? PRAISE : COMFORT, correct ? 20 : 10);
     const layer = fxLayer();
     layer.querySelectorAll('.mas-pop').forEach(n => n.remove());
     const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '');   // toetsenbord open → bovenaan tonen
@@ -291,23 +382,46 @@ const Mascot = (() => {
   }
 
   // ── Afsluitscène (les, herhaling, toetsles) ──────────────────────────────────
-  const SCENES_GOOD = [
-    { anim: 'dance', mood: 'joy',   acc: ['party'],           fx: ['confetti', 'rain'],  line: 'Feestje! Deze les zit erin.' },
-    { anim: 'cheer', mood: 'star',  acc: ['trophy'],          fx: ['stars', 'burst'],    line: 'Een beker voor jou!' },
-    { anim: 'float', mood: 'happy', acc: ['balloon'],         fx: ['balloons', 'rise'],  line: 'Je gaat de lucht in!' },
-    { anim: 'spin',  mood: 'wink',  acc: ['crown'],           fx: ['sparkles', 'burst'], line: 'Koninklijk gedaan!' },
-    { anim: 'jump',  mood: 'joy',   acc: ['grad'],            fx: ['confetti', 'burst'], line: 'Weer iets geleerd. Geslaagd!' },
-    { anim: 'nod',   mood: 'cool',  acc: ['shades', 'headphones'], fx: ['notes', 'rise'], line: 'Zo cool als een avocado.' },
-    { anim: 'flip',  mood: 'wow',   acc: ['cape'],            fx: ['stars', 'rain'],     line: 'Superheld van de dag!' },
-    { anim: 'cheer', mood: 'love',  acc: ['wand'],            fx: ['hearts', 'rise'],    line: 'Tovenarij? Nee, gewoon goed geoefend.' },
-    { anim: 'hop',   mood: 'tongue', acc: ['chef'],           fx: ['fruit', 'rain'],     line: 'Dat smaakt naar meer!' },
-    { anim: 'dance', mood: 'star',  acc: ['tophat', 'flag'],  fx: ['confetti', 'rain'],  line: 'Applaus! Buig maar even.' },
+  // Uiterlijk en tekst worden los van elkaar gekozen (30 × 34 combinaties bij een goede les).
+  const SCENE_LOOKS_GOOD = [
+    { anim: 'dance', mood: 'joy',   acc: ['party'],            fx: ['confetti', 'rain'] },  { anim: 'cheer', mood: 'star',  acc: ['trophy'],  fx: ['stars', 'burst'] },
+    { anim: 'float', mood: 'happy', acc: ['balloon'],          fx: ['balloons', 'rise'] },  { anim: 'spin',  mood: 'wink',  acc: ['crown'],   fx: ['sparkles', 'burst'] },
+    { anim: 'jump',  mood: 'joy',   acc: ['grad'],             fx: ['confetti', 'burst'] }, { anim: 'nod',   mood: 'cool',  acc: ['shades', 'headphones'], fx: ['notes', 'rise'] },
+    { anim: 'flip',  mood: 'wow',   acc: ['cape'],             fx: ['stars', 'rain'] },     { anim: 'cheer', mood: 'love',  acc: ['wand'],    fx: ['hearts', 'rise'] },
+    { anim: 'hop',   mood: 'tongue', acc: ['chef'],            fx: ['fruit', 'rain'] },     { anim: 'dance', mood: 'star',  acc: ['tophat', 'flag'], fx: ['confetti', 'rain'] },
+    { anim: 'moonwalk', mood: 'cool', acc: ['shades', 'bowtie'], fx: ['notes', 'rise'] },   { anim: 'cartwheel', mood: 'laugh', acc: [],      fx: ['stars', 'burst'] },
+    { anim: 'clap',  mood: 'proud', acc: ['crown'],            fx: ['sparkles', 'rain'] },  { anim: 'flex',  mood: 'smirk', acc: ['mask', 'cape'], fx: ['stars', 'burst'] },
+    { anim: 'rocket', mood: 'wow',  acc: [],                   fx: ['sparkles', 'rise'] },  { anim: 'disco', mood: 'joy',   acc: ['headphones'], fx: ['notes', 'rain'] },
+    { anim: 'conga', mood: 'laugh', acc: ['flower'],           fx: ['fruit', 'rain'] },     { anim: 'lap',   mood: 'joy',   acc: ['flag'],    fx: ['confetti', 'rain'] },
+    { anim: 'tada',  mood: 'star',  acc: ['wizard', 'wand'],   fx: ['sparkles', 'burst'] }, { anim: 'hula',  mood: 'happy', acc: ['flower'],  fx: ['fruit', 'rise'] },
+    { anim: 'tapdance', mood: 'wink', acc: ['tophat', 'bowtie'], fx: ['stars', 'rain'] },   { anim: 'splitjump', mood: 'joy', acc: ['pompoms'], fx: ['confetti', 'burst'] },
+    { anim: 'hattip', mood: 'wink', acc: ['cowboy'],           fx: ['stars', 'burst'] },    { anim: 'salute', mood: 'proud', acc: ['pirate'], fx: ['confetti', 'rain'] },
+    { anim: 'heartbeat', mood: 'love', acc: ['flower'],        fx: ['hearts', 'rise'] },    { anim: 'twist', mood: 'laugh', acc: ['mic'],     fx: ['notes', 'rise'] },
+    { anim: 'skip',  mood: 'tongue', acc: ['icecream'],        fx: ['fruit', 'rain'] },     { anim: 'excited', mood: 'star', acc: ['pompoms'], fx: ['confetti', 'burst'] },
+    { anim: 'moonbounce', mood: 'happy', acc: ['balloon'],     fx: ['balloons', 'rise'] },  { anim: 'drumroll', mood: 'joy', acc: ['party'],  fx: ['confetti', 'rain'] },
   ];
-  const SCENES_OK = [
-    { anim: 'wave',    mood: 'happy', acc: ['beanie'], fx: ['avocados', 'rise'], line: 'Goed bezig. Elke les telt!' },
-    { anim: 'stretch', mood: 'brave', acc: [],         fx: ['sparkles', 'burst'], line: 'Oefenen maakt je sterker.' },
-    { anim: 'nod',     mood: 'wink',  acc: ['flag'],   fx: null,                  line: 'Klaar! Morgen gaat het nog beter.' },
-    { anim: 'hop',     mood: 'happy', acc: ['balloon'], fx: ['hearts', 'rise'],   line: 'Je hebt doorgezet. Knap!' },
+  const SCENE_LINES_GOOD = [
+    'Feestje! Deze les zit erin.', 'Een beker voor jou!', 'Je gaat de lucht in!', 'Koninklijk gedaan!', 'Weer iets geleerd. Geslaagd!',
+    'Zo cool als een avocado.', 'Superheld van de dag!', 'Tovenarij? Nee, gewoon goed geoefend.', 'Dat smaakt naar meer!', 'Applaus! Buig maar even.',
+    'Wat een show! De zaal staat op de banken.', 'Jij bent de ster van vandaag.', 'Les gehaald, humeur opperbest.', 'Dit verdient een dansje.',
+    'Kijk mij eens trots zijn!', 'Olé! Dat ging als een trein.', 'Ik zet het in de krant: les afgerond!', 'Zo, die zit in je hoofd.',
+    'Nog zo eentje en je bent rijp.', 'Ik gooi mijn hoed in de lucht!', 'Daar mag wel een ijsje op.', 'Muziek aan, les uit!', 'Hiep hiep hoera!',
+    'Jij maakt er een feestje van.', 'Tada! Weer een les erbij.', 'Je bent een avocado-kampioen.', 'Wat een antwoordenregen!',
+    'Ik ben er stil van. Bijna dan.', 'Dit ging gesmeerd.', 'Applaus voor jezelf!', 'Mijn pit gloeit van trots.',
+    'Hoera voor {naam}!', '{naam}, wat een les!', 'Knap gedaan, {naam}!', '{naam} is niet te stoppen!',
+  ];
+  const SCENE_LOOKS_OK = [
+    { anim: 'wave',    mood: 'happy', acc: ['beanie'],  fx: ['avocados', 'rise'] }, { anim: 'stretch', mood: 'brave', acc: [],          fx: ['sparkles', 'burst'] },
+    { anim: 'nod',     mood: 'wink',  acc: ['flag'],    fx: null },                 { anim: 'hop',     mood: 'happy', acc: ['balloon'], fx: ['hearts', 'rise'] },
+    { anim: 'sway',    mood: 'proud', acc: ['flower'],  fx: ['hearts', 'rise'] },   { anim: 'shrug',   mood: 'smirk', acc: ['glasses'], fx: null },
+    { anim: 'heartbeat', mood: 'happy', acc: [],        fx: ['hearts', 'burst'] },  { anim: 'tiptoe',  mood: 'think', acc: ['grad'],    fx: null },
+    { anim: 'flex',    mood: 'brave', acc: ['mask'],    fx: ['stars', 'burst'] },   { anim: 'bow',     mood: 'wink',  acc: ['tophat'],  fx: null },
+  ];
+  const SCENE_LINES_OK = [
+    'Goed bezig. Elke les telt!', 'Oefenen maakt je sterker.', 'Klaar! Morgen gaat het nog beter.', 'Je hebt doorgezet. Knap!',
+    'Niet alles ging goed, wel alles geprobeerd.', 'Dit was een pittige. Morgen makkelijker.', 'Doorzetten is ook een kunst.',
+    'Elke fout is een woord dat je straks kent.', 'Even uitblazen. Goed gewerkt.', 'Je bent verder dan gisteren.',
+    'Rome is ook niet in één les gebouwd.', 'Nog een keertje en het zit erin.', 'Goed volgehouden, {naam}.', '{naam}, de aanhouder wint.',
   ];
   /**
    * HTML voor de mascotte bovenaan een afsluitscherm, of '' als de speelse modus uit staat.
@@ -316,9 +430,11 @@ const Mascot = (() => {
   let _pendingScene = null;
   function sceneHTML(accuracy = 100) {
     if (!isPlayful()) return '';
-    const s = accuracy >= 70 ? pickFresh('sceneGood', SCENES_GOOD, 4) : pickFresh('sceneOk', SCENES_OK, 2);
+    const good = accuracy >= 70;
+    const s = good ? pickFresh('sceneGood', SCENE_LOOKS_GOOD, 10) : pickFresh('sceneOk', SCENE_LOOKS_OK, 4);
+    const line = say(good ? 'lineGood' : 'lineOk', good ? SCENE_LINES_GOOD : SCENE_LINES_OK, good ? 12 : 5);
     _pendingScene = s;
-    return `<div class="mas-scene">${mascotSVG({ mood: s.mood, acc: s.acc, anim: reducedMotion() ? 'still' : s.anim, size: 150 })}<div class="mas-scene-line">${s.line}</div></div>`;
+    return `<div class="mas-scene">${mascotSVG({ mood: s.mood, acc: s.acc, anim: reducedMotion() ? 'still' : s.anim, size: 150 })}<div class="mas-scene-line">${line}</div></div>`;
   }
   function playScene() {
     const s = _pendingScene; _pendingScene = null;
@@ -350,11 +466,20 @@ const Mascot = (() => {
   }
 
   // ── Maatje op het homescherm ─────────────────────────────────────────────────
-  const DAILY_LOOKS = [[], ['party'], ['shades'], ['beanie'], ['crown'], ['headphones'], ['chef'], ['tophat'], ['cape'], ['flag'], ['balloon'], ['grad'], ['wand'], ['shades', 'cape'], ['crown', 'wand']];
+  const DAILY_LOOKS = [[], ['party'], ['shades'], ['beanie'], ['crown'], ['headphones'], ['chef'], ['tophat'], ['cape'], ['flag'], ['balloon'], ['grad'],
+    ['wand'], ['shades', 'cape'], ['crown', 'wand'], ['cowboy'], ['pirate'], ['wizard'], ['glasses'], ['moustache'], ['mask', 'cape'], ['bowtie'],
+    ['flower'], ['icecream'], ['mic'], ['pompoms'], ['tophat', 'bowtie'], ['glasses', 'grad'], ['cowboy', 'moustache'], ['wizard', 'wand'], ['beanie', 'icecream']];
   const TRICKS = [
     { anim: 'jump', mood: 'joy' }, { anim: 'spin', mood: 'wink' }, { anim: 'dance', mood: 'happy' }, { anim: 'flip', mood: 'wow' },
     { anim: 'cheer', mood: 'star' }, { anim: 'shimmy', mood: 'tongue' }, { anim: 'bow', mood: 'wink' }, { anim: 'wobble', mood: 'love' },
-    { anim: 'hop', mood: 'joy' }, { anim: 'stretch', mood: 'brave' }, { anim: 'wave', mood: 'happy' },
+    { anim: 'hop', mood: 'joy' }, { anim: 'stretch', mood: 'brave' }, { anim: 'wave', mood: 'happy' }, { anim: 'moonwalk', mood: 'cool' },
+    { anim: 'cartwheel', mood: 'laugh' }, { anim: 'clap', mood: 'proud' }, { anim: 'flex', mood: 'smirk' }, { anim: 'duck', mood: 'shock' },
+    { anim: 'rocket', mood: 'wow' }, { anim: 'roll', mood: 'dizzy' }, { anim: 'headbang', mood: 'tongue' }, { anim: 'salute', mood: 'proud' },
+    { anim: 'kick', mood: 'brave' }, { anim: 'splitjump', mood: 'joy' }, { anim: 'wiggle', mood: 'laugh' }, { anim: 'zoom', mood: 'star' },
+    { anim: 'tapdance', mood: 'wink' }, { anim: 'conga', mood: 'joy' }, { anim: 'lap', mood: 'laugh' }, { anim: 'heartbeat', mood: 'love' },
+    { anim: 'limbo', mood: 'smirk' }, { anim: 'stomp', mood: 'brave' }, { anim: 'tada', mood: 'star' }, { anim: 'hula', mood: 'happy' },
+    { anim: 'disco', mood: 'cool' }, { anim: 'robot', mood: 'think' }, { anim: 'drumroll', mood: 'joy' }, { anim: 'swim', mood: 'tongue' },
+    { anim: 'twist', mood: 'laugh' }, { anim: 'skip', mood: 'happy' }, { anim: 'excited', mood: 'star' }, { anim: 'runplace', mood: 'brave' },
   ];
   const FUN = [
     'Wist je dat een avocado eigenlijk een bes is?', 'Ik ben voor de helft pit. De andere helft is zin om te leren!', 'Een avocado rijpt pas ná het plukken. Net als kennis.',
@@ -362,6 +487,20 @@ const Mascot = (() => {
     'Avocado\'s groeien aan bomen van wel 20 meter hoog!', 'Ik heb geen haast. Jij ook niet. Eén les is genoeg.', 'Wist je dat "avocado" uit het Azteeks komt?',
     'Hoe meer woorden, hoe meer smaak.', 'Ik oefen stiekem mee, hoor.', 'Zullen we er eentje doen?', 'Fouten zijn gewoon pitten: daar groeit iets uit.',
     'Vandaag voelt als een goede dag voor nieuwe woorden.', 'Psst… de herhaling maakt je slimmer.', 'High five! Nou ja, ik heb maar vier vingers en een duim.',
+    'Wat is groen en kan niet stilzitten? Ik!', 'Ik ben geen peer. Ik lijk er alleen een beetje op.', 'Mijn pit is mijn sixpack.',
+    'Ik word niet bruin van de zon, alleen van wachten.', 'Waarom ging de avocado naar school? Om rijper te worden.',
+    'Ik spreek vier talen: Italiaans, Spaans, Engels en Guacamools.', 'Toast zonder mij is gewoon brood.', 'Ik heb vandaag al tien woorden gegeten. Lekker.',
+    'Een dag niet geleerd is een dag niet gerijpt.', 'In Mexico heet ik aguacate. Chic hè?', 'In het Italiaans heet ik gewoon avocado. Makkelijk!',
+    'In het Engels zeggen ze ook avocado. Ik ben wereldberoemd.', 'Ik heb een harde pit, maar een zacht hart.', 'Zullen we samen iets nieuws leren?',
+    'Ik tel schapen in het Spaans: una oveja, dos ovejas…', 'Elke dag vijf minuten is beter dan één keer een uur.', 'Wist je dat een avocadoboom wel 400 jaar kan worden?',
+    'Avocado\'s hebben meer kalium dan bananen. Neem dat, banaan!', 'Ik ben fruit. Echt waar. Vraag maar aan je juf.',
+    'Niet in de koelkast leggen alsjeblieft, daar krijg ik het koud.', 'Mijn hobby? Rijpen. En jij?', 'Ik ben vandaag extra smeuïg.', 'Als je me aantikt, word ik blij.',
+    'Ooit word ik guacamole. Maar eerst: woordjes!', 'Vandaag al gelachen? Nu wel.', 'Hoe heet een avocado die kan zingen? Avocadoremi.',
+    'Ik ben groen van jaloezie op jouw reeks.', 'Wie oefent, die wint. Wie niet oefent, wordt bruin.', 'Mijn lievelingsdag? Guaca-maandag.',
+    'Je bent vandaag mijn favoriete mens.', 'Ik kan niet zwemmen, maar wel drijven in de sla.', 'Een woord per dag houdt het vergeten weg.',
+    'Ik heb geen oren, maar ik luister goed.', 'Wat zegt een avocado bij het afscheid? Ik pit ervandoor!', 'Ik sta altijd aan jouw kant. Meestal de groene.',
+    'Hé {naam}, tik me nog eens!', '{naam}, weet jij al wat avocado in het Spaans is? Aguacate!', 'Fijn dat je er bent, {naam}.', '{naam}, zullen we er eentje doen?',
+    '{naam}, jij en ik: wij worden hier goed in.',
   ];
   /**
    * Vul het maatje op het homescherm.
@@ -375,13 +514,16 @@ const Mascot = (() => {
     const day = Math.floor(Date.now() / 86400000);
     const look = DAILY_LOOKS[day % DAILY_LOOKS.length];
     const hour = new Date().getHours();
-    const hello = hour < 6 ? 'Zo vroeg al op?' : hour < 12 ? 'Goedemorgen!' : hour < 18 ? 'Goedemiddag!' : 'Goedenavond!';
+    const name = getName();
+    const daypart = hour < 6 ? 'Zo vroeg al op' : hour < 12 ? 'Goedemorgen' : hour < 18 ? 'Goedemiddag' : 'Goedenavond';
+    const hello = hour < 6 ? (name ? `Zo vroeg al op, ${name}?` : 'Zo vroeg al op?') : (name ? `${daypart}, ${name}!` : `${daypart}!`);
+    const any = (arr) => arr[day % arr.length];   // per dag een andere formulering
     const lines = [];
-    if (ctx.firstTime) lines.push('Hoi, ik ben Vocado! Ik doe vanaf nu met je mee. Liever rustig? Zet de speelse modus uit bij Instellingen.');
-    if (ctx.goalDone) lines.push(`${hello} Je dagdoel is al gehaald. Wat een kanjer!`);
-    if (ctx.streak >= 2) lines.push(`${hello} Al ${ctx.streak} dagen op rij. Niet te stoppen!`);
+    if (ctx.firstTime) lines.push(`Hoi${name ? ' ' + name : ''}, ik ben Vocado! Ik doe vanaf nu met je mee. Liever rustig? Zet de speelse modus uit bij Instellingen.`);
+    if (ctx.goalDone) lines.push(`${hello} ${any(['Je dagdoel is al gehaald. Wat een kanjer!', 'Dagdoel binnen! Alles wat je nu doet is bonus.', 'Je dagdoel is gehaald. Ik ben trots, tot in mijn pit.'])}`);
+    if (ctx.streak >= 2) lines.push(`${hello} ${any([`Al ${ctx.streak} dagen op rij. Niet te stoppen!`, `${ctx.streak} dagen op rij! Je reeks groeit als kool. Nou ja, als avocado.`, `Dag ${ctx.streak} van je reeks. Zullen we hem heel houden?`])}`);
     if (ctx.dueCount > 0) lines.push(`${hello} Er ${ctx.dueCount === 1 ? 'staat 1 woord' : `staan ${ctx.dueCount} woorden`} klaar om te herhalen.`);
-    if (ctx.nextTitle) lines.push(`${hello} Zin in "${ctx.nextTitle}"?`);
+    if (ctx.nextTitle) lines.push(`${hello} ${any([`Zin in "${ctx.nextTitle}"?`, `Vandaag op het menu: "${ctx.nextTitle}".`, `Zullen we "${ctx.nextTitle}" doen?`])}`);
     lines.push(`${hello} Klaar voor een beetje ${ctx.langName || 'taal'}?`);
     const first = lines[0];
     host.innerHTML = `<button class="buddy-mas" id="buddy-mas" aria-label="Laat Vocado een kunstje doen">${mascotSVG({ acc: look, anim: reducedMotion() ? 'still' : 'idle', size: 84 })}</button>` +
@@ -390,21 +532,23 @@ const Mascot = (() => {
     let busy = false;
     btn.addEventListener('click', () => {
       if (busy) return; busy = true;
-      const t = pickFresh('trick', TRICKS, 4);
+      const t = pickFresh('trick', TRICKS, 14);
       btn.innerHTML = mascotSVG({ mood: t.mood, acc: look, anim: reducedMotion() ? 'still' : t.anim, size: 84 });
-      bubble.textContent = pickFresh('fun', FUN, 6);
+      bubble.textContent = say('fun', FUN, 20);
       bubble.classList.remove('buddy-pop'); void bubble.offsetWidth; bubble.classList.add('buddy-pop');
       const b = btn.getBoundingClientRect();
-      particles(pickFresh('trickfx', ['stars', 'hearts', 'avocados', 'sparkles', 'notes'], 2), { x: b.left + b.width / 2, y: b.top + b.height * 0.4, count: 10 });
-      setTimeout(() => { btn.innerHTML = mascotSVG({ acc: look, anim: reducedMotion() ? 'still' : 'idle', size: 84 }); busy = false; }, 1500);
+      particles(pickFresh('trickfx', ['stars', 'hearts', 'avocados', 'sparkles', 'notes', 'fruit', 'confetti'], 3), { x: b.left + b.width / 2, y: b.top + b.height * 0.4, count: 10 });
+      window.dispatchEvent(new Event('vocado-trick'));   // fx.js: plopje + tik
+      setTimeout(() => { btn.innerHTML = mascotSVG({ acc: look, anim: reducedMotion() ? 'still' : 'idle', size: 84 }); busy = false; }, 1800);
     });
   }
 
   /** Kleine zwaaiende mascotte voor de introkaart van een les ('' als de speelse modus uit staat). */
   function introMascot() {
     if (!isPlayful()) return '';
-    const look = pickFresh('introLook', [[], ['flag'], ['grad'], ['beanie'], ['wand'], ['headphones']], 2);
-    return `<div class="intro-mas">${mascotSVG({ mood: 'happy', acc: look, anim: reducedMotion() ? 'still' : 'wave', size: 92 })}</div>`;
+    const look = pickFresh('introLook', [[], ['flag'], ['grad'], ['beanie'], ['wand'], ['headphones'], ['glasses'], ['bowtie'], ['flower'], ['cowboy'], ['mic'], ['glasses', 'grad']], 4);
+    const anim = pickFresh('introAnim', ['wave', 'hop', 'sway', 'wiggle', 'salute', 'nod'], 2);
+    return `<div class="intro-mas">${mascotSVG({ mood: 'happy', acc: look, anim: reducedMotion() ? 'still' : anim, size: 92 })}</div>`;
   }
 
   /** Plaatje bij een woord (emoji uit de woordenlijst), alleen in de speelse modus. */

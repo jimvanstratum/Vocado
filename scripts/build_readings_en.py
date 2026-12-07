@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_readings_en.py — Engelse leesteksten A1 (Brits): één per blok van 10 lessen, in de toetsles. Zelfde formaat als build_readings_es.py."""
+"""build_readings_en.py — Engelse leesteksten (Brits): één per blok van 10 lessen, in de toetsles. A1 staat hier; A2 en B1 in readings_en_<blok>.py."""
 import json
 from pathlib import Path
 OUT = Path(__file__).parent.parent / 'www' / 'data' / 'en' / 'readings.json'
@@ -52,11 +52,15 @@ In the park they see birds, a dog and a small mouse! After lunch the children si
   ('Hoe reist de klas naar Londen?', ['Met de bus', 'Met de trein', 'Met het vliegtuig', 'Met de boot'], 1),
   ('Wat doen de kinderen na de lunch?', ['Ze zingen een liedje en schrijven een bericht', 'Ze gaan zwemmen', 'Ze spelen voetbal', 'Ze kopen cadeaus'], 0)),
 ]
-for r in READINGS:
-    n = len(r['text'].split()); lo, hi = {'A1': (35, 80)}[r['level']]; assert lo <= n <= hi, (r['id'], n)
-    assert len(r['questions']) == 3, (r['id'], len(r['questions']))
-    assert all(len(q['options']) == 4 and 0 <= q['answer'] < 4 for q in r['questions'])
-assert [r['milestone'] for r in READINGS] == [10, 20, 30, 40, 50, 60]
+# v1.65: de teksten van A2 en B1 staan per blok in een eigen bestand (readings_en_<blok>.py, lijst PART)
+import importlib, sys
+sys.path.insert(0, str(Path(__file__).parent))
+from en_common import check_readings
+check_readings(READINGS, 'A1', [10, 20, 30, 40, 50, 60])
+for _mod, _level, _ms in (('readings_en_a2', 'A2', range(70, 121, 10)), ('readings_en_b1_1', 'B1', range(130, 181, 10)),
+                          ('readings_en_b1_2', 'B1', range(190, 241, 10)), ('readings_en_b1_3', 'B1', range(250, 301, 10))):
+    if (Path(__file__).parent / f'{_mod}.py').exists():
+        READINGS += check_readings(importlib.import_module(_mod).PART, _level, _ms)
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(READINGS, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'{len(READINGS)} Engelse leesteksten → {OUT.name}')

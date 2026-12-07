@@ -31,12 +31,14 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 | `www/js/app.js` | App-logica: navigatie, lesweergave, SRS, statistieken, plaatsingstoets, taalkeuze |
 | `www/js/lang.js` | Taalconfiguratie `LANGS` (naam, vlag, TTS-code, lidwoorden, opslagsleutels) + actieve taal |
 | `www/js/conjugation_es.js` | Spaanse vervoegingsmotor (presente, perfecto, imperfecto, futuro, indefinido, condicional, subjuntivo presente, pluscuamperfecto, imperfecto de subjuntivo `subj_imperf`); `esPickTense(word)` kiest de tijd per niveau/les |
-| `www/js/conjugation_en.js` | Engelse vervoegingsmotor (present simple, present continuous, past simple, will); A1 oefent alleen present simple, met he/she vaker dan toeval (`enPickPerson`) en eigen foute vormen voor meerkeuze (`enDistractors`) |
+| `www/js/conjugation_en.js` | Engelse vervoegingsmotor (present simple, present continuous, past simple, will, present perfect); `enPickTense` volgt de lessen: A1 alleen present simple (vanaf les 36), A2 past simple vanaf les 62, will vanaf 64, present perfect vanaf 91, B1 alles. He/she vaker dan toeval (`enPickPerson`), eigen foute vormen voor meerkeuze (`enDistractors`) |
+| `www/js/fx.js` | Geluidseffecten (Web Audio, ter plekke opgewekt) en trillingen (`navigator.vibrate`; op iPhone de tik van een schakelaar). Instellingen `sounds` en `haptics`, los van de speelse modus. Luistert naar `vocado-answer`, `vocado-flip`, `vocado-trick`; `feedback('complete')` na een les |
 | `www/js/mascot.js` | Speelse modus (v1.64): de avocado als inline SVG uit de logo-vormen, gezichten, accessoires, reacties, deeltjes, afsluitscènes, maatje op home, lopertje op de voortgangsbalk. CSS-animaties staan in index.html (blok 'SPEELSE MODUS') |
 | `www/js/exercises.js` | Alle oefentypes (rendering + interactie) |
 | `www/data/it/curriculum.json` | Array van les-objecten (Italiaans) |
 | `www/data/es/…` | Spaanse data, compleet: A1 (les 1–60, 482 woorden), A2 (les 61–120, 480), B1 (les 121–300, 1440), totaal 300 lessen / 2402 woorden, IDs `e001`–`e2402`, 30 leesteksten — gegenereerd door `scripts/generate_es_a1.py`, `generate_es_a2.py`, `generate_es_b1.py` (121–180), `generate_es_b1_blok2.py` (181–240), `generate_es_b1_blok3.py` (241–300) en `build_readings_es.py`. Elk script vervangt alleen zijn eigen lesbereik |
-| `www/data/en/…` | Engelse data (Brits): A1, les 1–60, 482 woorden, IDs `g001`–`g482`, 6 leesteksten — gegenereerd door `scripts/generate_en_a1.py` en `scripts/build_readings_en.py`. Woorden kunnen een veld `emoji` hebben (plaatje in de speelse modus) |
+| `www/data/en/…` | Engelse data (Brits): A1, les 1–60, 482 woorden, IDs `g001`–`g482`, 6 leesteksten (`generate_en_a1.py`, `build_readings_en.py`). **A2 en B1 zijn in de maak** (v1.65, nog niet in de data): `generate_en_a2.py`, `generate_en_b1_1.py` (klaar, gecontroleerd), `generate_en_b1_2.py`, `generate_en_b1_3.py` + `readings_en_<blok>.py`. Die blokken delen `scripts/en_common.py` (controles + schrijven) en krijgen **stabiele ID's op basis van les en positie** (`g` + 482 + (les−61)×8 + positie). Controleren zonder schrijven: `--check`. Samenvoegen in lesvolgorde; overlap tussen blokken eerst oplossen (latere blok wijkt). Daarna `levels` in lang.js op `A1 · A2 · B1` |
+| `scripts/generate_audio.py` | Neemt de studiostemmen op (woorden + voorbeeldzinnen als mp3, vrouw en man) met Google Cloud Text-to-Speech; sleutel uit `GOOGLE_TTS_KEY`, zonder `--yes` alleen een telling. Uitvoer: `www/audio/<taal>/<f|m>/<hash>.mp3` + `index.json`. Nog niet gedraaid: er zijn nog geen opnames |
 | `www/data/it/vocabulary.json` | Array van woord-objecten (Italiaans) |
 | `www/data/changelog.json` | Gebruikersgerichte wijzigingen per versie, nieuwste eerst; `build.py` faalt als de bovenste versie niet gelijk is aan de versiestring |
 | `www/data/it/readings.json` | 30 leesteksten (één per blok van 10 lessen), gegenereerd door `scripts/build_readings.py` |
@@ -56,7 +58,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.64**, cache buster **?v=58**
+- Huidige versie: **v1.65**, cache buster **?v=59**
 
 ### Build & deploy
 
@@ -132,7 +134,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.64)
+## Huidige staat (v1.65)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -184,6 +186,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 **Oefeningenrij-logica** (buildExerciseQueue in exercises.js):
 - Nieuw woord: flashcard → MC of listen-choose → type of listen-type (30% dictee als TTS beschikbaar)
 - Per les extra: max 3 word-order, max 2 sentence-choice, max 3 fill-in-blank-mc, 1 matching, max 2 find-error, max 2 sentence-dictation (alleen met TTS), 1 category-sort (als de les 2+ categorieën met elk 2+ woorden heeft)
+- **Spreiding (v1.65)**: zinsoefeningen worden met `pickSpread` over de woorden verdeeld (steeds het woord met de minste, hooguit 2 per woord) en `spaceOut()` zet de geschudde rij uit elkaar: nooit hetzelfde woord direct na elkaar, dezelfde zin niet binnen drie oefeningen. Voorheen kozen alle soorten de eerste woorden van de les (`.slice(0, n)`), waardoor één zin tot vijf keer voorkwam en soms drie keer achter elkaar
 - Per les extra (v1.45): max 2 conjugation voor vervoegbare werkwoorden (eerst MC, dan typen)
 - Review-woord: random type incl. word-order, sentence-choice, fill-in-blank-type, find-error, sentence-dictation, conjugation; plus 1 matching en 1 category-sort per review-sessie als er genoeg woorden zijn
 - MC-afleiders komen bij voorkeur uit dezelfde categorie, daarna dezelfde les, daarna hetzelfde niveau (v1.41c)
@@ -210,9 +213,11 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 - **Lang**: taalkeuze bij eerste start (Italiaans, Spaans, Engels; Frans 'binnenkort'); wisselen via de vlagknop op het homescherm of Instellingen › Taal
 
 ### Overige features
+- **Naam** (v1.65): instelling `name` (max. 20 tekens, opgeschoond door `cleanName`). Gevraagd bij de taalkeuze (nieuwe gebruikers), één keer via een venster op home (bestaande gebruikers, `nameAsked`) en te wijzigen in Instellingen. Komt terug in de kopregel van home, de begroeting en reacties van de mascotte (regels met `{naam}`), de titel van het afsluitscherm (`resultMedal`) en soms in de melding onder een goed antwoord
+- **Geluid en trillingen** (v1.65, `fx.js`): zie Sleutelbestanden. Trillen op iPhone is niet op een toestel getest
 - **Speelse modus** (v1.64, `mascot.js`, instelling `playful`, standaard aan; Instellingen › Weergave): alles hangt aan `isPlayful()` — staat het uit, dan geven de mascotte-functies een lege string terug en ziet de app eruit als voorheen. Onderdelen:
-  - **Mascotte**: `mascotSVG({ mood, acc, anim, size })`. 12 gezichten (`MOODS`), 13 accessoires (`ACCESSORIES`: hoeden, zonnebril, koptelefoon, cape, ballon, beker, vlag, toverstaf), 15 bewegingen (CSS-klasse `mas-a-<naam>`: idle, wave, jump, dance, spin, cheer, flip, nod, hop, shimmy, bow, shake, wobble, stretch, float; `still` = geen beweging)
-  - **Reacties in de les**: `progress.js › recordAnswer` verstuurt het event `vocado-answer`; `react()` toont kort de mascotte met een tekstballon en deeltjes (14 varianten bij goed, 6 troostende bij fout, nooit dezelfde als de laatste drie). Bij 3, 5, 10, 15 en 20 goed op rij een grotere beloning (`COMBOS`). Flashcards geven geen reactie (zelfbeoordeling). Met een tekstveld in focus verschijnt de reactie bovenaan, anders rechtsonder; de laag `#mas-fx` is nooit aanklikbaar
+  - **Mascotte**: `mascotSVG({ mood, acc, anim, size })`. Sinds v1.65: 18 gezichten (`MOODS`), 24 accessoires (`ACCESSORIES`: 9 hoeden, zonnebril, bril, snor, masker, koptelefoon, cape, strikje en 8 dingen in de hand) en 50 bewegingen (CSS-klasse `mas-a-<naam>` in index.html; `still` = geen beweging). Uiterlijk en tekst worden los van elkaar gekozen: 42 reacties × 70 complimenten, 30 afsluitlooks × 35 regels, 40 kunstjes × 56 weetjes
+  - **Reacties in de les**: `progress.js › recordAnswer` verstuurt het event `vocado-answer`; `react()` toont kort de mascotte met een tekstballon en deeltjes (42 looks bij goed, 18 bij fout; `pickFresh` voorkomt herhaling). **Niet na elk antwoord**: na een reactie blijft de mascotte 2 tot 4 antwoorden stil (`_quiet`), want een reactie op alles werd als irritant ervaren. Uitzondering: bij 5, 10, 15, 20, 30, 40 en 50 goed op rij altijd een grotere beloning (`COMBO_LOOKS`/`COMBO_TEXT`); het antwoord vlak vóór zo'n mijlpaal blijft stil. Geluid en trilling (fx.js) komen wél bij elk antwoord, die hebben eigen schakelaars. Flashcards geven geen reactie (zelfbeoordeling). Met een tekstveld in focus verschijnt de reactie bovenaan, anders rechtsonder; de laag `#mas-fx` is nooit aanklikbaar
   - **Afsluitscène**: `sceneHTML(accuracy)` + `playScene()` op de afsluitschermen van les, herhaling en toetsles (10 feestscènes vanaf 70%, 4 aanmoedigende daaronder)
   - **Homescherm**: `renderBuddy()` vult `#home-buddy` — mascotte met dagelijks wisselend uiterlijk en een begroeting op basis van reeks, herhaling en volgende les; aantikken = willekeurig kunstje met een weetje
   - **Voortgangsbalk**: `setRunner(pct)` zet een kleine mascotte op de balk van de les
@@ -234,6 +239,8 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
   - De review is automatisch gevuld met foute/moeilijke woorden — geen extra logica nodig
   - `sessionErrors[]` = foute woorden deze sessie (max 10, uniek op `it`-veld)
 - **Directe herhaalronde** (`startErrorRetry`): knop "🔁 Oefen foute woorden (N)" op afsluitscherm van les én review, zichtbaar als `sessionErrors.length > 0`. Start mini-sessie via `buildExerciseQueue([], errorWords, VOCAB)` met `isReviewMode = true`. Recursief: nieuwe fouten → knop verschijnt opnieuw.
+- **Stemkeuze** (audio.js, v1.65): `findVoice()` kiest (1) de zelf gekozen stem `ttsVoices[taal]`, (2) anders de beste stem van `ttsGender` ('f'/'m', afgeleid uit de naam van de stem), (3) anders alleen een stem als die duidelijk beter is (verbeterd/premium); is die er niet, dan blijft de stem leeg en kiest het toestel zelf. v1.62–v1.64 dwongen altijd de eerste stem uit de lijst af en spraken op snelheid 1.0; dat klonk slechter. De ingestelde snelheid wordt met `RATE_BASE` 0.9 vermenigvuldigd. Android Chrome biedt maar één stem per taal: man/vrouw kiezen werkt daar niet
+- **Studiostem** (audio.js, v1.65): `speak()` speelt een opgenomen fragment (`./audio/<taal>/<f|m>/<clipHash(tekst)>.mp3`) als `audio/<taal>/index.json` die tekst kent, en valt anders (of bij een fout/offline) terug op de toestelstem. `clipHash` moet gelijk blijven aan `clip_hash` in `scripts/generate_audio.py`. Instelling `ttsStudio`; de schakelaar is alleen zichtbaar als er opnames voor de taal zijn. Er zijn nog geen opnames gemaakt
 - **TTS** (audio.js, v1.62): Web Speech API, stem per taal (`getLang().tts`), lazy gezocht omdat stemmen asynchroon laden; `es_ES`-notatie met underscore wordt genormaliseerd. Android-eigenaardigheden: `speak()` direct na `cancel()` wordt soms genegeerd (→ 80 ms pauze), `cancel()` vuurt `onerror` met `interrupted`/`canceled` (→ nooit herhalen, anders eindeloze loop), utterance-referentie vasthouden tegen GC. Ontbrekende taal → event `vocado-tts-unavailable` → toast in app.js
 - **Milestone-quiz**: elke 10 lessen, leestekst van het blok + 20 willekeurige woorden uit de voorgaande lessen
 - **Les overslaan**: gebruiker kan lessen markeren als overgeslagen
@@ -268,6 +275,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.65 | Minder herhaling in de les (`pickSpread`, `spaceOut`); naam van de gebruiker; mascotte × 3 (50 bewegingen, 18 gezichten, 24 accessoires, teksten met naam); geluidseffecten en trillingen (`fx.js`); stemkeuze man/vrouw + keuzelijst, toestelvoorkeur hersteld, snelheid × 0.9; voorbereiding studiostem (`generate_audio.py`, nog geen opnames) |
 | v1.64 | Engels toegevoegd (A1: 60 lessen, 482 woorden, 6 leesteksten, eigen vervoegingsmotor, emoji per woord) + speelse modus met de avocado als mascotte (mascot.js: reacties, combo's, afsluitscènes, maatje op home, lopertje; instelling om uit te zetten). Plaatjes ook bij 252 Italiaanse en 225 Spaanse woorden (`add_emoji.py`). **vocado.html gerepareerd**: de bundel gaf sinds v1.48 een SyntaxError (dubbele namen Spaanse/Italiaanse motor + loadData-vervanging brak op `${code}`); build.py controleert nu botsende namen en de syntax van de bundel |
 | v1.63 | Fout zoeken: audio werkte nooit (`errorSentence` was niet gedefinieerd), NL-vertaling als hint, luidsprekerknop gestyled; zinsdictee: Controleer-knop had klasse zonder CSS; iOS-stemkeuze slaat nieuwigheidsstemmen over |
 | v1.62 | Android-geluid: audio.js herschreven (cancel/speak-race, geen retry na interrupted, lazy stemkeuze, melding bij ontbrekende taal); module-imports gelijkgetrokken (één instantie per module); SW `ignoreSearch` |
@@ -360,7 +368,8 @@ Tot B2 = circa **600–800 uur** totale studie.
 | Prioriteit | Sprint | Toelichting |
 |---|---|---|
 | Hoog | **Italiaanse vervoegingsmotor gelijktrekken** | Condizionale en congiuntivo presente ontbreken in de Italiaanse motor, terwijl de B1-lessen ze al behandelen en de Spaanse motor ze wel heeft. Klein werk met directe winst voor bestaande lessen |
-| Hoog | **Engels A2 en B1** | A1 is af (v1.64). Zelfde aanpak als Spaans: generator per blok van 60 lessen, leesteksten per toetsles, thema's spiegelen Italiaans 61–300. Motor heeft continuous, past simple en will al; `enPickTense` per les afstemmen op de grammatica-opbouw |
+| Hoog | **Engels A2 en B1 afmaken** | Zie `www/data/en/…` hierboven: B1 blok 1 is klaar, A2 en blok 2/3 deels geschreven. Motor (present perfect, `enPickTense` per les) staat al klaar |
+| Hoog | **Studiostemmen opnemen** | Alles staat klaar (v1.65): `scripts/generate_audio.py` + afspelen in audio.js. Nodig: een Google Cloud-project met Text-to-Speech en een API-sleutel in `GOOGLE_TTS_KEY` (keuze en account van Jim). Omvang: ± 29.000 fragmenten, ± 570.000 tekens voor twee stemmen in drie talen, naar schatting 200 MB — overweeg een aparte repository voor `audio/` als de deploy daardoor te traag wordt |
 | Middel | **Speelse modus uitbreiden** | Meer plaatjes bij Italiaanse en Spaanse woorden (nu ± 10%, vooral A1); stickerboek/verzamelbare outfits; geluidjes; mascotte in de plaatsingstoets |
 | Middel | **Frans** | Staat als 'binnenkort' in het taalkeuzescherm. Architectuur is klaar; nodig: `www/data/fr/`, LANGS-entry in lang.js, eigen vervoegingsmotor, A1 = 60 lessen / 480 woorden (zelfde generator-aanpak als Spaans) |
 | Middel | **Meer leesteksten** | Nu 1 per blok (30). Optie: 1 per les of dialogen met TTS per spreker |

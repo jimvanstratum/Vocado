@@ -2,7 +2,8 @@
  * Engelse vervoegingsmotor (v1.64). Woorden staan in de woordenlijst als infinitief met 'to' ('to eat',
  * 'to get up'); de motor vervoegt het eerste woord en laat de rest staan ('gets up').
  *
- * Tijden: presente (present simple), continuous (am/is/are + -ing), past (past simple), futuro (will).
+ * Tijden: presente (present simple), continuous (am/is/are + -ing), past (past simple), futuro (will),
+ * perfect (have/has + voltooid deelwoord, v1.65).
  * A1 oefent alleen de present simple: daar zit het leerpunt in de derde persoon (he/she eats).
  * Bij twijfel over een onregelmatig werkwoord: toevoegen aan IRREG_PAST of EXCLUDE, nooit laten gokken.
  */
@@ -16,6 +17,7 @@ const EnConj = (() => {
     continuous: 'present continuous (nu bezig)',
     past:       'past simple (verleden tijd)',
     futuro:     'future met will (toekomende tijd)',
+    perfect:    'present perfect (voltooide tijd)',
   };
 
   // Onpersoonlijk of geen gewoon werkwoord: niet als vervoegoefening
@@ -40,6 +42,16 @@ const EnConj = (() => {
     learn: ['learned', 'learnt'], dream: ['dreamed', 'dreamt'], smell: ['smelled', 'smelt'], spell: ['spelled', 'spelt'],
     burn: ['burned', 'burnt'], spill: ['spilled', 'spilt'], lean: ['leaned', 'leant'],
   };
+  // Voltooid deelwoord waar dat afwijkt van de verleden tijd (anders: zelfde vorm als de past simple)
+  const IRREG_PP = {
+    be: ['been'], do: ['done'], go: ['gone'], eat: ['eaten'], drink: ['drunk'], see: ['seen'], come: ['come'], give: ['given'], take: ['taken'],
+    know: ['known'], write: ['written'], speak: ['spoken'], run: ['run'], swim: ['swum'], sing: ['sung'], begin: ['begun'], break: ['broken'],
+    choose: ['chosen'], drive: ['driven'], fly: ['flown'], forget: ['forgotten'], wear: ['worn'], fall: ['fallen'], grow: ['grown'], ride: ['ridden'],
+    wake: ['woken'], draw: ['drawn'], throw: ['thrown'], hide: ['hidden'], ring: ['rung'], rise: ['risen'], become: ['become'], blow: ['blown'],
+    bite: ['bitten'], freeze: ['frozen'], lie: ['lain'], shake: ['shaken'], steal: ['stolen'], tear: ['torn'], show: ['shown', 'showed'], get: ['got'],
+  };
+  const HAVE_PRES = ['have', 'have', 'has', 'have', 'have', 'have'];
+
   // Eindmedeklinker verdubbelen vóór -ing/-ed (Brits: ook travel → travelling)
   const DOUBLE = new Set(['run', 'sit', 'swim', 'stop', 'get', 'put', 'shop', 'cut', 'plan', 'begin', 'win', 'hit', 'let', 'chat', 'clap', 'drop',
     'hug', 'jog', 'nod', 'rub', 'skip', 'step', 'tap', 'travel', 'forget', 'prefer', 'shut', 'dig', 'beg', 'grab', 'hop', 'knit', 'wrap',
@@ -89,16 +101,26 @@ const EnConj = (() => {
     if (tense === 'continuous') return [`${BE_PRES[p]} ${ing(verb)}${rest}`];
     if (tense === 'past')       return pastForms(verb, p).map(f => f + rest);
     if (tense === 'futuro')     return [`will ${verb}${rest}`];
+    if (tense === 'perfect')    return (IRREG_PP[verb] || pastForms(verb, 2)).map(f => `${HAVE_PRES[p]} ${f}${rest}`);
     if (verb === 'be')          return [BE_PRES[p] + rest];
     return [(p === 2 ? third(verb) : verb) + rest];
   }
 
-  /** Tijdkeuze per niveau. A1: alleen present simple. */
+  /**
+   * Tijdkeuze per niveau en les, afgestemd op de grammatica-opbouw van de lessen:
+   * A1 alleen present simple; A2: past simple vanaf les 62, will vanaf les 64, present perfect vanaf les 91;
+   * B1: alles.
+   */
   function enPickTense(word) {
     if (word.level === 'A1') return 'presente';
-    const r = Math.random();
-    if (word.level === 'A2') return r < 0.4 ? 'presente' : r < 0.6 ? 'continuous' : r < 0.85 ? 'past' : 'futuro';
-    return r < 0.3 ? 'presente' : r < 0.5 ? 'continuous' : r < 0.8 ? 'past' : 'futuro';
+    const n = word.lesson || 0, r = Math.random();
+    const opts = word.level === 'A2'
+      ? [['presente', 0.3], ['continuous', 0.15], ['past', n >= 62 ? 0.3 : 0], ['futuro', n >= 64 ? 0.1 : 0], ['perfect', n >= 91 ? 0.15 : 0]]
+      : [['presente', 0.2], ['continuous', 0.15], ['past', 0.3], ['futuro', 0.1], ['perfect', 0.25]];
+    const total = opts.reduce((sum, [, w]) => sum + w, 0);
+    let acc = 0;
+    for (const [t, w] of opts) { acc += w / total; if (r < acc) return t; }
+    return 'presente';
   }
 
   /** In het Engels verschilt alleen he/she; kies die persoon daarom vaker dan toeval. */
@@ -118,6 +140,7 @@ const EnConj = (() => {
     if (verb === 'be' && tense === 'presente') cand = ['am', 'are', 'is', 'be'];
     else if (tense === 'presente')   cand = [verb, third(verb), ing(verb), `to ${verb}`];
     else if (tense === 'continuous') cand = [`${BE_PRES[p]} ${verb}`, ing(verb), `${otherBe} ${ing(verb)}`, verb];
+    else if (tense === 'perfect')    cand = [`${HAVE_PRES[p] === 'has' ? 'have' : 'has'} ${(IRREG_PP[verb] || pastForms(verb, 2))[0]}`, `${HAVE_PRES[p]} ${verb}`, pastForms(verb, p)[0], `${HAVE_PRES[p]} ${ing(verb)}`, IRREG_PP[verb] ? `${HAVE_PRES[p]} ${pastForms(verb, 2)[0]}` : `${BE_PRES[p]} ${pastForms(verb, 2)[0]}`];
     else if (tense === 'past')       cand = [verb, third(verb), ing(verb), IRREG_PAST[verb] ? `${verb}ed` : `${verb}`, verb === 'be' ? (BE_PAST[p] === 'was' ? 'were' : 'was') : `did ${verb}ed`];
     else                             cand = [`will ${third(verb)}`, verb, `will ${ing(verb)}`, third(verb)];
     return [...new Set(cand.map(f => f + rest))].filter(f => !right.has(f));

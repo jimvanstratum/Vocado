@@ -986,6 +986,218 @@
     .mas-a-float .mas-shadow { animation: masShadow 3s ease-in-out infinite; }
     @keyframes masFloat { 0%, 100% { transform: translateY(-20px) rotate(-3deg); } 50% { transform: translateY(-70px) rotate(3deg); } }
 
+
+    /* ── v1.65: 35 extra bewegingen (samen 50). Hulp-keyframes eerst. ── */
+    @keyframes masStepA { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+    @keyframes masStepB { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+    @keyframes masSwingA { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+    @keyframes masSwingB { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+    @keyframes masArmsHoldR { 0%, 80%, 100% { transform: rotate(0); } 12%, 68% { transform: rotate(-34deg); } }
+    @keyframes masArmsHoldL { 0%, 80%, 100% { transform: rotate(0); } 12%, 68% { transform: rotate(34deg); } }
+
+    .mas-a-moonwalk .mas-all { animation: masMoonwalk 1.6s linear var(--mas-iter, 1); }
+    .mas-a-moonwalk .mas-leg-l { animation: masStepA 0.2s linear 8 alternate; }
+    .mas-a-moonwalk .mas-leg-r { animation: masStepB 0.2s linear 8 alternate; }
+    @keyframes masMoonwalk { 0%, 100% { transform: translateX(0) rotate(0); } 8% { transform: translateX(70px) rotate(-7deg); } 82% { transform: translateX(-70px) rotate(-7deg); } }
+
+    .mas-a-cartwheel .mas-turn { animation: masCartwheel 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-cartwheel .mas-all { animation: masSpinHop 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-cartwheel .mas-arm-l { animation: masArmsHoldL 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-cartwheel .mas-arm-r { animation: masArmsHoldR 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masCartwheel { 0%, 8% { transform: rotate(0); } 58%, 100% { transform: rotate(360deg); } }
+
+    .mas-a-clap .mas-arm-r { animation: masClapR 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-clap .mas-arm-l { animation: masClapL 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-clap .mas-all { animation: masNod 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masClapR { 0%, 76%, 100% { transform: rotate(0); } 10%, 28%, 46%, 64% { transform: rotate(-52deg); } 19%, 37%, 55% { transform: rotate(-30deg); } }
+    @keyframes masClapL { 0%, 76%, 100% { transform: rotate(0); } 10%, 28%, 46%, 64% { transform: rotate(52deg); } 19%, 37%, 55% { transform: rotate(30deg); } }
+
+    .mas-a-flex .mas-all { animation: masFlex 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-flex .mas-arm-r { animation: masFlexR 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-flex .mas-arm-l { animation: masFlexL 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masFlex { 0%, 72%, 100% { transform: scale(1, 1); } 16%, 40%, 60% { transform: scale(1.07, 1.03); } 28%, 50% { transform: scale(1.02, 1); } }
+    @keyframes masFlexR { 0%, 72%, 100% { transform: rotate(0); } 16%, 40%, 60% { transform: rotate(-22deg); } 28%, 50% { transform: rotate(12deg); } }
+    @keyframes masFlexL { 0%, 72%, 100% { transform: rotate(0); } 16%, 40%, 60% { transform: rotate(22deg); } 28%, 50% { transform: rotate(-12deg); } }
+
+    .mas-a-duck .mas-all { animation: masDuck 1.4s cubic-bezier(0.3, 0.7, 0.4, 1) var(--mas-iter, 1); }
+    @keyframes masDuck { 0%, 74%, 100% { transform: scale(1, 1); } 14%, 42% { transform: scale(1.14, 0.56); } 56% { transform: scale(0.9, 1.14); } 66% { transform: scale(1.04, 0.96); } }
+
+    .mas-a-rocket .mas-all { animation: masRocket 1.6s cubic-bezier(0.3, 0.6, 0.3, 1) var(--mas-iter, 1); }
+    .mas-a-rocket .mas-arm-l { animation: masArmsHoldL 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-rocket .mas-arm-r { animation: masArmsHoldR 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-rocket .mas-shadow, .mas-a-splitjump .mas-shadow, .mas-a-moonbounce .mas-shadow { animation: masShadow 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masRocket { 0%, 78%, 100% { transform: translateY(0) scale(1, 1); } 10% { transform: translateY(0) scale(1.18, 0.78); } 28%, 50% { transform: translateY(-330px) scale(0.9, 1.12); } 66% { transform: translateY(0) scale(1.14, 0.84); } }
+
+    .mas-a-roll .mas-all { animation: masRollX 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-roll .mas-turn { animation: masRollTurn 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masRollX { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(120px); } 80% { transform: translateX(0); } }
+    @keyframes masRollTurn { 0%, 80%, 100% { transform: rotate(0); } 40% { transform: rotate(360deg); } }
+
+    .mas-a-sway .mas-all { animation: masSway 1.8s ease-in-out var(--mas-iter, 1); }
+    .mas-a-sway .mas-arm-r { animation: masSwingA 0.9s ease-in-out 2 alternate; }
+    @keyframes masSway { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-7deg); } 40%, 80% { transform: rotate(7deg); } }
+
+    .mas-a-headbang .mas-all { animation: masHeadbang 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-headbang .mas-hat { animation: masHatBob 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masHeadbang { 0%, 20%, 40%, 60%, 80%, 100% { transform: rotate(0) scale(1, 1); } 10%, 30%, 50%, 70% { transform: rotate(13deg) scale(1.03, 0.97); } }
+    @keyframes masHatBob { 0%, 20%, 40%, 60%, 80%, 100% { transform: translateY(0); } 10%, 30%, 50%, 70% { transform: translateY(-18px); } }
+
+    .mas-a-salute .mas-arm-r { animation: masSaluteArm 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-salute .mas-all { animation: masSaluteBody 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masSaluteArm { 0%, 76%, 100% { transform: rotate(0); } 16%, 62% { transform: rotate(-60deg); } }
+    @keyframes masSaluteBody { 0%, 76%, 100% { transform: scale(1, 1); } 16%, 62% { transform: scale(0.98, 1.05); } }
+
+    .mas-a-runplace .mas-all { animation: masRunPlace 0.24s ease-in-out 6 alternate; }
+    .mas-a-runplace .mas-leg-l { animation: masRunLegA 0.24s linear 6 alternate; }
+    .mas-a-runplace .mas-leg-r { animation: masRunLegB 0.24s linear 6 alternate; }
+    .mas-a-runplace .mas-arm-l { animation: masSwingA 0.24s linear 6 alternate; }
+    .mas-a-runplace .mas-arm-r { animation: masSwingA 0.24s linear 6 alternate; }
+    @keyframes masRunPlace { from { transform: translateY(0) rotate(5deg); } to { transform: translateY(-22px) rotate(5deg); } }
+
+    .mas-a-kick .mas-all { animation: masKickBody 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-kick .mas-leg-r { animation: masKickR 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-kick .mas-leg-l { animation: masKickL 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masKickBody { 0%, 44%, 88%, 100% { transform: rotate(0); } 18%, 30% { transform: rotate(-8deg); } 62%, 74% { transform: rotate(8deg); } }
+    @keyframes masKickR { 0%, 40%, 100% { transform: rotate(0); } 18%, 30% { transform: rotate(-62deg); } }
+    @keyframes masKickL { 0%, 48%, 88%, 100% { transform: rotate(0); } 62%, 74% { transform: rotate(62deg); } }
+
+    .mas-a-splitjump .mas-all { animation: masJump 1.6s cubic-bezier(0.3, 0.6, 0.4, 1) var(--mas-iter, 1); }
+    .mas-a-splitjump .mas-leg-l { animation: masSplitL 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-splitjump .mas-leg-r { animation: masSplitR 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-splitjump .mas-arm-l { animation: masArmUpL 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-splitjump .mas-arm-r { animation: masArmUpR 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masSplitL { 0%, 20%, 50%, 100% { transform: rotate(0); } 30%, 40% { transform: rotate(36deg); } }
+    @keyframes masSplitR { 0%, 20%, 50%, 100% { transform: rotate(0); } 30%, 40% { transform: rotate(-36deg); } }
+
+    .mas-a-wiggle .mas-arm-r { animation: masSwingB 0.16s linear 8 alternate; }
+    .mas-a-wiggle .mas-arm-l { animation: masSwingB 0.16s linear 8 alternate; }
+    .mas-a-wiggle .mas-all { animation: masWobble 1.3s ease-in-out var(--mas-iter, 1); }
+
+    .mas-a-zoom .mas-all { animation: masZoom 1.4s cubic-bezier(0.3, 1.3, 0.5, 1) var(--mas-iter, 1); }
+    @keyframes masZoom { 0%, 70%, 100% { transform: scale(1) rotate(0); } 25% { transform: scale(1.34) rotate(-4deg); } 45% { transform: scale(1.34) rotate(4deg); } }
+
+    .mas-a-dizzy .mas-all { animation: masDizzy 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masDizzy { 0%, 84%, 100% { transform: rotate(0) translateX(0); } 14% { transform: rotate(-10deg) translateX(-14px); } 30% { transform: rotate(8deg) translateX(12px); } 46% { transform: rotate(-7deg) translateX(-10px); } 62% { transform: rotate(9deg) translateX(8px); } 74% { transform: rotate(-4deg) translateX(-4px); } }
+
+    .mas-a-moonbounce .mas-all { animation: masMoonbounce 1.8s ease-in-out var(--mas-iter, 1); }
+    .mas-a-moonbounce .mas-arm-l { animation: masSwingA 0.45s ease-in-out 4 alternate; }
+    .mas-a-moonbounce .mas-arm-r { animation: masSwingB 0.45s ease-in-out 4 alternate; }
+    @keyframes masMoonbounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 8% { transform: translateY(0) scale(1.08, 0.9); } 50% { transform: translateY(-160px) scale(0.98, 1.03); } 92% { transform: translateY(0) scale(1.06, 0.93); } }
+
+    .mas-a-tapdance .mas-leg-l { animation: masStepA 0.14s linear 10 alternate; }
+    .mas-a-tapdance .mas-leg-r { animation: masStepB 0.14s linear 10 alternate; }
+    .mas-a-tapdance .mas-all { animation: masTap 0.14s ease-in-out 10 alternate; }
+    @keyframes masTap { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+
+    .mas-a-conga .mas-all { animation: masConga 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-conga .mas-leg-l { animation: masStepA 0.2s linear 8 alternate; }
+    .mas-a-conga .mas-leg-r { animation: masStepB 0.2s linear 8 alternate; }
+    .mas-a-conga .mas-arm-r { animation: masArmsHoldR 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masConga { 0%, 100% { transform: translate(0, 0); } 12% { transform: translate(-48px, -26px); } 25% { transform: translate(-48px, 0); } 37% { transform: translate(48px, -26px); } 50% { transform: translate(48px, 0); } 62% { transform: translate(-48px, -26px); } 75% { transform: translate(-48px, 0); } 87% { transform: translate(0, -26px); } }
+
+    .mas-a-shrug .mas-all { animation: masShrugBody 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-shrug .mas-arm-r { animation: masShrugR 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-shrug .mas-arm-l { animation: masShrugL 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masShrugBody { 0%, 40%, 80%, 100% { transform: scale(1, 1); } 20%, 60% { transform: scale(1.05, 0.95); } }
+    @keyframes masShrugR { 0%, 40%, 80%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-18deg); } }
+    @keyframes masShrugL { 0%, 40%, 80%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(18deg); } }
+
+    .mas-a-lap .mas-all { animation: masLapX 1.8s linear var(--mas-iter, 1); }
+    .mas-a-lap .mas-turn { animation: masLapFlip 1.8s steps(1, end) var(--mas-iter, 1); }
+    .mas-a-lap .mas-leg-l { animation: masRunLegA 0.18s linear 10 alternate; }
+    .mas-a-lap .mas-leg-r { animation: masRunLegB 0.18s linear 10 alternate; }
+    @keyframes masLapX { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(150px); } 75% { transform: translateX(-150px); } }
+    @keyframes masLapFlip { 0%, 75%, 100% { transform: scaleX(1); } 25% { transform: scaleX(-1); } }
+
+    .mas-a-heartbeat .mas-all { animation: masHeartbeat 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masHeartbeat { 0%, 28%, 56%, 84%, 100% { transform: scale(1); } 10%, 66% { transform: scale(1.1); } 20%, 76% { transform: scale(1.06); } 14%, 70% { transform: scale(1.02); } }
+
+    .mas-a-limbo .mas-all { animation: masLimbo 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-limbo .mas-arm-l { animation: masSwingB 0.4s ease-in-out 4 alternate; }
+    .mas-a-limbo .mas-arm-r { animation: masSwingA 0.4s ease-in-out 4 alternate; }
+    @keyframes masLimbo { 0%, 78%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-21deg); } }
+
+    .mas-a-stomp .mas-all { animation: masStompBody 1.4s ease-in var(--mas-iter, 1); }
+    .mas-a-stomp .mas-leg-r { animation: masStompR 1.4s ease-in var(--mas-iter, 1); }
+    .mas-a-stomp .mas-leg-l { animation: masStompL 1.4s ease-in var(--mas-iter, 1); }
+    @keyframes masStompBody { 0%, 18%, 36%, 58%, 76%, 100% { transform: scale(1, 1); } 24%, 64% { transform: scale(1.1, 0.9); } }
+    @keyframes masStompR { 0%, 24%, 100% { transform: rotate(0); } 10%, 18% { transform: rotate(-34deg); } }
+    @keyframes masStompL { 0%, 40%, 64%, 100% { transform: rotate(0); } 50%, 58% { transform: rotate(34deg); } }
+
+    .mas-a-tada .mas-all { animation: masTadaBig 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-tada .mas-arm-l { animation: masArmsHoldL 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-tada .mas-arm-r { animation: masArmsHoldR 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masTadaBig { 0%, 86%, 100% { transform: scale(1) rotate(0); } 10%, 18% { transform: scale(0.9) rotate(-4deg); } 30%, 50%, 70% { transform: scale(1.14) rotate(4deg); } 40%, 60% { transform: scale(1.14) rotate(-4deg); } }
+
+    .mas-a-hula .mas-all { animation: masHula 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-hula .mas-arm-l { animation: masSwingA 0.5s ease-in-out 3 alternate; }
+    .mas-a-hula .mas-arm-r { animation: masSwingA 0.5s ease-in-out 3 alternate; }
+    @keyframes masHula { 0%, 100% { transform: translateX(0) rotate(0); } 17%, 50%, 83% { transform: translateX(-18px) rotate(4deg); } 33%, 67% { transform: translateX(18px) rotate(-4deg); } }
+
+    .mas-a-disco .mas-all { animation: masDiscoBody 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-disco .mas-arm-r { animation: masDiscoR 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-disco .mas-arm-l { animation: masDiscoL 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masDiscoBody { 0%, 50%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-6deg) translateY(-14px); } 75% { transform: rotate(6deg) translateY(-14px); } }
+    @keyframes masDiscoR { 0%, 50%, 100% { transform: rotate(0); } 12%, 38% { transform: rotate(-50deg); } 62%, 88% { transform: rotate(34deg); } }
+    @keyframes masDiscoL { 0%, 50%, 100% { transform: rotate(0); } 12%, 38% { transform: rotate(-34deg); } 62%, 88% { transform: rotate(50deg); } }
+
+    .mas-a-robot .mas-all { animation: masRobotBody 1.6s steps(1, end) var(--mas-iter, 1); }
+    .mas-a-robot .mas-arm-r { animation: masRobotR 1.6s steps(1, end) var(--mas-iter, 1); }
+    .mas-a-robot .mas-arm-l { animation: masRobotL 1.6s steps(1, end) var(--mas-iter, 1); }
+    @keyframes masRobotBody { 0%, 25%, 50%, 75%, 100% { transform: rotate(0); } 12% { transform: rotate(-7deg); } 37% { transform: rotate(7deg); } 62% { transform: rotate(-7deg); } 87% { transform: rotate(0) translateY(-10px); } }
+    @keyframes masRobotR { 0%, 50%, 100% { transform: rotate(0); } 12%, 62% { transform: rotate(-40deg); } 37%, 87% { transform: rotate(24deg); } }
+    @keyframes masRobotL { 0%, 50%, 100% { transform: rotate(0); } 12%, 62% { transform: rotate(-24deg); } 37%, 87% { transform: rotate(40deg); } }
+
+    .mas-a-drumroll .mas-arm-r { animation: masSwingA 0.1s linear 8 alternate, masArmUpR 0.6s ease-out 0.8s 1; }
+    .mas-a-drumroll .mas-arm-l { animation: masSwingA 0.1s linear 8 alternate, masArmUpL 0.6s ease-out 0.8s 1; }
+    .mas-a-drumroll .mas-all { animation: masNod 1.4s ease-in-out var(--mas-iter, 1); }
+
+    .mas-a-hattip .mas-hat { animation: masHatTip 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-hattip .mas-arm-r { animation: masSaluteArm 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-hattip .mas-all { animation: masBow 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masHatTip { 0%, 76%, 100% { transform: translateY(0) rotate(0); } 20%, 58% { transform: translateY(-46px) rotate(-22deg); } }
+
+    .mas-a-excited .mas-all { animation: masExcited 0.09s linear 12 alternate; }
+    .mas-a-excited .mas-arm-l { animation: masArmsHoldL 1.2s ease-in-out 1; }
+    .mas-a-excited .mas-arm-r { animation: masArmsHoldR 1.2s ease-in-out 1; }
+    @keyframes masExcited { from { transform: translate(-6px, 0); } to { transform: translate(6px, -8px); } }
+
+    .mas-a-swim .mas-all { animation: masSway 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-swim .mas-arm-r { animation: masSwimR 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-swim .mas-arm-l { animation: masSwimL 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masSwimR { 0%, 33%, 66%, 100% { transform: rotate(18deg); } 16%, 50%, 83% { transform: rotate(-62deg); } }
+    @keyframes masSwimL { 0%, 33%, 66%, 100% { transform: rotate(62deg); } 16%, 50%, 83% { transform: rotate(-18deg); } }
+
+    .mas-a-twist .mas-turn { animation: masTwist 1.4s ease-in-out var(--mas-iter, 1); }
+    .mas-a-twist .mas-leg-l { animation: masStepA 0.18s linear 8 alternate; }
+    .mas-a-twist .mas-leg-r { animation: masStepB 0.18s linear 8 alternate; }
+    .mas-a-twist .mas-arm-l { animation: masSwingA 0.35s ease-in-out 4 alternate; }
+    .mas-a-twist .mas-arm-r { animation: masSwingA 0.35s ease-in-out 4 alternate; }
+    @keyframes masTwist { 0%, 25%, 50%, 75%, 100% { transform: scaleX(1); } 12%, 37%, 62%, 87% { transform: scaleX(0.6); } }
+
+    .mas-a-skip .mas-all { animation: masSkip 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-skip .mas-leg-l { animation: masStepA 0.2s linear 8 alternate; }
+    .mas-a-skip .mas-leg-r { animation: masStepB 0.2s linear 8 alternate; }
+    @keyframes masSkip { 0%, 100% { transform: translate(0, 0); } 12% { transform: translate(-18px, -44px); } 25% { transform: translate(-36px, 0); } 37% { transform: translate(0, -44px); } 50% { transform: translate(36px, 0); } 62% { transform: translate(18px, -44px); } 75% { transform: translate(0, 0); } 87% { transform: translate(0, -30px); } }
+
+    .mas-a-tiptoe .mas-all { animation: masTiptoe 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-tiptoe .mas-leg-l { animation: masStepA 0.4s ease-in-out 4 alternate; }
+    .mas-a-tiptoe .mas-leg-r { animation: masStepB 0.4s ease-in-out 4 alternate; }
+    @keyframes masTiptoe { 0%, 100% { transform: translate(0, 0) scale(1, 1); } 12%, 37%, 62%, 87% { transform: translate(-10px, -20px) scale(0.98, 1.04); } 25%, 50%, 75% { transform: translate(10px, -4px) scale(1, 1); } }
+
+    /* v1.65: naam, stemkeuze */
+    .name-ask { padding: 0 24px 18px; }
+    .name-ask-label { display: block; font-size: 15px; font-weight: 800; margin-bottom: 8px; text-align: center; }
+    .name-input { width: 100%; padding: 14px 16px; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; color: var(--text); font-family: inherit; font-size: 17px; font-weight: 700; outline: none; transition: border-color 0.2s; }
+    .name-input:focus { border-color: var(--accent); }
+    .name-input::placeholder { color: var(--muted); font-weight: 600; }
+    .name-modal-mas { display: flex; justify-content: center; margin: 14px 0 0; --mas-iter: infinite; }
+    .voice-pick { display: flex; gap: 8px; margin-top: 12px; }
+    .voice-select { flex: 1; min-width: 0; padding: 12px; background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; }
+    .voice-test-btn { flex-shrink: 0; padding: 12px 14px; background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .voice-test-btn:active { transform: scale(0.96); }
+    .voice-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+
     /* effectenlaag: reacties en deeltjes, nooit aanklikbaar */
     #mas-fx { position: fixed; top: 0; left: 0; right: 0; height: var(--app-height, 100dvh); pointer-events: none; z-index: 9000; overflow: hidden; }
     /* tekstballon bóven de mascotte: zo blijft de reactie smal en bedekt hij de knop 'Volgende' niet */
@@ -1215,14 +1427,61 @@
     </div>
 
     <div class="settings-section">
-      <div class="settings-section-title">Spraaksnelheid</div>
+      <div class="settings-section-title">Jouw naam</div>
       <div class="settings-row">
-        <div class="settings-row-label">TTS snelheid</div>
+        <div class="settings-row-label">Hoe mag Vocado je noemen?</div>
+        <div class="settings-row-sub">Je naam komt terug in de begroeting en in de complimenten. Hij blijft op dit toestel.</div>
+        <input class="name-input" id="settings-name-input" type="text" maxlength="20" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Je voornaam">
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Spraak</div>
+      <div class="settings-row">
+        <div class="settings-row-label">Stem</div>
+        <div class="settings-row-sub" id="voice-sub">Kies een vrouwen- of mannenstem.</div>
+        <div class="settings-btn-group">
+          <button class="settings-seg-btn tts-gender-btn" data-gender="auto">✨<br><span style="font-size:10px;font-weight:400">Automatisch</span></button>
+          <button class="settings-seg-btn tts-gender-btn" data-gender="f">👩<br><span style="font-size:10px;font-weight:400">Vrouw</span></button>
+          <button class="settings-seg-btn tts-gender-btn" data-gender="m">👨<br><span style="font-size:10px;font-weight:400">Man</span></button>
+        </div>
+        <div class="voice-pick" id="voice-pick">
+          <select class="voice-select" id="voice-select" aria-label="Stem kiezen"></select>
+          <button class="voice-test-btn" id="voice-test">🔊 Luister</button>
+        </div>
+        <div class="voice-note" id="voice-note"></div>
+        <div class="settings-btn-group" id="studio-group" style="display:none;margin-top:12px">
+          <button class="settings-seg-btn tts-studio-btn" data-studio="1">🎙️<br><span style="font-size:10px;font-weight:400">Studiostem</span></button>
+          <button class="settings-seg-btn tts-studio-btn" data-studio="0">📱<br><span style="font-size:10px;font-weight:400">Stem van het toestel</span></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-label">Spreeksnelheid</div>
         <div class="settings-row-sub">Hoe snel spreekt de app de taal uit?</div>
         <div class="settings-btn-group">
           <button class="settings-seg-btn tts-rate-btn" data-rate="0.7">🐢<br><span style="font-size:10px;font-weight:400">Langzaam</span></button>
           <button class="settings-seg-btn tts-rate-btn" data-rate="1.0">🚶<br><span style="font-size:10px;font-weight:400">Normaal</span></button>
           <button class="settings-seg-btn tts-rate-btn" data-rate="1.3">🏃<br><span style="font-size:10px;font-weight:400">Snel</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Geluid en trillingen</div>
+      <div class="settings-row">
+        <div class="settings-row-label">Geluidseffecten</div>
+        <div class="settings-row-sub">Een toontje bij een goed of fout antwoord, bij een reeks en na een les. Los van de uitspraak.</div>
+        <div class="settings-btn-group">
+          <button class="settings-seg-btn sounds-btn" data-on="1">🔔<br><span style="font-size:10px;font-weight:400">Aan</span></button>
+          <button class="settings-seg-btn sounds-btn" data-on="0">🔕<br><span style="font-size:10px;font-weight:400">Uit</span></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-label">Trillingen</div>
+        <div class="settings-row-sub" id="haptics-sub">Een korte trilling bij een antwoord.</div>
+        <div class="settings-btn-group">
+          <button class="settings-seg-btn haptics-btn" data-on="1">📳<br><span style="font-size:10px;font-weight:400">Aan</span></button>
+          <button class="settings-seg-btn haptics-btn" data-on="0">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
         </div>
       </div>
     </div>
@@ -1303,7 +1562,7 @@
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.64 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.65 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1319,6 +1578,22 @@
 </div>
 
 <!-- TAAL WISSELEN (v1.49) -->
+<div id="name-modal" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="name-modal-title">Hoe heet je?</div>
+      <button class="modal-close" id="name-modal-close" aria-label="Sluiten">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="name-modal-mas" id="name-modal-mas"></div>
+      <p class="settings-row-sub">Dan kan Vocado je bij je naam noemen. Je naam blijft op dit toestel en je kunt hem altijd wijzigen bij Instellingen.</p>
+      <input class="name-input" id="name-modal-input" type="text" maxlength="20" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Je voornaam">
+      <button class="lc-btn primary" id="name-modal-save" style="margin-top:14px">Opslaan</button>
+      <button class="lc-btn secondary" id="name-modal-skip">Liever niet</button>
+    </div>
+  </div>
+</div>
+
 <div id="lang-modal" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
   <div class="modal">
     <div class="modal-head">
@@ -1337,6 +1612,10 @@
   <div class="lang-header">
     <div class="lang-logo" id="lang-logo"></div>
     <p class="lang-tagline">Kies een taal om te beginnen</p>
+  </div>
+  <div class="name-ask" id="lang-name-ask">
+    <label class="name-ask-label" for="lang-name-input">Hoe heet je?</label>
+    <input class="name-input" id="lang-name-input" type="text" maxlength="20" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Je voornaam (mag ook later)">
   </div>
   <div class="lang-grid" id="lang-grid"></div>
 </div>
@@ -1476,7 +1755,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=58';
+  import './js/app.js?v=59';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {

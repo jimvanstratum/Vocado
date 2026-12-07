@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocado-20261207-1925';
+const CACHE_NAME = 'vocado-20261207-2026';
 const ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   './js/conjugation_es.js',
   './js/conjugation_en.js',
   './js/mascot.js',
+  './js/fx.js',
   './js/srs.js',
   './js/idmap.js',
   './js/progress.js',

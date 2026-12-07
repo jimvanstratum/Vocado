@@ -4,11 +4,11 @@
  * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro
  */
 
-import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=20';
+import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=21';
 import { updateWordState, qualityFromResult } from './srs.js?v=21';
 import { recordAnswer } from './progress.js?v=20';
-import { introMascot, wordEmoji } from './mascot.js?v=1';
-import { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors } from './conjugation_en.js?v=1';
+import { introMascot, wordEmoji } from './mascot.js?v=2';
+import { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors } from './conjugation_en.js?v=2';
 import { getLang } from './lang.js?v=3';
 import { ES_PRONOUNS, ES_TENSE_LABELS, esIsConjugatable, esCanUseTense, esConjugateAccepted, esPickTense } from './conjugation_es.js?v=4';
 
@@ -748,40 +748,42 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
     queue.push({ type: useListenType ? 'listen-type' : 'type', word, isNew: false });
   });
 
-  // Word-order: voor woorden met 3+ token-zinnen, max 3 per les
-  const woWords = newWords
-    .filter(w => sentenceToTokens(w.ex).length >= 3)
-    .slice(0, 3);
-  woWords.forEach(word => {
-    queue.push({ type: 'word-order', word, isNew: false });
-  });
+  // ── Zinsoefeningen (v1.65) ─────────────────────────────────────────────────
+  // Elke zinsoefening gebruikt de voorbeeldzin van één woord. Voorheen kozen alle soorten de eerste woorden
+  // van de les (.slice(0, n)), waardoor het eerste woord tot vijf oefeningen met dezelfde zin kreeg — na het
+  // schudden soms drie keer achter elkaar. Nu verdelen we ze: steeds het woord met de minste zinsoefeningen,
+  // en hooguit 2 per woord.
+  const sentLoad = new Map();
+  const pickSpread = (eligible, n) => {
+    const picked = shuffleEx(eligible.filter(w => (sentLoad.get(w.id) || 0) < 2))
+      .sort((x, y) => (sentLoad.get(x.id) || 0) - (sentLoad.get(y.id) || 0))
+      .slice(0, n);
+    picked.forEach(w => sentLoad.set(w.id, (sentLoad.get(w.id) || 0) + 1));
+    return picked;
+  };
+  const gapWords = newWords.filter(w => makeGapSentence(w) !== null);
 
-  // Zinsoefening: max 2 per les, aangeboden nadat woord al geproduceerd is
-  const scWords = newWords.filter(w => w.ex && w.exNl).slice(0, 2);
-  scWords.forEach(word => {
-    queue.push({ type: 'sentence-choice', word, isNew: false });
-  });
+  // Word-order: voor woorden met 3+ token-zinnen, max 3 per les
+  pickSpread(newWords.filter(w => sentenceToTokens(w.ex).length >= 3), 3)
+    .forEach(word => queue.push({ type: 'word-order', word, isNew: false }));
 
   // Gat-invullen (MC): max 3 per les, alleen voor woorden waar een gat gemaakt kan worden
-  const fibWords = newWords.filter(w => makeGapSentence(w) !== null).slice(0, 3);
-  fibWords.forEach(word => {
-    queue.push({ type: 'fill-in-blank-mc', word, isNew: false });
-  });
+  pickSpread(gapWords, 3).forEach(word => queue.push({ type: 'fill-in-blank-mc', word, isNew: false }));
+
+  // Zinsoefening: max 2 per les
+  pickSpread(newWords.filter(w => w.ex && w.exNl), 2)
+    .forEach(word => queue.push({ type: 'sentence-choice', word, isNew: false }));
+
+  // Fout zoeken: max 2 per les, voor woorden met een vindbaar doelwoord in de zin
+  pickSpread(gapWords, 2).forEach(word => queue.push({ type: 'find-error', word, isNew: false }));
+
+  // Zinsdictee: max 2 per les, alleen als TTS beschikbaar
+  if (ttsOk) pickSpread(newWords.filter(w => w.ex), 2).forEach(word => queue.push({ type: 'sentence-dictation', word, isNew: false }));
 
   // Koppelen: 1 groepsoefening per les met 4 willekeurige woorden uit de les
   if (newWords.length >= 4) {
     const matchWords = shuffleEx([...newWords]).slice(0, 4);
     queue.push({ type: 'matching', words: matchWords, isNew: false });
-  }
-
-  // Fout zoeken: max 2 per les, voor woorden met een vindbaar doelwoord in de zin
-  const feWords = newWords.filter(w => makeGapSentence(w) !== null).slice(0, 2);
-  feWords.forEach(word => queue.push({ type: 'find-error', word, isNew: false }));
-
-  // Zinsdictee: max 2 per les, alleen als TTS beschikbaar
-  if (ttsOk) {
-    const sdWords = newWords.filter(w => w.ex).slice(0, 2);
-    sdWords.forEach(word => queue.push({ type: 'sentence-dictation', word, isNew: false }));
   }
 
   // Categorie sorteren: 1 per les als er 2+ categorieën zijn
@@ -821,10 +823,54 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   const csReview = buildCategoryGroups(reviewWords);
   if (csReview) queue.push({ type: 'category-sort', words: [...csReview[0], ...csReview[1]], isNew: false });
 
-  // Flashcards eerst (introductie), rest geshuffled
+  // Flashcards eerst (introductie), rest geschud en daarna uit elkaar gezet (v1.65)
   const flashcards = queue.filter(e => e.type === 'flashcard');
-  const rest = shuffleEx(queue.filter(e => e.type !== 'flashcard'));
+  const rest = spaceOut(shuffleEx(queue.filter(e => e.type !== 'flashcard')), flashcards[flashcards.length - 1]);
   return [...flashcards, ...rest];
+}
+
+const SENTENCE_TYPES = new Set(['word-order', 'sentence-choice', 'fill-in-blank-mc', 'fill-in-blank-type', 'find-error', 'sentence-dictation']);
+
+/**
+ * Zet een geschudde rij uit elkaar: nooit twee oefeningen over hetzelfde woord direct na elkaar, en tussen
+ * twee oefeningen met dezelfde voorbeeldzin minstens drie andere.
+ * Uit de oefeningen die op een plek passen kiezen we die van het woord met de meeste resterende oefeningen
+ * (anders blijven er aan het eind alleen oefeningen van één woord over); bij gelijke stand beslist de
+ * geschudde volgorde. Blijft er toch een botsing, dan proberen we een andere schudding en houden de beste.
+ * @param {object[]} list  geschudde oefeningen
+ * @param {object} [prev]  de oefening die eraan voorafgaat (laatste flashcard)
+ */
+export function spaceOut(list, prev) {
+  const wid = e => (e && e.word ? e.word.id : null);                 // groepsoefeningen (koppelen, sorteren) tellen niet mee
+  const arrange = (items) => {
+    const pool = [...items], out = [];
+    const left = new Map();
+    pool.forEach(e => { if (wid(e) !== null) left.set(wid(e), (left.get(wid(e)) || 0) + 1); });
+    let clashes = 0;
+    while (pool.length) {
+      const last = wid(out.length ? out[out.length - 1] : prev);
+      const recentSent = new Set(out.slice(-3).filter(e => SENTENCE_TYPES.has(e.type)).map(wid));
+      const sameWord = e => wid(e) !== null && wid(e) === last;
+      const sameSent = e => SENTENCE_TYPES.has(e.type) && recentSent.has(wid(e));
+      let best = -1, bestLeft = -1;
+      pool.forEach((e, i) => {
+        if (sameWord(e) || sameSent(e)) return;
+        const l = wid(e) === null ? 0.5 : left.get(wid(e));        // groepsoefening: lage voorrang, wel inzetbaar
+        if (l > bestLeft) { best = i; bestLeft = l; }
+      });
+      if (best < 0) { clashes++; best = pool.findIndex(e => !sameWord(e)); if (best < 0) best = 0; }
+      const [e] = pool.splice(best, 1);
+      if (wid(e) !== null) left.set(wid(e), left.get(wid(e)) - 1);
+      out.push(e);
+    }
+    return { out, clashes };
+  };
+  let bestRun = arrange(list);
+  for (let t = 0; t < 8 && bestRun.clashes > 0; t++) {
+    const run = arrange(shuffleEx([...list]));
+    if (run.clashes < bestRun.clashes) bestRun = run;
+  }
+  return bestRun.out;
 }
 
 
@@ -925,6 +971,7 @@ export function renderFlashcard(exercise, container, onComplete) {
       flipped  = true;
       card.classList.add('flipped');
       actions.style.display = 'flex';
+      window.dispatchEvent(new Event('vocado-flip'));   // v1.65: tikje (fx.js)
       if (hasTTS) speak(word.it);
     } else {
       // Volgende klikken: toggle terug/heen

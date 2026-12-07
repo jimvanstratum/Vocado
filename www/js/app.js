@@ -3,13 +3,14 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech } from './audio.js?v=20';
+import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=21';
+import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=1';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=21';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=20';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=28';
-import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10 } from './settings.js?v=19';
-import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo } from './mascot.js?v=1';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=29';
+import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=20';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=2';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=3';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
@@ -286,7 +287,9 @@ function renderHome() {
   if (cpPct)   cpPct.textContent   = `${coursePct}%`;
   if (cpFill)  cpFill.style.width  = coursePct + '%';
 
-  $id('home-streak').textContent = streak === 0 ? `${getLang().flag} ${getLang().name} · Begin vandaag!` : `${getLang().flag} ${getLang().name} · ${streak} dag${streak !== 1 ? 'en' : ''} op rij 🔥`;
+  // v1.65: met een naam erbij als die is ingesteld ('🇮🇹 Hoi Jim · 3 dagen op rij 🔥')
+  const who = getName() ? `Hoi ${getName()}` : getLang().name;
+  $id('home-streak').textContent = streak === 0 ? `${getLang().flag} ${who} · Begin vandaag!` : `${getLang().flag} ${who} · ${streak} dag${streak !== 1 ? 'en' : ''} op rij 🔥`;
   // Sprint 12: quick-stats verwijderd van homescreen (verplaatst naar Voortgang)
 
   // ── Dagdoel-voortgang ──────────────────────────────────────────────────────
@@ -634,6 +637,7 @@ function renderHome() {
     nextTitle: document.querySelector('#continue-card .continue-card-title')?.textContent || '',
   });
   if (firstBuddy) saveSettings({ playfulIntroSeen: true });
+  maybeAskName();
 }
 
 // ─── LES ──────────────────────────────────────────────────────────────────────
@@ -718,7 +722,7 @@ function showLessonResumeChoice(lessonId, partial) {
 }
 
 function resumeLesson(lessonId, partial) {
-  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
+  resetCombo(); resetFxStreak();   // 'op rij'-tellers van mascotte en geluid
   currentLesson   = getLessonById(lessonId);
   isMilestoneMode = false;
   isReviewMode    = false;
@@ -749,7 +753,7 @@ function resumeLesson(lessonId, partial) {
 }
 
 function beginLesson(lessonId, forceAll = false) {
-  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
+  resetCombo(); resetFxStreak();   // 'op rij'-tellers van mascotte en geluid
   currentLesson   = getLessonById(lessonId);
   isMilestoneMode = false;
   isReviewMode    = false;
@@ -779,7 +783,7 @@ function beginLesson(lessonId, forceAll = false) {
 
 // ─── REVIEW ───────────────────────────────────────────────────────────────────
 function startReview() {
-  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
+  resetCombo(); resetFxStreak();   // 'op rij'-tellers van mascotte en geluid
   isReviewMode  = true;
   currentLesson = null;
   sessionXP = 0; sessionCorrect = 0; sessionTotal = 0; sessionErrors = []; exerciseHistory = [];
@@ -817,7 +821,7 @@ function startReview() {
 
 // ─── FOUTEN HERHALEN ──────────────────────────────────────────────────────────
 function startErrorRetry() {
-  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
+  resetCombo(); resetFxStreak();   // 'op rij'-tellers van mascotte en geluid
   const errorWords = sessionErrors
     .map(e => VOCAB.find(w => w.it === e.it))
     .filter(Boolean);
@@ -1025,6 +1029,7 @@ function showLessonComplete() {
   $id('lc-next')?.addEventListener('click', () => navigate('lesson', { lessonId: currentLesson.id + 1 }));
   $id('lc-retry-errors')?.addEventListener('click', startErrorRetry);
   playScene();
+  feedback('complete');
 }
 
 function showReviewComplete() {
@@ -1069,11 +1074,12 @@ function showReviewComplete() {
   $id('lc-home').addEventListener('click', () => navigate('home'));
   $id('lc-retry-errors')?.addEventListener('click', startErrorRetry);
   playScene();
+  feedback('complete');
 }
 
 // ─── TOETSLES (MILESTONE QUIZ) ────────────────────────────────────────────────
 function startMilestoneQuiz(checkpoint) {
-  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
+  resetCombo(); resetFxStreak();   // 'op rij'-tellers van mascotte en geluid
   isMilestoneMode  = true;
   currentMilestone = checkpoint;
   isReviewMode     = false;
@@ -1147,13 +1153,15 @@ function showMilestoneComplete(checkpoint, accuracy, xpEarned) {
   $id('lc-retry')?.addEventListener('click', () => startMilestoneQuiz(checkpoint));
   $id('lc-home').addEventListener('click', () => navigate('home'));
   playScene();
+  feedback(passed ? 'complete' : 'again');
 }
 
 function resultMedal(accuracy) {
-  if (accuracy >= 90) return { emoji: '🏆', medal: 'Uitstekend!' };
-  if (accuracy >= 70) return { emoji: '🌟', medal: 'Goed gedaan!' };
-  if (accuracy >= 50) return { emoji: '👍', medal: 'Redelijk goed!' };
-  return { emoji: '💪', medal: 'Blijf oefenen!' };
+  const n = getName() ? `, ${getName()}` : '';   // v1.65: 'Uitstekend, Jim!'
+  if (accuracy >= 90) return { emoji: '🏆', medal: `Uitstekend${n}!` };
+  if (accuracy >= 70) return { emoji: '🌟', medal: `Goed gedaan${n}!` };
+  if (accuracy >= 50) return { emoji: '👍', medal: `Redelijk goed${n}!` };
+  return { emoji: '💪', medal: `Blijf oefenen${n}!` };
 }
 
 // ─── INSTELLINGEN ─────────────────────────────────────────────────────────────
@@ -1213,6 +1221,31 @@ function renderSettings() {
     });
   });
 
+  // v1.65: naam
+  const nameIn = $id('settings-name-input');
+  if (nameIn && document.activeElement !== nameIn) {
+    nameIn.value = getName();
+    nameIn.onchange = () => { const saved = setName(nameIn.value); nameIn.value = saved; showToast(saved ? `Hoi ${saved}!` : 'Naam gewist'); };
+  }
+
+  // v1.65: stem (man/vrouw, keuzelijst, proefluisteren)
+  renderVoiceSettings();
+
+  // v1.65: geluidseffecten en trillingen, los van elkaar
+  const onOff = (cls, key, demo) => document.querySelectorAll(cls).forEach(btn => {
+    const val = btn.dataset.on === '1';
+    btn.classList.toggle('active', val === (settings[key] !== false));
+    const newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+    newBtn.addEventListener('click', () => { saveSettings({ [key]: val }); if (val) demo(); renderSettings(); });
+  });
+  onOff('.sounds-btn', 'sounds', () => playSound('correct', true));
+  onOff('.haptics-btn', 'haptics', () => haptic('correct', true));
+  const hs = $id('haptics-sub');
+  if (hs) hs.textContent = hapticsSupported()
+    ? 'Een korte trilling bij een antwoord. Werkt op Android en op iPhone vanaf iOS 18; op oudere iPhones gebeurt er niets.'
+    : 'Dit toestel kan niet trillen vanuit de browser. Op een telefoon werkt het wel.';
+
   // v1.64: speelse modus aan/uit
   document.querySelectorAll('.playful-btn').forEach(btn => {
     const val = btn.dataset.playful === '1';
@@ -1236,6 +1269,110 @@ function renderSettings() {
       applyTheme(val);
       renderSettings();
     });
+  });
+}
+
+/** v1.65: stemkeuze in Instellingen. Wordt opnieuw gevuld zodra het toestel zijn stemmen heeft geladen. */
+function renderVoiceSettings() {
+  const settings = getSettings();
+  const L = getLang();
+  const gender = settings.ttsGender || 'auto';
+  document.querySelectorAll('.tts-gender-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.gender === gender);
+    btn.onclick = () => {
+      // een andere voorkeur wist de zelf gekozen stem van deze taal, anders verandert er niets hoorbaars
+      const voices = { ...(getSettings().ttsVoices || {}) }; delete voices[L.code];
+      saveSettings({ ttsGender: btn.dataset.gender, ttsVoices: voices });
+      initAudio(); renderVoiceSettings();
+    };
+  });
+  const studio = studioInfo();
+  const useStudio = studio.available && settings.ttsStudio !== false;
+  const sel = $id('voice-select'), pick = $id('voice-pick');
+  const voices = listVoices();
+  if (sel) {
+    const chosen = (settings.ttsVoices || {})[L.code] || '';
+    const tag = v => [v.gender === 'f' ? 'vrouw' : v.gender === 'm' ? 'man' : '', v.quality >= 3 ? 'hoogste kwaliteit' : v.quality === 2 ? 'betere kwaliteit' : ''].filter(Boolean).join(' · ');
+    sel.innerHTML = `<option value="">Automatisch (${L.name})</option>` +
+      voices.map(v => `<option value="${v.uri.replace(/"/g, '&quot;')}"${v.uri === chosen ? ' selected' : ''}>${v.name.replace(/[<>&]/g, '')}${tag(v) ? ' · ' + tag(v) : ''}</option>`).join('');
+    sel.onchange = () => {
+      const all = { ...(getSettings().ttsVoices || {}) };
+      if (sel.value) all[L.code] = sel.value; else delete all[L.code];
+      saveSettings({ ttsVoices: all });
+      initAudio();
+      renderVoiceSettings();
+    };
+  }
+  if (pick) pick.style.display = useStudio ? 'none' : 'flex';
+  const test = $id('voice-test');
+  if (test) test.onclick = () => speak((VOCAB.find(w => w.ex) || {}).ex || L.name);
+  // studiostem aan/uit (alleen zichtbaar als er opnames voor deze taal zijn)
+  const sg = $id('studio-group');
+  if (sg) sg.style.display = studio.available ? 'flex' : 'none';
+  document.querySelectorAll('.tts-studio-btn').forEach(btn => {
+    btn.classList.toggle('active', (btn.dataset.studio === '1') === useStudio);
+    btn.onclick = () => { saveSettings({ ttsStudio: btn.dataset.studio === '1' }); renderVoiceSettings(); speak((VOCAB.find(w => w.ex) || {}).ex || L.name); };
+  });
+  const sub = $id('voice-sub');
+  if (sub) sub.textContent = useStudio
+    ? `De ${L.adj} woorden en zinnen worden uitgesproken door een opgenomen studiostem.`
+    : `Kies een vrouwen- of mannenstem voor ${L.name}, of kies zelf een stem uit de lijst.`;
+  const note = $id('voice-note');
+  if (note) {
+    const parts = [];
+    if (useStudio) {
+      const want = gender === 'm' ? 'm' : 'f';
+      if (!studio.voices[want]) parts.push(`Van de ${want === 'm' ? 'mannenstem' : 'vrouwenstem'} zijn nog geen opnames; je hoort de andere stem.`);
+      parts.push('Losse woorddelen en vervoegingen komen van de stem van het toestel.');
+    } else {
+      if (isGenderMissing()) parts.push(`Op dit toestel staat geen ${gender === 'm' ? 'mannenstem' : 'vrouwenstem'} voor ${L.name}. Je hoort nu de standaardstem.`);
+      if (!voices.length) parts.push(`Dit toestel meldt geen ${L.adj} stemmen. Installeer er een via de instellingen van je toestel.`);
+      parts.push(`Klinkt de stem blikkerig? Zet een betere stem op je toestel. iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › ${L.name}, en kies een stem met 'Verbeterd' of 'Premium'. Android: Instellingen › Tekst-naar-spraak. Daarna staat hij in deze lijst.`);
+    }
+    note.textContent = parts.join(' ');
+  }
+}
+
+// ── v1.65: naam ───────────────────────────────────────────────────────────────
+function openNameModal() {
+  const m = $id('name-modal');
+  if (!m) return;
+  $id('name-modal-mas').innerHTML = isPlayful() ? mascotSVG({ mood: 'happy', acc: ['flower'], anim: 'wave', size: 92 }) : '';
+  $id('name-modal-input').value = getName();
+  m.style.display = 'flex';
+  setTimeout(() => $id('name-modal-input').focus(), 150);
+}
+function closeNameModal(save) {
+  const m = $id('name-modal');
+  if (!m || m.style.display === 'none') return;
+  m.style.display = 'none';
+  const typed = $id('name-modal-input').value;
+  if (save && typed.trim()) { const n = setName(typed); showToast(`Leuk je te ontmoeten, ${n}!`); feedback('pop'); }
+  else saveSettings({ nameAsked: true });
+  if (document.querySelector('#screen-home.active')) renderHome();
+}
+/** Vraag bestaande gebruikers één keer naar hun naam (nieuwe gebruikers vullen hem in bij de taalkeuze). */
+function maybeAskName() {
+  const st = getSettings();
+  if (st.name || st.nameAsked || !hasChosenLang()) return;
+  setTimeout(() => { if (document.querySelector('#screen-home.active') && !getSettings().nameAsked) openNameModal(); }, 900);
+}
+function initNameUI() {
+  $id('name-modal-save')?.addEventListener('click', () => closeNameModal(true));
+  $id('name-modal-skip')?.addEventListener('click', () => closeNameModal(false));
+  $id('name-modal-close')?.addEventListener('click', () => closeNameModal(false));
+  $id('name-modal')?.addEventListener('click', e => { if (e.target.id === 'name-modal') closeNameModal(false); });
+  $id('name-modal-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') closeNameModal(true); });
+  // Stemmenlijst verversen als het toestel zijn stemmen (of de studio-index) pas later levert
+  window.addEventListener('vocado-voices', () => { if (document.querySelector('#screen-settings.active')) renderVoiceSettings(); });
+  // Af en toe de naam in de melding onder een goed antwoord ('✓ Correct, Jim!')
+  window.addEventListener('vocado-answer', e => {
+    const name = getName();
+    if (!name || !e.detail?.correct || Math.random() > 0.4) return;
+    setTimeout(() => {
+      const fb = document.querySelector('#exercise-container .mc-feedback.show, #exercise-container .type-feedback.show');
+      if (fb && /^\s*✓ (Correct|Goed)!/.test(fb.innerHTML)) fb.innerHTML = fb.innerHTML.replace(/✓ (Correct|Goed)!/, `✓ $1, ${name}!`);
+    }, 40);
   });
 }
 
@@ -1527,7 +1664,12 @@ async function switchLang(code) {
   applyLangUI();
   navigate(isPlacementDone() ? 'home' : 'placement');
 }
-function chooseLang(code) { switchLang(code); }
+function chooseLang(code) {
+  // v1.65: de naam die bij de taalkeuze is ingevuld (mag leeg blijven)
+  const typed = $id('lang-name-input')?.value || '';
+  if (typed.trim()) setName(typed); else saveSettings({ nameAsked: true });
+  switchLang(code);
+}
 
 /** Titel, versieregel, vlagknop en woordenboekfilters van de actieve taal. */
 function applyLangUI() {
@@ -1546,6 +1688,8 @@ function applyLangUI() {
 function renderLangScreen() {
   const grid = $id('lang-grid');
   if (!grid) return;
+  const nameIn = $id('lang-name-input');
+  if (nameIn && !nameIn.value) nameIn.value = getName();
   grid.innerHTML = Object.values(LANGS).map(L => `
     <button class="lang-card lang-available" data-lang="${L.code}">
       <span class="lang-flag">${L.flag}</span>
@@ -1626,6 +1770,8 @@ async function init() {
   const settings = getSettings();
   applyTheme(settings.theme || 'auto');  // Sprint 10: thema toepassen
   initPlayful();                          // v1.64: speelse modus (mascotte luistert naar antwoorden)
+  initFx();                               // v1.65: geluidseffecten en trillingen
+  initNameUI();                           // v1.65: naam vragen en in feedback gebruiken
   initAudio();
   setTTSRate(settings.ttsRate);
   updateStreak();
