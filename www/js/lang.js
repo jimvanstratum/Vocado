@@ -16,6 +16,14 @@ export const LANGS = {
     articleHint: 'Lidwoorden: el, la, los, las',
     keys: { progress: 'vocado_es_progress_v1', srs: 'vocado_es_srs_v1', placement: 'placementDone_es' },
   },
+  // v1.64: Engels (Brits). Zelfstandige naamwoorden staan zonder lidwoord in de lijst, werkwoorden met 'to';
+  // articleRe haalt 'the/a/an/to' weg zodat een antwoord met of zonder die woorden goed telt.
+  en: {
+    code: 'en', name: 'Engels', adj: 'Engelse', flag: '🇬🇧', tts: 'en-GB', levels: 'A1',
+    articleRe: /^(the |a |an |to )/i,
+    articleHint: 'Werkwoorden staan er met "to" voor: to eat',
+    keys: { progress: 'vocado_en_progress_v1', srs: 'vocado_en_srs_v1', placement: 'placementDone_en' },
+  },
 };
 
 const ACTIVE_KEY = 'vocado_active_lang';

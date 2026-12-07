@@ -1,0 +1,236 @@
+[
+  {
+    "id": "r10",
+    "milestone": 10,
+    "level": "A1",
+    "title": "My name is Tom",
+    "text": "Hello! My name is Tom. I am nine. I live in a small house in York with my mother, my father and my sister Lucy. Lucy is six.\nOur house has a kitchen, a bathroom and three bedrooms. My bed is blue and my door is red. For lunch we eat bread, fruit and a sandwich. For dinner we have rice with meat. Good night!",
+    "questions": [
+      {
+        "q": "Hoe oud is Tom?",
+        "options": [
+          "Zes jaar",
+          "Negen jaar",
+          "Tien jaar",
+          "Drie jaar"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Welke kleur heeft de deur van Tom?",
+        "options": [
+          "Blauw",
+          "Groen",
+          "Wit",
+          "Rood"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat eet het gezin 's avonds?",
+        "options": [
+          "Rijst met vlees",
+          "Brood en fruit",
+          "Een boterham",
+          "Friet"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r20",
+    "milestone": 20,
+    "level": "A1",
+    "title": "A Saturday in London",
+    "text": "Today is Saturday. It is cold, but the sun is in the sky. Mia and her father take the train to London.\nIn a big shop Mia wants to buy a red coat and new shoes. The coat is too expensive, but the shoes are cheap. Then they go to a museum. In the afternoon they play football in the park. In the evening they take the bus to the station.",
+    "questions": [
+      {
+        "q": "Hoe is het weer?",
+        "options": [
+          "Het regent",
+          "Het sneeuwt",
+          "Koud, maar de zon schijnt",
+          "Warm en bewolkt"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat is te duur?",
+        "options": [
+          "De jas",
+          "De schoenen",
+          "De hoed",
+          "Het treinkaartje"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Hoe gaan ze 's avonds naar het station?",
+        "options": [
+          "Met de trein",
+          "Met de taxi",
+          "Te voet",
+          "Met de bus"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "r30",
+    "milestone": 30,
+    "level": "A1",
+    "title": "Emma's birthday",
+    "text": "Emma lives in a flat in Bristol. The living room has a green sofa, two chairs and a big lamp. Today it is wet and grey outside, but Emma is happy: it is her birthday! She is ten.\nHer friends come at the weekend. Mum buys apples, bananas, cheese and eggs at the market. Emma gets a new game, a toy rabbit and a purple T-shirt. Dad takes a funny photo and they all laugh.",
+    "questions": [
+      {
+        "q": "Welke kleur heeft de bank?",
+        "options": [
+          "Paars",
+          "Grijs",
+          "Groen",
+          "Bruin"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Hoe oud wordt Emma?",
+        "options": [
+          "Acht jaar",
+          "Tien jaar",
+          "Elf jaar",
+          "Twaalf jaar"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat krijgt Emma voor haar verjaardag?",
+        "options": [
+          "Een fiets en een boek",
+          "Een hond",
+          "Een nieuwe lamp",
+          "Een spel, een speelgoedkonijn en een T-shirt"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "r40",
+    "milestone": 40,
+    "level": "A1",
+    "title": "At the hotel",
+    "text": "The Jansen family is on holiday in Wales. Their hotel is near the sea. The room is small but nice, and there is a swimming pool. Breakfast is at eight.\nIn the morning Daan is ill: he has a headache. Dad asks at reception: \"Excuse me, where is the doctor?\" \"Go straight on and turn left. It is near the river.\" \"Thank you!\" \"You're welcome.\"\nIn the afternoon Daan is happy again. \"I am hungry!\" he says.",
+    "questions": [
+      {
+        "q": "Waar staat het hotel?",
+        "options": [
+          "Vlak bij de zee",
+          "In het bos",
+          "Naast het station",
+          "In Londen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat is er met Daan aan de hand?",
+        "options": [
+          "Hij heeft buikpijn",
+          "Hij heeft hoofdpijn",
+          "Hij is verdwaald",
+          "Hij heeft kiespijn"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Hoe kom je bij de dokter?",
+        "options": [
+          "Rechtsaf bij de kerk",
+          "Met de lift naar boven",
+          "Rechtdoor en dan linksaf",
+          "Over de brug en dan rechts"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "r50",
+    "milestone": 50,
+    "level": "A1",
+    "title": "A cloudy Sunday",
+    "text": "It is Sunday. The weather is cloudy, but it is warm. Ben and his grandmother always walk to a café near the bridge. Ben has a hot chocolate and a biscuit. Grandma drinks tea with milk.\nAt twelve they take the bus home. Ben sits next to the driver. For lunch there is tomato soup and chicken. It is delicious! Next week Ben and his cousin are going to visit their uncle and aunt together.",
+    "questions": [
+      {
+        "q": "Wat drinkt oma?",
+        "options": [
+          "Koffie",
+          "Warme chocolademelk",
+          "Sap",
+          "Thee met melk"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Hoe gaan Ben en oma naar huis?",
+        "options": [
+          "Met de bus",
+          "Te voet",
+          "Met de auto",
+          "Met de trein"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat gaat Ben volgende week doen?",
+        "options": [
+          "Naar het zwembad",
+          "Zijn oom en tante bezoeken",
+          "Naar de tandarts",
+          "Soep koken"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "r60",
+    "milestone": 60,
+    "level": "A1",
+    "title": "A school trip to London",
+    "text": "Mrs Green is a teacher in a small village. Today her class makes a trip to London. They travel by train. In the city they visit an old castle and see the palace of the King. A police officer tells them a story about a queen.\nIn the park they see birds, a dog and a small mouse! After lunch the children sing a song. Then they write a message to their parents: \"London is great!\" Well done, class!",
+    "questions": [
+      {
+        "q": "Wat is het beroep van Mrs Green?",
+        "options": [
+          "Politieagent",
+          "Dokter",
+          "Lerares",
+          "Piloot"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Hoe reist de klas naar Londen?",
+        "options": [
+          "Met de bus",
+          "Met de trein",
+          "Met het vliegtuig",
+          "Met de boot"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat doen de kinderen na de lunch?",
+        "options": [
+          "Ze zingen een liedje en schrijven een bericht",
+          "Ze gaan zwemmen",
+          "Ze spelen voetbal",
+          "Ze kopen cadeaus"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+]

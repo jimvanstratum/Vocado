@@ -54,7 +54,7 @@ for name in ['icon-192.png', 'icon-512.png']:
 
 print('📂  Data laden...')
 # v1.48: data per taal (www/data/<code>/), changelog is gedeeld
-LANG_CODES = ['it', 'es']
+LANG_CODES = ['it', 'es', 'en']
 data_by_lang = {}
 for _code in LANG_CODES:
     _d = os.path.join(WWW, 'data', _code)
@@ -94,7 +94,7 @@ print(f'    ✓ changelog bijgewerkt voor v{_ui_version}')
 print('📦  JavaScript bundelen...')
 
 # Volgorde is belangrijk: afhankelijkheden eerst
-MODULE_ORDER = ['lang.js', 'idmap.js', 'srs.js', 'progress.js', 'settings.js', 'audio.js', 'conjugation_es.js', 'exercises.js', 'app.js']
+MODULE_ORDER = ['lang.js', 'idmap.js', 'srs.js', 'progress.js', 'settings.js', 'audio.js', 'mascot.js', 'conjugation_es.js', 'conjugation_en.js', 'exercises.js', 'app.js']
 parts = []
 
 for fname in MODULE_ORDER:
@@ -123,6 +123,14 @@ for fname in MODULE_ORDER:
 
 bundle = '\n'.join(parts)
 
+# v1.64: alle modules delen in de bundel één scope — dubbele namen op het hoogste niveau geven daar een
+# SyntaxError en dus een wit scherm. Controleer dat hier, in plaats van het pas in de browser te merken.
+_decl = re.findall(r'^(?:async\s+)?(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)', bundle, flags=re.MULTILINE)
+_dup_names = sorted(n for n, c in Counter(_decl).items() if c > 1)
+if _dup_names:
+    sys.exit(f'❌  Dubbele namen in de bundel (hernoem of pak in een afgesloten blok): {_dup_names[:12]}')
+print(f'    ✓ geen botsende namen ({len(_decl)} declaraties)')
+
 
 # ── 3. loadData() vervangen door inline data ───────────────────────────────────
 
@@ -137,11 +145,15 @@ inline_load = (
     '}'
 )
 
-# Vervang de hele loadData functie (geen geneste accolades in origineel)
+# Vervang de hele loadData functie: van de kop tot de eerste regel die alleen uit '}' bestaat.
+# (v1.64: de oude regex stopte bij de eerste '}' en brak sinds v1.48 op de `${code}` in de fetch-paden,
+#  waardoor er een stuk van de functie achterbleef en vocado.html een SyntaxError gaf.)
 bundle, n = re.subn(
-    r'async function loadData\(\)\s*\{[^}]*\}',
+    r'async function loadData\(\)\s*\{.*?\n\}',
     lambda _: inline_load,
-    bundle
+    bundle,
+    count=1,
+    flags=re.DOTALL
 )
 
 if n == 0:
@@ -151,6 +163,20 @@ else:
 
 
 # ── 4. HTML laden en aanpassen ─────────────────────────────────────────────────
+
+# v1.64: syntaxcontrole van de bundel met node (als die er is). De losse modules op GitHub Pages kunnen prima
+# werken terwijl de bundel stuk is — zo was vocado.html van v1.48 t/m v1.63 ongemerkt onbruikbaar.
+import shutil, subprocess, tempfile
+if shutil.which('node'):
+    with tempfile.NamedTemporaryFile('w', suffix='.mjs', delete=False, encoding='utf-8') as _tf:
+        _tf.write(bundle)
+    _res = subprocess.run(['node', '--check', _tf.name], capture_output=True, text=True)
+    os.unlink(_tf.name)
+    if _res.returncode != 0:
+        sys.exit('❌  De bundel bevat een syntaxfout:\n' + _res.stderr[-600:])
+    print('    ✓ bundel is geldig JavaScript (node --check)')
+else:
+    print('    ⚠️  node niet gevonden — syntaxcontrole van de bundel overgeslagen')
 
 print('🏗️   HTML samenstellen...')
 

@@ -8,7 +8,8 @@
     "exNl": "Hallo, hoe gaat het?",
     "lesson": 1,
     "level": "A1",
-    "cat": "begroetingen"
+    "cat": "begroetingen",
+    "emoji": "👋"
   },
   {
     "id": "w002",
@@ -63,7 +64,8 @@
     "exNl": "Heel erg bedankt!",
     "lesson": 1,
     "level": "A1",
-    "cat": "begroetingen"
+    "cat": "begroetingen",
+    "emoji": "🙏"
   },
   {
     "id": "w007",
@@ -96,7 +98,8 @@
     "exNl": "Ja, zeker!",
     "lesson": 2,
     "level": "A1",
-    "cat": "basis"
+    "cat": "basis",
+    "emoji": "✅"
   },
   {
     "id": "w010",
@@ -107,7 +110,8 @@
     "exNl": "Nee, dank je.",
     "lesson": 2,
     "level": "A1",
-    "cat": "basis"
+    "cat": "basis",
+    "emoji": "❌"
   },
   {
     "id": "w011",
@@ -140,7 +144,8 @@
     "exNl": "Het gaat slecht vandaag.",
     "lesson": 2,
     "level": "A1",
-    "cat": "introductie"
+    "cat": "introductie",
+    "emoji": "👎"
   },
   {
     "id": "w014",
@@ -162,7 +167,8 @@
     "exNl": "Aangenaam kennis te maken!",
     "lesson": 2,
     "level": "A1",
-    "cat": "introductie"
+    "cat": "introductie",
+    "emoji": "🤝"
   },
   {
     "id": "w016",
@@ -184,7 +190,8 @@
     "exNl": "Ik wil er één, alsjeblieft.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "1️⃣"
   },
   {
     "id": "w018",
@@ -195,7 +202,8 @@
     "exNl": "Twee kaartjes, alsjeblieft.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "2️⃣"
   },
   {
     "id": "w019",
@@ -206,7 +214,8 @@
     "exNl": "Drie dagen in Italië.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "3️⃣"
   },
   {
     "id": "w020",
@@ -217,7 +226,8 @@
     "exNl": "Vier personen.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "4️⃣"
   },
   {
     "id": "w021",
@@ -228,7 +238,8 @@
     "exNl": "Vijf euro, alsjeblieft.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "5️⃣"
   },
   {
     "id": "w022",
@@ -239,7 +250,8 @@
     "exNl": "Zes nachten in het hotel.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "6️⃣"
   },
   {
     "id": "w023",
@@ -250,7 +262,8 @@
     "exNl": "Zeven dagen.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "7️⃣"
   },
   {
     "id": "w024",
@@ -261,7 +274,8 @@
     "exNl": "Acht uur slaap.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "8️⃣"
   },
   {
     "id": "w025",
@@ -272,7 +286,8 @@
     "exNl": "Negen personen aan tafel.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "9️⃣"
   },
   {
     "id": "w026",
@@ -283,7 +298,8 @@
     "exNl": "Tien minuten.",
     "lesson": 3,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "🔟"
   },
   {
     "id": "w027",
@@ -360,7 +376,8 @@
     "exNl": "Honderd euro.",
     "lesson": 4,
     "level": "A1",
-    "cat": "cijfers"
+    "cat": "cijfers",
+    "emoji": "💯"
   },
   {
     "id": "w034",
@@ -382,7 +399,8 @@
     "exNl": "Een rode auto.",
     "lesson": 5,
     "level": "A1",
-    "cat": "kleuren"
+    "cat": "kleuren",
+    "emoji": "🔴"
   },
   {
     "id": "w036",
@@ -393,7 +411,8 @@
     "exNl": "De lucht is blauw.",
     "lesson": 5,
     "level": "A1",
-    "cat": "kleuren"
+    "cat": "kleuren",
+    "emoji": "🔵"
   },
   {
     "id": "w037",
@@ -404,7 +423,8 @@
     "exNl": "Het gras is groen.",
     "lesson": 5,
     "level": "A1",
-    "cat": "kleuren"
+    "cat": "kleuren",
+    "emoji": "🟢"
   },
   {
     "id": "w038",
@@ -415,7 +435,8 @@
     "exNl": "De zon is geel.",
     "lesson": 5,
     "level": "A1",
-    "cat": "kleuren"
+    "cat": "kleuren",
+    "emoji": "🟡"
   },
   {
     "id": "w039",
@@ -426,7 +447,8 @@
     "exNl": "Een wit overhemd.",
     "lesson": 5,
     "level": "A1",
-    "cat": "kleuren"
+    "cat": "kleuren",
+    "emoji": "⚪"
   },
   {
     "id": "w040",
@@ -437,7 +459,8 @@
     "exNl": "Een zwarte kat.",
     "lesson": 5,
     "level": "A1",
-    "cat": "kleuren"
+    "cat": "kleuren",
+    "emoji": "⚫"
   },
   {
     "id": "w041",
@@ -448,7 +471,8 @@
     "exNl": "Een oranje sinaasappel.",
     "lesson": 5,
     "level": "A1",
-    "cat": "kleuren"
+    "cat": "kleuren",
+    "emoji": "🟠"
   },
   {
     "id": "w042",
@@ -569,7 +593,8 @@
     "exNl": "Mijn handen zijn koud.",
     "lesson": 7,
     "level": "A1",
-    "cat": "lichaam"
+    "cat": "lichaam",
+    "emoji": "✋"
   },
   {
     "id": "w053",
@@ -580,7 +605,8 @@
     "exNl": "Mijn linkervoet doet pijn.",
     "lesson": 7,
     "level": "A1",
-    "cat": "lichaam"
+    "cat": "lichaam",
+    "emoji": "🦶"
   },
   {
     "id": "w054",
@@ -591,7 +617,8 @@
     "exNl": "Mijn rechteroog doet pijn.",
     "lesson": 7,
     "level": "A1",
-    "cat": "lichaam"
+    "cat": "lichaam",
+    "emoji": "👁️"
   },
   {
     "id": "w055",
@@ -602,7 +629,8 @@
     "exNl": "Ik heb oorpijn.",
     "lesson": 156,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "👂"
   },
   {
     "id": "w056",
@@ -613,7 +641,8 @@
     "exNl": "Ik heb een lopende neus.",
     "lesson": 7,
     "level": "A1",
-    "cat": "lichaam"
+    "cat": "lichaam",
+    "emoji": "👃"
   },
   {
     "id": "w057",
@@ -624,7 +653,8 @@
     "exNl": "Open je mond.",
     "lesson": 7,
     "level": "A1",
-    "cat": "lichaam"
+    "cat": "lichaam",
+    "emoji": "👄"
   },
   {
     "id": "w058",
@@ -646,7 +676,8 @@
     "exNl": "Mijn huis is groot.",
     "lesson": 8,
     "level": "A1",
-    "cat": "thuis"
+    "cat": "thuis",
+    "emoji": "🏠"
   },
   {
     "id": "w060",
@@ -679,7 +710,8 @@
     "exNl": "De badkamer is achteraan de gang.",
     "lesson": 8,
     "level": "A1",
-    "cat": "thuis"
+    "cat": "thuis",
+    "emoji": "🛁"
   },
   {
     "id": "w063",
@@ -701,7 +733,8 @@
     "exNl": "Sluit de deur als je weggaat.",
     "lesson": 8,
     "level": "A1",
-    "cat": "thuis"
+    "cat": "thuis",
+    "emoji": "🚪"
   },
   {
     "id": "w065",
@@ -712,7 +745,8 @@
     "exNl": "Open het raam, alsjeblieft.",
     "lesson": 8,
     "level": "A1",
-    "cat": "thuis"
+    "cat": "thuis",
+    "emoji": "🪟"
   },
   {
     "id": "w066",
@@ -723,7 +757,8 @@
     "exNl": "Het tweepersoonsbed is groot.",
     "lesson": 8,
     "level": "A1",
-    "cat": "thuis"
+    "cat": "thuis",
+    "emoji": "🛏️"
   },
   {
     "id": "w067",
@@ -734,7 +769,8 @@
     "exNl": "Een bruisend water, alsjeblieft.",
     "lesson": 9,
     "level": "A1",
-    "cat": "eten"
+    "cat": "eten",
+    "emoji": "💧"
   },
   {
     "id": "w068",
@@ -756,7 +792,8 @@
     "exNl": "Een koffie, alsjeblieft.",
     "lesson": 9,
     "level": "A1",
-    "cat": "eten"
+    "cat": "eten",
+    "emoji": "☕"
   },
   {
     "id": "w070",
@@ -767,7 +804,8 @@
     "exNl": "Een kilo brood, alsjeblieft.",
     "lesson": 9,
     "level": "A1",
-    "cat": "eten"
+    "cat": "eten",
+    "emoji": "🍞"
   },
   {
     "id": "w071",
@@ -811,7 +849,8 @@
     "exNl": "Ik koop elke dag verse groenten.",
     "lesson": 9,
     "level": "A1",
-    "cat": "eten"
+    "cat": "eten",
+    "emoji": "🥦"
   },
   {
     "id": "w075",
@@ -833,7 +872,8 @@
     "exNl": "Kan ik de rekening krijgen?",
     "lesson": 10,
     "level": "A1",
-    "cat": "restaurant"
+    "cat": "restaurant",
+    "emoji": "🧾"
   },
   {
     "id": "w077",
@@ -910,7 +950,8 @@
     "exNl": "De winkel is op zondag gesloten.",
     "lesson": 11,
     "level": "A1",
-    "cat": "winkelen"
+    "cat": "winkelen",
+    "emoji": "🏪"
   },
   {
     "id": "w084",
@@ -921,7 +962,8 @@
     "exNl": "De prijs is te hoog voor mij.",
     "lesson": 11,
     "level": "A1",
-    "cat": "winkelen"
+    "cat": "winkelen",
+    "emoji": "🏷️"
   },
   {
     "id": "w085",
@@ -965,7 +1007,8 @@
     "exNl": "Ik wil dit kopen.",
     "lesson": 11,
     "level": "A1",
-    "cat": "winkelen"
+    "cat": "winkelen",
+    "emoji": "🛍️"
   },
   {
     "id": "w089",
@@ -998,7 +1041,8 @@
     "exNl": "Een mooie jurk.",
     "lesson": 12,
     "level": "A1",
-    "cat": "kleding"
+    "cat": "kleding",
+    "emoji": "👗"
   },
   {
     "id": "w092",
@@ -1009,7 +1053,8 @@
     "exNl": "Een wit overhemd.",
     "lesson": 12,
     "level": "A1",
-    "cat": "kleding"
+    "cat": "kleding",
+    "emoji": "👔"
   },
   {
     "id": "w093",
@@ -1020,7 +1065,8 @@
     "exNl": "De broek is te lang.",
     "lesson": 12,
     "level": "A1",
-    "cat": "kleding"
+    "cat": "kleding",
+    "emoji": "👖"
   },
   {
     "id": "w094",
@@ -1031,7 +1077,8 @@
     "exNl": "De nieuwe schoenen doen pijn.",
     "lesson": 12,
     "level": "A1",
-    "cat": "kleding"
+    "cat": "kleding",
+    "emoji": "👞"
   },
   {
     "id": "w095",
@@ -1042,7 +1089,8 @@
     "exNl": "Ik pak de jas, het is koud.",
     "lesson": 12,
     "level": "A1",
-    "cat": "kleding"
+    "cat": "kleding",
+    "emoji": "🧥"
   },
   {
     "id": "w096",
@@ -1053,7 +1101,8 @@
     "exNl": "Een strooien hoed voor de zon.",
     "lesson": 12,
     "level": "A1",
-    "cat": "kleding"
+    "cat": "kleding",
+    "emoji": "🧢"
   },
   {
     "id": "w097",
@@ -1075,7 +1124,8 @@
     "exNl": "De tas is zwaar.",
     "lesson": 12,
     "level": "A1",
-    "cat": "kleding"
+    "cat": "kleding",
+    "emoji": "👜"
   },
   {
     "id": "w099",
@@ -1086,7 +1136,8 @@
     "exNl": "De trein vertrekt om acht uur.",
     "lesson": 13,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "🚆"
   },
   {
     "id": "w100",
@@ -1097,7 +1148,8 @@
     "exNl": "Welke bus gaat naar het centrum?",
     "lesson": 13,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "🚌"
   },
   {
     "id": "w1000",
@@ -1185,7 +1237,8 @@
     "exNl": "De tropische bossen zijn in gevaar.",
     "lesson": 73,
     "level": "A2",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🌲"
   },
   {
     "id": "w1008",
@@ -1218,7 +1271,8 @@
     "exNl": "Ik bel een taxi.",
     "lesson": 13,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "🚕"
   },
   {
     "id": "w1010",
@@ -1229,7 +1283,8 @@
     "exNl": "Hij scoorde een doelpunt in de negentigste minuut.",
     "lesson": 76,
     "level": "A2",
-    "cat": "sport"
+    "cat": "sport",
+    "emoji": "🥅"
   },
   {
     "id": "w1011",
@@ -1339,7 +1394,8 @@
     "exNl": "Het vliegtuig vertrekt om acht uur.",
     "lesson": 13,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "✈️"
   },
   {
     "id": "w1020",
@@ -1350,7 +1406,8 @@
     "exNl": "Ik ben erg blij om je te zien.",
     "lesson": 35,
     "level": "A1",
-    "cat": "gevoelens"
+    "cat": "gevoelens",
+    "emoji": "😀"
   },
   {
     "id": "w1021",
@@ -1361,7 +1418,8 @@
     "exNl": "Het kind is bang van het donker.",
     "lesson": 35,
     "level": "A1",
-    "cat": "gevoelens"
+    "cat": "gevoelens",
+    "emoji": "😨"
   },
   {
     "id": "w1022",
@@ -1405,7 +1463,8 @@
     "exNl": "Ik neem de metro naar het centrum.",
     "lesson": 43,
     "level": "A1",
-    "cat": "vervoer"
+    "cat": "vervoer",
+    "emoji": "🚇"
   },
   {
     "id": "w1026",
@@ -1416,7 +1475,8 @@
     "exNl": "De receptie is op de begane grond.",
     "lesson": 44,
     "level": "A1",
-    "cat": "reizen"
+    "cat": "reizen",
+    "emoji": "🛎️"
   },
   {
     "id": "w1027",
@@ -1427,7 +1487,8 @@
     "exNl": "Is er een parkeerplaats vlakbij het hotel?",
     "lesson": 44,
     "level": "A1",
-    "cat": "reizen"
+    "cat": "reizen",
+    "emoji": "🅿️"
   },
   {
     "id": "w1028",
@@ -1460,7 +1521,8 @@
     "exNl": "Mijn auto is nieuw.",
     "lesson": 13,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "🚗"
   },
   {
     "id": "w1030",
@@ -1482,7 +1544,8 @@
     "exNl": "Ik heb morgen een doktersafspraak.",
     "lesson": 48,
     "level": "A1",
-    "cat": "gezondheid"
+    "cat": "gezondheid",
+    "emoji": "📅"
   },
   {
     "id": "w1032",
@@ -1570,7 +1633,8 @@
     "exNl": "Morgen wordt het zonnig.",
     "lesson": 47,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "🌤️"
   },
   {
     "id": "w104",
@@ -1581,7 +1645,8 @@
     "exNl": "Ik ga op de fiets.",
     "lesson": 140,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🚲"
   },
   {
     "id": "w1040",
@@ -1603,7 +1668,8 @@
     "exNl": "De Ponte Vecchio is beroemd in Florence.",
     "lesson": 14,
     "level": "A1",
-    "cat": "gebouwen"
+    "cat": "gebouwen",
+    "emoji": "🌉"
   },
   {
     "id": "w1043",
@@ -1669,7 +1735,8 @@
     "exNl": "Het station is vlakbij het centrum.",
     "lesson": 13,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "🚉"
   },
   {
     "id": "w1050",
@@ -1790,7 +1857,8 @@
     "exNl": "Praat alsjeblieft langzamer.",
     "lesson": 5,
     "level": "A1",
-    "cat": "basis"
+    "cat": "basis",
+    "emoji": "🐌"
   },
   {
     "id": "w1064",
@@ -1834,7 +1902,8 @@
     "exNl": "Ik wil graag een sinaasappelsap.",
     "lesson": 9,
     "level": "A1",
-    "cat": "eten & drinken"
+    "cat": "eten & drinken",
+    "emoji": "🧃"
   },
   {
     "id": "w1069",
@@ -1867,7 +1936,8 @@
     "exNl": "Ik neem een thee met melk.",
     "lesson": 9,
     "level": "A1",
-    "cat": "eten & drinken"
+    "cat": "eten & drinken",
+    "emoji": "🍵"
   },
   {
     "id": "w1071",
@@ -1878,7 +1948,8 @@
     "exNl": "Ik ga met de fiets naar het werk.",
     "lesson": 53,
     "level": "A1",
-    "cat": "werk"
+    "cat": "werk",
+    "emoji": "💼"
   },
   {
     "id": "w1072",
@@ -1911,7 +1982,8 @@
     "exNl": "In de herfst veranderen de bladeren van kleur.",
     "lesson": 18,
     "level": "A1",
-    "cat": "seizoenen"
+    "cat": "seizoenen",
+    "emoji": "🍂"
   },
   {
     "id": "w1076",
@@ -1944,7 +2016,8 @@
     "exNl": "Ik heb kiespijn.",
     "lesson": 7,
     "level": "A1",
-    "cat": "lichaam"
+    "cat": "lichaam",
+    "emoji": "🦷"
   },
   {
     "id": "w1079",
@@ -1966,7 +2039,8 @@
     "exNl": "De kerk is prachtig.",
     "lesson": 14,
     "level": "A1",
-    "cat": "stad"
+    "cat": "stad",
+    "emoji": "⛪"
   },
   {
     "id": "w1084",
@@ -1988,7 +2062,8 @@
     "exNl": "Ik ben mijn koffer kwijt!",
     "lesson": 13,
     "level": "A1",
-    "cat": "reizen"
+    "cat": "reizen",
+    "emoji": "🧳"
   },
   {
     "id": "w1087",
@@ -1999,7 +2074,8 @@
     "exNl": "Het hotel is dicht bij het station.",
     "lesson": 44,
     "level": "A1",
-    "cat": "vakantie"
+    "cat": "vakantie",
+    "emoji": "🏨"
   },
   {
     "id": "w1089",
@@ -2021,7 +2097,8 @@
     "exNl": "Het museum is op maandag gesloten.",
     "lesson": 14,
     "level": "A1",
-    "cat": "stad"
+    "cat": "stad",
+    "emoji": "🏛️"
   },
   {
     "id": "w1090",
@@ -2252,7 +2329,8 @@
     "exNl": "Waar is het ziekenhuis?",
     "lesson": 14,
     "level": "A1",
-    "cat": "stad"
+    "cat": "stad",
+    "emoji": "🏥"
   },
   {
     "id": "w1121",
@@ -2494,7 +2572,8 @@
     "exNl": "Vandaag schijnt de zon.",
     "lesson": 15,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "☀️"
   },
   {
     "id": "w1150",
@@ -2568,7 +2647,8 @@
     "it": "il coltello",
     "nl": "het mes",
     "level": "A1",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "🔪"
   },
   {
     "id": "w116",
@@ -2579,14 +2659,16 @@
     "exNl": "Ik hou van de regen.",
     "lesson": 15,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "🌧️"
   },
   {
     "id": "w1160",
     "it": "il cucchiaio",
     "nl": "de lepel",
     "level": "A1",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "🥄"
   },
   {
     "id": "w1161",
@@ -2660,7 +2742,8 @@
     "exNl": "Het waait veel in de bergen.",
     "lesson": 15,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "💨"
   },
   {
     "id": "w1170",
@@ -2674,21 +2757,24 @@
     "it": "il pollo",
     "nl": "de kip",
     "level": "A1",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "🍗"
   },
   {
     "id": "w1172",
     "it": "la carne",
     "nl": "het vlees",
     "level": "A1",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "🥩"
   },
   {
     "id": "w1173",
     "it": "il pesce",
     "nl": "de vis",
     "level": "A1",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "🐟"
   },
   {
     "id": "w1174",
@@ -2702,14 +2788,16 @@
     "it": "il riso",
     "nl": "de rijst",
     "level": "A1",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "🍚"
   },
   {
     "id": "w1176",
     "it": "la lampada",
     "nl": "de lamp",
     "level": "A1",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "💡"
   },
   {
     "id": "w1177",
@@ -2741,7 +2829,8 @@
     "exNl": "'s Winters valt er sneeuw.",
     "lesson": 15,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "❄️"
   },
   {
     "id": "w1180",
@@ -2903,7 +2992,8 @@
     "exNl": "Ik heb het koud.",
     "lesson": 15,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "🥶"
   },
   {
     "id": "w1200",
@@ -2984,14 +3074,16 @@
     "exNl": "Vandaag is het bewolkt.",
     "lesson": 199,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "aggettivo",
+    "emoji": "⛅"
   },
   {
     "id": "w1210",
     "it": "la zuppa",
     "nl": "de soep",
     "level": "A2",
-    "lesson": 0
+    "lesson": 0,
+    "emoji": "🥣"
   },
   {
     "id": "w1211",
@@ -3090,7 +3182,8 @@
     "exNl": "Er komt onweer aan.",
     "lesson": 15,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "⛈️"
   },
   {
     "id": "w1220",
@@ -3200,7 +3293,8 @@
     "exNl": "Goede ochtend!",
     "lesson": 16,
     "level": "A1",
-    "cat": "tijd"
+    "cat": "tijd",
+    "emoji": "🌅"
   },
   {
     "id": "w1230",
@@ -3398,7 +3492,8 @@
     "exNl": "Goede avond!",
     "lesson": 16,
     "level": "A1",
-    "cat": "tijd"
+    "cat": "tijd",
+    "emoji": "🌆"
   },
   {
     "id": "w1252",
@@ -3486,7 +3581,8 @@
     "exNl": "Goede nacht!",
     "lesson": 16,
     "level": "A1",
-    "cat": "tijd"
+    "cat": "tijd",
+    "emoji": "🌃"
   },
   {
     "id": "w1260",
@@ -3838,7 +3934,8 @@
     "exNl": "Ik zou die film graag zien.",
     "lesson": 132,
     "level": "B1",
-    "cat": "verbo_condizionale"
+    "cat": "verbo_condizionale",
+    "emoji": "👀"
   },
   {
     "id": "w1303",
@@ -4916,7 +5013,8 @@
     "exNl": "De Italiaanse zomer.",
     "lesson": 18,
     "level": "A1",
-    "cat": "seizoenen"
+    "cat": "seizoenen",
+    "emoji": "🌞"
   },
   {
     "id": "w1440",
@@ -5037,7 +5135,8 @@
     "exNl": "Een koude winter.",
     "lesson": 18,
     "level": "A1",
-    "cat": "seizoenen"
+    "cat": "seizoenen",
+    "emoji": "⛄"
   },
   {
     "id": "w1450",
@@ -5158,7 +5257,8 @@
     "exNl": "In de lente de bloemen.",
     "lesson": 18,
     "level": "A1",
-    "cat": "seizoenen"
+    "cat": "seizoenen",
+    "emoji": "🌷"
   },
   {
     "id": "w1460",
@@ -5257,7 +5357,8 @@
     "exNl": "Ik hou van lezen.",
     "lesson": 19,
     "level": "A1",
-    "cat": "vrije tijd"
+    "cat": "vrije tijd",
+    "emoji": "📖"
   },
   {
     "id": "w1471",
@@ -5334,7 +5435,8 @@
     "exNl": "Ik luister 's avonds naar klassieke muziek.",
     "lesson": 19,
     "level": "A1",
-    "cat": "vrije tijd"
+    "cat": "vrije tijd",
+    "emoji": "🎵"
   },
   {
     "id": "w1480",
@@ -5356,7 +5458,8 @@
     "exNl": "Ik probeer gezond te eten.",
     "lesson": 155,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "aggettivo",
+    "emoji": "🥗"
   },
   {
     "id": "w1485",
@@ -5510,7 +5613,8 @@
     "exNl": "Ik hou van koken.",
     "lesson": 19,
     "level": "A1",
-    "cat": "vrije tijd"
+    "cat": "vrije tijd",
+    "emoji": "🍲"
   },
   {
     "id": "w1518",
@@ -5543,7 +5647,8 @@
     "exNl": "Kun jij dansen?",
     "lesson": 19,
     "level": "A1",
-    "cat": "vrije tijd"
+    "cat": "vrije tijd",
+    "emoji": "💃"
   },
   {
     "id": "w1520",
@@ -5851,7 +5956,8 @@
     "exNl": "Ik kijk naar voetbal.",
     "lesson": 20,
     "level": "A1",
-    "cat": "sport"
+    "cat": "sport",
+    "emoji": "⚽"
   },
   {
     "id": "w1550",
@@ -5950,7 +6056,8 @@
     "exNl": "Ik zwem elke ochtend.",
     "lesson": 20,
     "level": "A1",
-    "cat": "sport"
+    "cat": "sport",
+    "emoji": "🏊"
   },
   {
     "id": "w1560",
@@ -6027,7 +6134,8 @@
     "exNl": "Ik loop in het park.",
     "lesson": 20,
     "level": "A1",
-    "cat": "sport"
+    "cat": "sport",
+    "emoji": "🏃"
   },
   {
     "id": "w1571",
@@ -6038,7 +6146,8 @@
     "exNl": "Hij vroeg me of ik naar buiten wilde.",
     "lesson": 166,
     "level": "B1",
-    "cat": "verbo"
+    "cat": "verbo",
+    "emoji": "🙋"
   },
   {
     "id": "w1572",
@@ -6170,7 +6279,8 @@
     "exNl": "De zee in Sicilië is azuurblauw.",
     "lesson": 20,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🌊"
   },
   {
     "id": "w1591",
@@ -6225,7 +6335,8 @@
     "exNl": "In de zomer ga ik naar de bergen.",
     "lesson": 20,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "⛰️"
   },
   {
     "id": "w1600",
@@ -6401,7 +6512,8 @@
     "exNl": "Een mooi strand.",
     "lesson": 20,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🏖️"
   },
   {
     "id": "w1620",
@@ -6522,7 +6634,8 @@
     "exNl": "Een vijfsterrenhotel.",
     "lesson": 31,
     "level": "A1",
-    "cat": "hotel"
+    "cat": "hotel",
+    "emoji": "🏨"
   },
   {
     "id": "w1630",
@@ -6753,7 +6866,8 @@
     "exNl": "De sleutel van de kamer.",
     "lesson": 31,
     "level": "A1",
-    "cat": "hotel"
+    "cat": "hotel",
+    "emoji": "🔑"
   },
   {
     "id": "w1650",
@@ -6819,7 +6933,8 @@
     "exNl": "Waar is de lift?",
     "lesson": 31,
     "level": "A1",
-    "cat": "hotel"
+    "cat": "hotel",
+    "emoji": "🛗"
   },
   {
     "id": "w1661",
@@ -6896,7 +7011,8 @@
     "exNl": "Het ontbijt is inbegrepen.",
     "lesson": 31,
     "level": "A1",
-    "cat": "hotel"
+    "cat": "hotel",
+    "emoji": "🍳"
   },
   {
     "id": "w1670",
@@ -7072,7 +7188,8 @@
     "exNl": "Gefeliciteerd met je inzet!",
     "lesson": 180,
     "level": "B1",
-    "cat": "espressione"
+    "cat": "espressione",
+    "emoji": "🎊"
   },
   {
     "id": "w1688",
@@ -7105,7 +7222,8 @@
     "exNl": "Bij de receptie.",
     "lesson": 31,
     "level": "A1",
-    "cat": "hotel"
+    "cat": "hotel",
+    "emoji": "🛎️"
   },
   {
     "id": "w1690",
@@ -7259,7 +7377,8 @@
     "exNl": "De koning regeerde met wijsheid.",
     "lesson": 183,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "👑"
   },
   {
     "id": "w171",
@@ -7270,7 +7389,8 @@
     "exNl": "Help! Bel de politie!",
     "lesson": 32,
     "level": "A1",
-    "cat": "noodgevallen"
+    "cat": "noodgevallen",
+    "emoji": "🆘"
   },
   {
     "id": "w1710",
@@ -7281,7 +7401,8 @@
     "exNl": "De koningin hield van muziek.",
     "lesson": 183,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "👸"
   },
   {
     "id": "w1711",
@@ -7347,7 +7468,8 @@
     "exNl": "Bel de politie!",
     "lesson": 32,
     "level": "A1",
-    "cat": "noodgevallen"
+    "cat": "noodgevallen",
+    "emoji": "🚓"
   },
   {
     "id": "w1720",
@@ -7435,7 +7557,8 @@
     "exNl": "Bel een ambulance!",
     "lesson": 32,
     "level": "A1",
-    "cat": "noodgevallen"
+    "cat": "noodgevallen",
+    "emoji": "🚑"
   },
   {
     "id": "w1730",
@@ -7556,7 +7679,8 @@
     "exNl": "Ik heb een dokter nodig.",
     "lesson": 32,
     "level": "A1",
-    "cat": "noodgevallen"
+    "cat": "noodgevallen",
+    "emoji": "👨‍⚕️"
   },
   {
     "id": "w1740",
@@ -7655,7 +7779,8 @@
     "exNl": "Het is een noodgeval!",
     "lesson": 32,
     "level": "A1",
-    "cat": "noodgevallen"
+    "cat": "noodgevallen",
+    "emoji": "🚨"
   },
   {
     "id": "w1750",
@@ -7743,7 +7868,8 @@
     "exNl": "Ik heb mijn paspoort verloren.",
     "lesson": 165,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🛂"
   },
   {
     "id": "w1760",
@@ -8128,7 +8254,8 @@
     "exNl": "Ik heb hoofdpijn.",
     "lesson": 33,
     "level": "A1",
-    "cat": "gezondheid"
+    "cat": "gezondheid",
+    "emoji": "🤕"
   },
   {
     "id": "w1810",
@@ -8326,7 +8453,8 @@
     "exNl": "Ik neem een medicijn.",
     "lesson": 33,
     "level": "A1",
-    "cat": "gezondheid"
+    "cat": "gezondheid",
+    "emoji": "💊"
   },
   {
     "id": "w1830",
@@ -8920,7 +9048,8 @@
     "exNl": "Een nieuwe auto.",
     "lesson": 34,
     "level": "A1",
-    "cat": "beschrijvingen"
+    "cat": "beschrijvingen",
+    "emoji": "🆕"
   },
   {
     "id": "w1910",
@@ -9514,7 +9643,8 @@
     "exNl": "Ik verveel me.",
     "lesson": 129,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "aggettivo",
+    "emoji": "😑"
   },
   {
     "id": "w2000",
@@ -9932,7 +10062,8 @@
     "exNl": "Sardinië is een groot eiland.",
     "lesson": 224,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🏝️"
   },
   {
     "id": "w2043",
@@ -10020,7 +10151,8 @@
     "exNl": "Eten we samen?",
     "lesson": 36,
     "level": "A1",
-    "cat": "werkwoorden"
+    "cat": "werkwoorden",
+    "emoji": "🍽️"
   },
   {
     "id": "w2050",
@@ -10108,7 +10240,8 @@
     "exNl": "Wat wil je drinken?",
     "lesson": 36,
     "level": "A1",
-    "cat": "werkwoorden"
+    "cat": "werkwoorden",
+    "emoji": "🥤"
   },
   {
     "id": "w2061",
@@ -10185,7 +10318,8 @@
     "exNl": "Ik wil slapen.",
     "lesson": 36,
     "level": "A1",
-    "cat": "werkwoorden"
+    "cat": "werkwoorden",
+    "emoji": "😴"
   },
   {
     "id": "w2071",
@@ -11384,7 +11518,8 @@
     "exNl": "Ga altijd rechtdoor.",
     "lesson": 38,
     "level": "A1",
-    "cat": "richting"
+    "cat": "richting",
+    "emoji": "⬆️"
   },
   {
     "id": "w2212",
@@ -11681,7 +11816,8 @@
     "exNl": "Wacht hier.",
     "lesson": 38,
     "level": "A1",
-    "cat": "richting"
+    "cat": "richting",
+    "emoji": "📍"
   },
   {
     "id": "w2240",
@@ -12121,7 +12257,8 @@
     "exNl": "Een prachtig eiland.",
     "lesson": 39,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🏝️"
   },
   {
     "id": "w2290",
@@ -12198,7 +12335,8 @@
     "exNl": "In het bos.",
     "lesson": 39,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🌲"
   },
   {
     "id": "w2300",
@@ -12473,7 +12611,8 @@
     "exNl": "De sterren 's nachts.",
     "lesson": 39,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "⭐"
   },
   {
     "id": "w2330",
@@ -12517,7 +12656,8 @@
     "exNl": "Een prachtige bloem.",
     "lesson": 39,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🌸"
   },
   {
     "id": "w2343",
@@ -12638,7 +12778,8 @@
     "exNl": "In geval van nood, bel 112.",
     "lesson": 264,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🚨"
   },
   {
     "id": "w2357",
@@ -13067,7 +13208,8 @@
     "exNl": "Er zijn miljarden sterren in het heelal.",
     "lesson": 269,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "⭐"
   },
   {
     "id": "w240",
@@ -13078,7 +13220,8 @@
     "exNl": "Veel succes met het examen!",
     "lesson": 40,
     "level": "A1",
-    "cat": "vakantie"
+    "cat": "vakantie",
+    "emoji": "🍀"
   },
   {
     "id": "w2400",
@@ -13243,7 +13386,8 @@
     "exNl": "Ik wil graag een warme thee.",
     "lesson": 41,
     "level": "A1",
-    "cat": "café"
+    "cat": "café",
+    "emoji": "🍵"
   },
   {
     "id": "w2420",
@@ -13452,7 +13596,8 @@
     "exNl": "Een sinaasappelsap, dank u.",
     "lesson": 41,
     "level": "A1",
-    "cat": "café"
+    "cat": "café",
+    "emoji": "🧃"
   },
   {
     "id": "w2440",
@@ -14552,7 +14697,8 @@
     "exNl": "Dit gerecht is erg lekker!",
     "lesson": 42,
     "level": "A1",
-    "cat": "restaurant"
+    "cat": "restaurant",
+    "emoji": "😋"
   },
   {
     "id": "w2550",
@@ -15212,7 +15358,8 @@
     "exNl": "Mijn familie is groot.",
     "lesson": 45,
     "level": "A1",
-    "cat": "familie"
+    "cat": "familie",
+    "emoji": "👪"
   },
   {
     "id": "w280",
@@ -15223,7 +15370,8 @@
     "exNl": "Opa vertelt mooie verhalen.",
     "lesson": 45,
     "level": "A1",
-    "cat": "familie"
+    "cat": "familie",
+    "emoji": "👴"
   },
   {
     "id": "w281",
@@ -15278,7 +15426,8 @@
     "exNl": "Sla hier linksaf.",
     "lesson": 46,
     "level": "A1",
-    "cat": "deweg"
+    "cat": "deweg",
+    "emoji": "↪️"
   },
   {
     "id": "w287",
@@ -15300,7 +15449,8 @@
     "exNl": "Steek de brug over.",
     "lesson": 46,
     "level": "A1",
-    "cat": "deweg"
+    "cat": "deweg",
+    "emoji": "🌉"
   },
   {
     "id": "w294",
@@ -15311,7 +15461,8 @@
     "exNl": "De lucht zit vol wolken.",
     "lesson": 47,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "☁️"
   },
   {
     "id": "w296",
@@ -15322,7 +15473,8 @@
     "exNl": "Hoe is het weer vandaag?",
     "lesson": 47,
     "level": "A1",
-    "cat": "weer"
+    "cat": "weer",
+    "emoji": "🌦️"
   },
   {
     "id": "w301",
@@ -15333,7 +15485,8 @@
     "exNl": "Ik neem dit medicijn.",
     "lesson": 48,
     "level": "A1",
-    "cat": "gezondheid"
+    "cat": "gezondheid",
+    "emoji": "💊"
   },
   {
     "id": "w304",
@@ -15355,7 +15508,8 @@
     "exNl": "We wandelen langs de kust.",
     "lesson": 49,
     "level": "A1",
-    "cat": "activiteiten"
+    "cat": "activiteiten",
+    "emoji": "🚶"
   },
   {
     "id": "w309",
@@ -15366,7 +15520,8 @@
     "exNl": "Ik luister naar Italiaanse muziek.",
     "lesson": 49,
     "level": "A1",
-    "cat": "activiteiten"
+    "cat": "activiteiten",
+    "emoji": "🎧"
   },
   {
     "id": "w310",
@@ -15377,7 +15532,8 @@
     "exNl": "Ik kijk vanavond een film.",
     "lesson": 49,
     "level": "A1",
-    "cat": "activiteiten"
+    "cat": "activiteiten",
+    "emoji": "📺"
   },
   {
     "id": "w314",
@@ -16246,7 +16402,8 @@
     "exNl": "Ik heb gisteren mijn koffer gepakt.",
     "lesson": 70,
     "level": "A2",
-    "cat": "reizen"
+    "cat": "reizen",
+    "emoji": "🧳"
   },
   {
     "id": "w395",
@@ -16785,7 +16942,8 @@
     "exNl": "Ik speel al tien jaar gitaar.",
     "lesson": 77,
     "level": "A2",
-    "cat": "muziek"
+    "cat": "muziek",
+    "emoji": "🎸"
   },
   {
     "id": "w452",
@@ -17071,7 +17229,8 @@
     "exNl": "Veel succes! — Dank je!",
     "lesson": 80,
     "level": "A2",
-    "cat": "dolcevita"
+    "cat": "dolcevita",
+    "emoji": "🍀"
   },
   {
     "id": "w479",
@@ -17104,7 +17263,8 @@
     "exNl": "Ik wil twee verse tomaten.",
     "lesson": 21,
     "level": "A1",
-    "cat": "mercato"
+    "cat": "mercato",
+    "emoji": "🍅"
   },
   {
     "id": "w482",
@@ -17115,7 +17275,8 @@
     "exNl": "Een appel per dag houdt de dokter weg.",
     "lesson": 21,
     "level": "A1",
-    "cat": "mercato"
+    "cat": "mercato",
+    "emoji": "🍎"
   },
   {
     "id": "w483",
@@ -17126,7 +17287,8 @@
     "exNl": "De bananen zijn rijp.",
     "lesson": 158,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🍌"
   },
   {
     "id": "w485",
@@ -17137,7 +17299,8 @@
     "exNl": "Ik wil wat verse kaas.",
     "lesson": 21,
     "level": "A1",
-    "cat": "mercato"
+    "cat": "mercato",
+    "emoji": "🧀"
   },
   {
     "id": "w488",
@@ -17170,7 +17333,8 @@
     "exNl": "Ik heb bruin haar.",
     "lesson": 22,
     "level": "A1",
-    "cat": "colori"
+    "cat": "colori",
+    "emoji": "🟤"
   },
   {
     "id": "w493",
@@ -17214,7 +17378,8 @@
     "exNl": "Een blauw-wit gestreept T-shirt.",
     "lesson": 22,
     "level": "A1",
-    "cat": "colori"
+    "cat": "colori",
+    "emoji": "🦓"
   },
   {
     "id": "w499",
@@ -17269,7 +17434,8 @@
     "exNl": "Ik ben erg moe na de reis.",
     "lesson": 24,
     "level": "A1",
-    "cat": "corpo"
+    "cat": "corpo",
+    "emoji": "🥱"
   },
   {
     "id": "w513",
@@ -17280,7 +17446,8 @@
     "exNl": "Er zijn vandaag veel wolken.",
     "lesson": 25,
     "level": "A1",
-    "cat": "tempo"
+    "cat": "tempo",
+    "emoji": "☁️"
   },
   {
     "id": "w515",
@@ -17291,7 +17458,8 @@
     "exNl": "Er is mist vanochtend.",
     "lesson": 25,
     "level": "A1",
-    "cat": "tempo"
+    "cat": "tempo",
+    "emoji": "🌫️"
   },
   {
     "id": "w517",
@@ -17346,7 +17514,8 @@
     "exNl": "Lezen is mijn favoriete hobby.",
     "lesson": 169,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "📖"
   },
   {
     "id": "w524",
@@ -17357,7 +17526,8 @@
     "exNl": "Ik vind het leuk landschappen te tekenen.",
     "lesson": 26,
     "level": "A1",
-    "cat": "passatempi"
+    "cat": "passatempi",
+    "emoji": "🖍️"
   },
   {
     "id": "w525",
@@ -17390,7 +17560,8 @@
     "exNl": "Ik verzorg mijn tuin elk weekend.",
     "lesson": 26,
     "level": "A1",
-    "cat": "passatempi"
+    "cat": "passatempi",
+    "emoji": "🏡"
   },
   {
     "id": "w528",
@@ -17401,7 +17572,8 @@
     "exNl": "Ik rust graag op zondag.",
     "lesson": 26,
     "level": "A1",
-    "cat": "passatempi"
+    "cat": "passatempi",
+    "emoji": "🛌"
   },
   {
     "id": "w529",
@@ -17511,7 +17683,8 @@
     "exNl": "Ga op deze stoel zitten.",
     "lesson": 28,
     "level": "A1",
-    "cat": "casa"
+    "cat": "casa",
+    "emoji": "🪑"
   },
   {
     "id": "w546",
@@ -17555,7 +17728,8 @@
     "exNl": "Wanneer is jouw verjaardag?",
     "lesson": 29,
     "level": "A1",
-    "cat": "calendario"
+    "cat": "calendario",
+    "emoji": "🎂"
   },
   {
     "id": "w552",
@@ -17577,7 +17751,8 @@
     "exNl": "Ik ben erg gelukkig hier te zijn.",
     "lesson": 30,
     "level": "A1",
-    "cat": "emozioni"
+    "cat": "emozioni",
+    "emoji": "😀"
   },
   {
     "id": "w554",
@@ -17588,7 +17763,8 @@
     "exNl": "Ik voel me vandaag een beetje verdrietig.",
     "lesson": 30,
     "level": "A1",
-    "cat": "emozioni"
+    "cat": "emozioni",
+    "emoji": "😢"
   },
   {
     "id": "w555",
@@ -17599,7 +17775,8 @@
     "exNl": "Ik ben niet boos op jou.",
     "lesson": 30,
     "level": "A1",
-    "cat": "emozioni"
+    "cat": "emozioni",
+    "emoji": "😠"
   },
   {
     "id": "w556",
@@ -17610,7 +17787,8 @@
     "exNl": "Ik ben verrast door dit nieuws!",
     "lesson": 30,
     "level": "A1",
-    "cat": "emozioni"
+    "cat": "emozioni",
+    "emoji": "😮"
   },
   {
     "id": "w557",
@@ -17643,7 +17821,8 @@
     "exNl": "Ben je bezorgd voor het examen?",
     "lesson": 30,
     "level": "A1",
-    "cat": "emozioni"
+    "cat": "emozioni",
+    "emoji": "😟"
   },
   {
     "id": "w560",
@@ -17676,7 +17855,8 @@
     "exNl": "Vergeet het paspoort niet!",
     "lesson": 51,
     "level": "A1",
-    "cat": "aeroporto"
+    "cat": "aeroporto",
+    "emoji": "🛂"
   },
   {
     "id": "w563",
@@ -17731,7 +17911,8 @@
     "exNl": "Het vliegtuig landt op tijd.",
     "lesson": 51,
     "level": "A1",
-    "cat": "aeroporto"
+    "cat": "aeroporto",
+    "emoji": "🛬"
   },
   {
     "id": "w568",
@@ -17742,7 +17923,8 @@
     "exNl": "Het vliegtuig stijgt op met een uur vertraging.",
     "lesson": 51,
     "level": "A1",
-    "cat": "aeroporto"
+    "cat": "aeroporto",
+    "emoji": "🛫"
   },
   {
     "id": "w569",
@@ -17764,7 +17946,8 @@
     "exNl": "Ik neem een pijnstiller.",
     "lesson": 52,
     "level": "A1",
-    "cat": "salute"
+    "cat": "salute",
+    "emoji": "💊"
   },
   {
     "id": "w571",
@@ -17808,7 +17991,8 @@
     "exNl": "Bel de ambulance meteen!",
     "lesson": 52,
     "level": "A1",
-    "cat": "salute"
+    "cat": "salute",
+    "emoji": "🚑"
   },
   {
     "id": "w576",
@@ -17830,7 +18014,8 @@
     "exNl": "Mijn dokter is heel goed.",
     "lesson": 53,
     "level": "A1",
-    "cat": "professioni"
+    "cat": "professioni",
+    "emoji": "👨‍⚕️"
   },
   {
     "id": "w578",
@@ -17841,7 +18026,8 @@
     "exNl": "De leraar legt geduldig uit.",
     "lesson": 53,
     "level": "A1",
-    "cat": "professioni"
+    "cat": "professioni",
+    "emoji": "🧑‍🏫"
   },
   {
     "id": "w579",
@@ -17918,7 +18104,8 @@
     "exNl": "We maken een wandeling in het bos.",
     "lesson": 54,
     "level": "A1",
-    "cat": "natura"
+    "cat": "natura",
+    "emoji": "🌲"
   },
   {
     "id": "w589",
@@ -17940,7 +18127,8 @@
     "exNl": "Welke dieren heb jij thuis?",
     "lesson": 54,
     "level": "A1",
-    "cat": "natura"
+    "cat": "natura",
+    "emoji": "🐾"
   },
   {
     "id": "w591",
@@ -17973,7 +18161,8 @@
     "exNl": "Ik werk de hele dag achter de computer.",
     "lesson": 55,
     "level": "A1",
-    "cat": "tecnologia"
+    "cat": "tecnologia",
+    "emoji": "💻"
   },
   {
     "id": "w594",
@@ -18017,7 +18206,8 @@
     "exNl": "Ik ben mijn wachtwoord vergeten.",
     "lesson": 55,
     "level": "A1",
-    "cat": "tecnologia"
+    "cat": "tecnologia",
+    "emoji": "🔒"
   },
   {
     "id": "w598",
@@ -18028,7 +18218,8 @@
     "exNl": "Stuur het bericht nu!",
     "lesson": 55,
     "level": "A1",
-    "cat": "tecnologia"
+    "cat": "tecnologia",
+    "emoji": "📤"
   },
   {
     "id": "w599",
@@ -18072,7 +18263,8 @@
     "exNl": "De zanger heeft een prachtige stem.",
     "lesson": 56,
     "level": "A1",
-    "cat": "musica"
+    "cat": "musica",
+    "emoji": "🧑‍🎤"
   },
   {
     "id": "w603",
@@ -18083,7 +18275,8 @@
     "exNl": "Dit lied ontroert me veel.",
     "lesson": 56,
     "level": "A1",
-    "cat": "musica"
+    "cat": "musica",
+    "emoji": "🎶"
   },
   {
     "id": "w604",
@@ -18116,7 +18309,8 @@
     "exNl": "We gaan dit weekend naar het theater.",
     "lesson": 56,
     "level": "A1",
-    "cat": "musica"
+    "cat": "musica",
+    "emoji": "🎭"
   },
   {
     "id": "w609",
@@ -18149,7 +18343,8 @@
     "exNl": "Ik kijk de voetbalwedstrijd op TV.",
     "lesson": 57,
     "level": "A1",
-    "cat": "sport"
+    "cat": "sport",
+    "emoji": "🏟️"
   },
   {
     "id": "w612",
@@ -18171,7 +18366,8 @@
     "exNl": "We willen deze wedstrijd winnen!",
     "lesson": 57,
     "level": "A1",
-    "cat": "sport"
+    "cat": "sport",
+    "emoji": "🏆"
   },
   {
     "id": "w614",
@@ -19469,7 +19665,8 @@
     "exNl": "Ik heb een afspraak bij de tandarts om drie uur.",
     "lesson": 93,
     "level": "A2",
-    "cat": "appuntamenti"
+    "cat": "appuntamenti",
+    "emoji": "📅"
   },
   {
     "id": "w738",
@@ -19744,7 +19941,8 @@
     "exNl": "Heb jij deze film al gezien?",
     "lesson": 97,
     "level": "A2",
-    "cat": "cinema"
+    "cat": "cinema",
+    "emoji": "🎬"
   },
   {
     "id": "w772",
@@ -20173,7 +20371,8 @@
     "exNl": "Ik heb een mooi cadeau voor mijn moeder gekocht.",
     "lesson": 102,
     "level": "A2",
-    "cat": "feste"
+    "cat": "feste",
+    "emoji": "🎁"
   },
   {
     "id": "w812",
@@ -20371,7 +20570,8 @@
     "exNl": "Hij draagt een bril sinds hij klein was.",
     "lesson": 104,
     "level": "A2",
-    "cat": "persone"
+    "cat": "persone",
+    "emoji": "👓"
   },
   {
     "id": "w830",
@@ -20470,7 +20670,8 @@
     "exNl": "Ik neem elke ochtend de metro.",
     "lesson": 106,
     "level": "A2",
-    "cat": "mobilita"
+    "cat": "mobilita",
+    "emoji": "🚇"
   },
   {
     "id": "w842",
@@ -20756,7 +20957,8 @@
     "exNl": "Ik heb deelgenomen aan een zwemwedstrijd.",
     "lesson": 110,
     "level": "A2",
-    "cat": "sport2"
+    "cat": "sport2",
+    "emoji": "🏟️"
   },
   {
     "id": "w876",
@@ -20855,7 +21057,8 @@
     "exNl": "Ik stuur je een bericht op WhatsApp.",
     "lesson": 112,
     "level": "A2",
-    "cat": "digitale"
+    "cat": "digitale",
+    "emoji": "💬"
   },
   {
     "id": "w899",
@@ -21438,7 +21641,8 @@
     "exNl": "Ik heb om drie uur een afspraak.",
     "lesson": 29,
     "level": "A1",
-    "cat": "tijd"
+    "cat": "tijd",
+    "emoji": "📅"
   },
   {
     "id": "w966",
@@ -21504,7 +21708,8 @@
     "exNl": "Waar is de vork?",
     "lesson": 42,
     "level": "A1",
-    "cat": "huishouden"
+    "cat": "huishouden",
+    "emoji": "🍴"
   },
   {
     "id": "w977",
@@ -21548,7 +21753,8 @@
     "exNl": "Ik heb de sleutel op de kamer vergeten.",
     "lesson": 44,
     "level": "A1",
-    "cat": "reizen"
+    "cat": "reizen",
+    "emoji": "🔑"
   },
   {
     "id": "w986",
@@ -21559,7 +21765,8 @@
     "exNl": "Het ontbijt is inbegrepen in de prijs.",
     "lesson": 44,
     "level": "A1",
-    "cat": "eten & drinken"
+    "cat": "eten & drinken",
+    "emoji": "🍳"
   },
   {
     "id": "w987",
@@ -21581,7 +21788,8 @@
     "exNl": "De lift is rechts.",
     "lesson": 44,
     "level": "A1",
-    "cat": "gebouwen"
+    "cat": "gebouwen",
+    "emoji": "🛗"
   },
   {
     "id": "w989",
@@ -21625,7 +21833,8 @@
     "exNl": "Ik heb erge hoofdpijn.",
     "lesson": 48,
     "level": "A1",
-    "cat": "gezondheid"
+    "cat": "gezondheid",
+    "emoji": "🤕"
   },
   {
     "id": "w999",
@@ -21636,7 +21845,8 @@
     "exNl": "Ik heb al drie dagen hoest.",
     "lesson": 48,
     "level": "A1",
-    "cat": "gezondheid"
+    "cat": "gezondheid",
+    "emoji": "😷"
   },
   {
     "id": "w2651",
@@ -22109,7 +22319,8 @@
     "exNl": "Doe een pleister op de wond.",
     "lesson": 264,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🩹"
   },
   {
     "id": "w2694",
@@ -22417,7 +22628,8 @@
     "exNl": "De jongen heeft zwart haar.",
     "lesson": 104,
     "level": "A2",
-    "cat": "persone"
+    "cat": "persone",
+    "emoji": "👦"
   },
   {
     "id": "w2722",
@@ -22461,7 +22673,8 @@
     "exNl": "De temperatuur daalde elke dag.",
     "lesson": 128,
     "level": "B1",
-    "cat": "meteo"
+    "cat": "meteo",
+    "emoji": "🌡️"
   },
   {
     "id": "w2726",
@@ -22516,7 +22729,8 @@
     "exNl": "Het kind huilt.",
     "lesson": 30,
     "level": "A1",
-    "cat": "emozioni"
+    "cat": "emozioni",
+    "emoji": "😭"
   },
   {
     "id": "w2731",
@@ -22527,7 +22741,8 @@
     "exNl": "Ik lach altijd met jou.",
     "lesson": 30,
     "level": "A1",
-    "cat": "emozioni"
+    "cat": "emozioni",
+    "emoji": "😆"
   },
   {
     "id": "w2732",
@@ -22681,7 +22896,8 @@
     "exNl": "Het Italiaanse eten is beroemd.",
     "lesson": 108,
     "level": "A2",
-    "cat": "gastronomia"
+    "cat": "gastronomia",
+    "emoji": "🍽️"
   },
   {
     "id": "w2746",
@@ -22736,7 +22952,8 @@
     "exNl": "De trein vertrekt over vijf minuten.",
     "lesson": 43,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "⏱️"
   },
   {
     "id": "w2751",
@@ -22747,7 +22964,8 @@
     "exNl": "Ik heb een plattegrond van de stad.",
     "lesson": 70,
     "level": "A2",
-    "cat": "reizen"
+    "cat": "reizen",
+    "emoji": "🗺️"
   },
   {
     "id": "w2752",
@@ -22758,7 +22976,8 @@
     "exNl": "Welk land wil je bezoeken?",
     "lesson": 58,
     "level": "A1",
-    "cat": "viaggi"
+    "cat": "viaggi",
+    "emoji": "🌍"
   },
   {
     "id": "w2753",
@@ -22802,7 +23021,8 @@
     "exNl": "De douche werkt niet.",
     "lesson": 138,
     "level": "B1",
-    "cat": "alloggio"
+    "cat": "alloggio",
+    "emoji": "🚿"
   },
   {
     "id": "w2757",
@@ -22857,7 +23077,8 @@
     "exNl": "Kunt u hier stoppen, alstublieft?",
     "lesson": 46,
     "level": "A1",
-    "cat": "deweg"
+    "cat": "deweg",
+    "emoji": "🛑"
   },
   {
     "id": "w2762",
@@ -22890,7 +23111,8 @@
     "exNl": "Ik wacht op de trein.",
     "lesson": 13,
     "level": "A1",
-    "cat": "transport"
+    "cat": "transport",
+    "emoji": "⏳"
   },
   {
     "id": "w2765",
@@ -23077,7 +23299,8 @@
     "exNl": "Wat is jouw nummer?",
     "lesson": 55,
     "level": "A1",
-    "cat": "tecnologia"
+    "cat": "tecnologia",
+    "emoji": "🔢"
   },
   {
     "id": "w2782",
@@ -23099,7 +23322,8 @@
     "exNl": "Ik moet naar de dokter.",
     "lesson": 33,
     "level": "A1",
-    "cat": "gezondheid"
+    "cat": "gezondheid",
+    "emoji": "👨‍⚕️"
   },
   {
     "id": "w2784",
@@ -23187,7 +23411,8 @@
     "exNl": "Ik ben al drie dagen ziek.",
     "lesson": 154,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "aggettivo",
+    "emoji": "🤒"
   },
   {
     "id": "w2792",
@@ -23275,7 +23500,8 @@
     "exNl": "Je bent heel sterk!",
     "lesson": 20,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🏋️"
   },
   {
     "id": "w2800",
@@ -23297,7 +23523,8 @@
     "exNl": "Mijn been doet pijn.",
     "lesson": 7,
     "level": "A1",
-    "cat": "lichaam"
+    "cat": "lichaam",
+    "emoji": "🦵"
   },
   {
     "id": "w2802",
@@ -23374,7 +23601,8 @@
     "exNl": "Ik eet twee eieren bij het ontbijt.",
     "lesson": 71,
     "level": "A2",
-    "cat": "koken"
+    "cat": "koken",
+    "emoji": "🥚"
   },
   {
     "id": "w2809",
@@ -23385,7 +23613,8 @@
     "exNl": "Een liter melk, alstublieft.",
     "lesson": 21,
     "level": "A1",
-    "cat": "mercato"
+    "cat": "mercato",
+    "emoji": "🥛"
   },
   {
     "id": "w2810",
@@ -23396,7 +23625,8 @@
     "exNl": "De aardappels uit de oven zijn klaar.",
     "lesson": 71,
     "level": "A2",
-    "cat": "koken"
+    "cat": "koken",
+    "emoji": "🥔"
   },
   {
     "id": "w2811",
@@ -23462,7 +23692,8 @@
     "exNl": "Ze hebben honderd bomen geplant.",
     "lesson": 159,
     "level": "B1",
-    "cat": "ambiente"
+    "cat": "ambiente",
+    "emoji": "🌳"
   },
   {
     "id": "w2817",
@@ -23495,7 +23726,8 @@
     "exNl": "De vogels zingen 's ochtends.",
     "lesson": 159,
     "level": "B1",
-    "cat": "ambiente"
+    "cat": "ambiente",
+    "emoji": "🐦"
   },
   {
     "id": "w2820",
@@ -23649,7 +23881,8 @@
     "exNl": "Waar is mijn telefoon?",
     "lesson": 55,
     "level": "A1",
-    "cat": "tecnologia"
+    "cat": "tecnologia",
+    "emoji": "📱"
   },
   {
     "id": "w2834",
@@ -23770,7 +24003,8 @@
     "exNl": "Ik lees een boek.",
     "lesson": 19,
     "level": "A1",
-    "cat": "vrije tijd"
+    "cat": "vrije tijd",
+    "emoji": "📕"
   },
   {
     "id": "w2845",
@@ -23891,7 +24125,8 @@
     "exNl": "De Mont Blanc is de hoogste.",
     "lesson": 176,
     "level": "B1",
-    "cat": "geografia"
+    "cat": "geografia",
+    "emoji": "⛰️"
   },
   {
     "id": "w2856",
@@ -23990,7 +24225,8 @@
     "exNl": "Hij zong voor het eerst in Milaan.",
     "lesson": 181,
     "level": "B1",
-    "cat": "verbo"
+    "cat": "verbo",
+    "emoji": "🎤"
   },
   {
     "id": "w2865",
@@ -24100,7 +24336,8 @@
     "exNl": "Het kasteel torent boven de stad uit.",
     "lesson": 184,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🏰"
   },
   {
     "id": "w2875",
@@ -24331,7 +24568,8 @@
     "exNl": "Geld maakt niet gelukkig.",
     "lesson": 194,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "💰"
   },
   {
     "id": "w2896",
@@ -24342,7 +24580,8 @@
     "exNl": "Ik betaal contant.",
     "lesson": 194,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "💵"
   },
   {
     "id": "w2897",
@@ -24353,7 +24592,8 @@
     "exNl": "Ik heb niet genoeg geld.",
     "lesson": 101,
     "level": "A2",
-    "cat": "banca"
+    "cat": "banca",
+    "emoji": "💰"
   },
   {
     "id": "w2898",
@@ -24771,7 +25011,8 @@
     "exNl": "Ik studeer in de bibliotheek.",
     "lesson": 207,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "📚"
   },
   {
     "id": "w2936",
@@ -25013,7 +25254,8 @@
     "exNl": "Op het plein zijn veel mensen.",
     "lesson": 14,
     "level": "A1",
-    "cat": "stad"
+    "cat": "stad",
+    "emoji": "👥"
   },
   {
     "id": "w2958",
@@ -25035,7 +25277,8 @@
     "exNl": "De lange vrouw is mijn lerares.",
     "lesson": 104,
     "level": "A2",
-    "cat": "persone"
+    "cat": "persone",
+    "emoji": "👩"
   },
   {
     "id": "w2960",
@@ -25046,7 +25289,8 @@
     "exNl": "De man met de baard is mijn oom.",
     "lesson": 104,
     "level": "A2",
-    "cat": "persone"
+    "cat": "persone",
+    "emoji": "👨"
   },
   {
     "id": "w2961",
@@ -25079,7 +25323,8 @@
     "exNl": "Het meisje heeft groene ogen.",
     "lesson": 104,
     "level": "A2",
-    "cat": "persone"
+    "cat": "persone",
+    "emoji": "👧"
   },
   {
     "id": "w2964",
@@ -25222,7 +25467,8 @@
     "exNl": "Kinderen gaan op hun zesde naar school.",
     "lesson": 88,
     "level": "A2",
-    "cat": "istruzione"
+    "cat": "istruzione",
+    "emoji": "🧒"
   },
   {
     "id": "w2977",
@@ -25453,7 +25699,8 @@
     "exNl": "De hond rent in het park.",
     "lesson": 54,
     "level": "A1",
-    "cat": "natura"
+    "cat": "natura",
+    "emoji": "🐶"
   },
   {
     "id": "w2998",
@@ -25464,7 +25711,8 @@
     "exNl": "Het paard eet gras.",
     "lesson": 39,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🐴"
   },
   {
     "id": "w2999",
@@ -25519,7 +25767,8 @@
     "exNl": "De film is heel grappig.",
     "lesson": 26,
     "level": "A1",
-    "cat": "passatempi"
+    "cat": "passatempi",
+    "emoji": "🤣"
   },
   {
     "id": "w3004",
@@ -25563,7 +25812,8 @@
     "exNl": "De kleuren van het schilderij zijn levendig.",
     "lesson": 233,
     "level": "B1",
-    "cat": "sostantivo"
+    "cat": "sostantivo",
+    "emoji": "🎨"
   },
   {
     "id": "w3008",
@@ -26740,7 +26990,8 @@
     "exNl": "Ik bel je morgenochtend.",
     "lesson": 287,
     "level": "B1",
-    "cat": "verbo"
+    "cat": "verbo",
+    "emoji": "📞"
   },
   {
     "id": "w3115",
@@ -26784,7 +27035,8 @@
     "exNl": "Gefeliciteerd met je diploma!",
     "lesson": 289,
     "level": "B1",
-    "cat": "espressione"
+    "cat": "espressione",
+    "emoji": "🎊"
   },
   {
     "id": "w3119",

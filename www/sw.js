@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocado-20261114-1739';
+const CACHE_NAME = 'vocado-20261207-1925';
 const ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,8 @@ const ASSETS = [
   './js/app.js',
   './js/lang.js',
   './js/conjugation_es.js',
+  './js/conjugation_en.js',
+  './js/mascot.js',
   './js/srs.js',
   './js/idmap.js',
   './js/progress.js',
@@ -24,6 +26,9 @@ const ASSETS = [
   './data/es/vocabulary.json',
   './data/es/curriculum.json',
   './data/es/readings.json',
+  './data/en/vocabulary.json',
+  './data/en/curriculum.json',
+  './data/en/readings.json',
   './data/changelog.json'
 ];
 

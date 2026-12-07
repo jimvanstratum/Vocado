@@ -1,0 +1,1264 @@
+[
+  {
+    "id": 1,
+    "title": "Begroetingen",
+    "emoji": "👋",
+    "level": "A1",
+    "description": "De eerste woorden om iemand te begroeten, te bedanken en sorry te zeggen.",
+    "grammar": {
+      "title": "You — één woord voor jij en u",
+      "body": "Het Engels heeft maar één woord voor jij, u en jullie: \"you\". Beleefd ben je met please, thank you en sorry, of met Mr / Mrs + achternaam: Good morning, Mrs Smith."
+    },
+    "words": [
+      "g001",
+      "g002",
+      "g003",
+      "g004",
+      "g005",
+      "g006",
+      "g007",
+      "g008"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Stel je voor",
+    "emoji": "🤝",
+    "level": "A1",
+    "description": "Zeg wie je bent en vraag hoe het gaat.",
+    "grammar": {
+      "title": "To be — het werkwoord \"zijn\"",
+      "body": "I am (ik ben), you are (jij bent), he / she / it is (hij / zij / het is), we are, they are. In gesprekken kort je af: I'm Emma, you're nice, he's my friend."
+    },
+    "words": [
+      "g009",
+      "g010",
+      "g011",
+      "g012",
+      "g013",
+      "g014",
+      "g015",
+      "g016"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Cijfers 1-10",
+    "emoji": "🔢",
+    "level": "A1",
+    "description": "Tellen van één tot tien.",
+    "grammar": {
+      "title": "Getallen en leeftijd",
+      "body": "Getallen veranderen nooit. Je leeftijd zeg je met \"to be\" en niet met \"have\": I am ten (years old) — ik ben tien. Hoe oud ben je? How old are you?"
+    },
+    "words": [
+      "g017",
+      "g018",
+      "g019",
+      "g020",
+      "g021",
+      "g022",
+      "g023",
+      "g024",
+      "g025",
+      "g026"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Hogere cijfers & prijzen",
+    "emoji": "💶",
+    "level": "A1",
+    "description": "Grotere getallen en vragen wat iets kost.",
+    "grammar": {
+      "title": "-teen of -ty?",
+      "body": "Dertien tot en met negentien eindigen op -teen (thirteen, fifteen), de tientallen op -ty (thirty, fifty). Daartussen zeg je eerst het tiental: twenty-one, thirty-two. In Groot-Brittannië betaal je met pounds (£) en pence."
+    },
+    "words": [
+      "g027",
+      "g028",
+      "g029",
+      "g030",
+      "g031",
+      "g032",
+      "g033",
+      "g034"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Kleuren",
+    "emoji": "🎨",
+    "level": "A1",
+    "description": "De basiskleuren.",
+    "grammar": {
+      "title": "Het bijvoeglijk naamwoord verandert nooit",
+      "body": "Een Engels bijvoeglijk naamwoord blijft altijd hetzelfde en staat vóór het zelfstandig naamwoord: a red bus, two red buses, a red apple. Er komt dus geen -e achter zoals in het Nederlands (rood → rode)."
+    },
+    "words": [
+      "g035",
+      "g036",
+      "g037",
+      "g038",
+      "g039",
+      "g040",
+      "g041",
+      "g042"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Familie",
+    "emoji": "👨‍👩‍👧‍👦",
+    "level": "A1",
+    "description": "Je naaste familie benoemen.",
+    "grammar": {
+      "title": "Bezittelijke voornaamwoorden",
+      "body": "my (mijn), your (jouw / uw), his (zijn), her (haar), our (ons / onze), their (hun). Ze veranderen nooit: my brother, my sisters. Thuis zeggen Britse kinderen \"mum\" en \"dad\" voor mama en papa."
+    },
+    "words": [
+      "g043",
+      "g044",
+      "g045",
+      "g046",
+      "g047",
+      "g048",
+      "g049",
+      "g050"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Het lichaam",
+    "emoji": "🫀",
+    "level": "A1",
+    "description": "Lichaamsdelen — handig bij het spelen, sporten en bij de dokter.",
+    "grammar": {
+      "title": "The — één lidwoord voor de en het",
+      "body": "Het Engels heeft maar één bepaald lidwoord: \"the\" (the hand, the head). Bij lichaamsdelen gebruik je meestal my, your, his of her: My back hurts. Let op twee onregelmatige meervouden: foot → feet, tooth → teeth."
+    },
+    "words": [
+      "g051",
+      "g052",
+      "g053",
+      "g054",
+      "g055",
+      "g056",
+      "g057",
+      "g058"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Thuis",
+    "emoji": "🏠",
+    "level": "A1",
+    "description": "De kamers en delen van een huis.",
+    "grammar": {
+      "title": "There is / there are — er is / er zijn",
+      "body": "Enkelvoud: There is a kitchen. Meervoud: There are two bedrooms. Vragen doe je door om te draaien: Is there a garden? Brits: een appartement heet \"flat\" (Amerikaans: apartment)."
+    },
+    "words": [
+      "g059",
+      "g060",
+      "g061",
+      "g062",
+      "g063",
+      "g064",
+      "g065",
+      "g066"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Eten & drinken",
+    "emoji": "🍝",
+    "level": "A1",
+    "description": "De basis van eten en drinken.",
+    "grammar": {
+      "title": "A of an?",
+      "body": "Vóór een medeklinkerklank zeg je \"a\" (a sandwich, a banana), vóór een klinkerklank \"an\" (an apple, an egg). Valse vriend: \"chips\" is in Groot-Brittannië friet; chips uit een zakje heten \"crisps\"."
+    },
+    "words": [
+      "g067",
+      "g068",
+      "g069",
+      "g070",
+      "g071",
+      "g072",
+      "g073",
+      "g074"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "In het restaurant",
+    "emoji": "🍽️",
+    "level": "A1",
+    "description": "Bestellen en betalen in een restaurant.",
+    "grammar": {
+      "title": "I'd like — beleefd bestellen",
+      "body": "Zeg in een restaurant niet \"I want\" maar \"I'd like\" (= I would like, ik zou graag willen): I'd like a pizza, please. Vragen kan ook: Can I have the menu, please? Vergeet het woordje please niet."
+    },
+    "words": [
+      "g075",
+      "g076",
+      "g077",
+      "g078",
+      "g079",
+      "g080",
+      "g081",
+      "g082"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Winkelen",
+    "emoji": "🛍️",
+    "level": "A1",
+    "description": "Woorden voor in de winkel.",
+    "grammar": {
+      "title": "This, that, these, those",
+      "body": "Dichtbij: this (dit / deze, enkelvoud) en these (meervoud). Verder weg: that en those. This bag is cheap, those shoes are expensive. Handig om iets aan te wijzen: I'd like that one, please."
+    },
+    "words": [
+      "g083",
+      "g084",
+      "g085",
+      "g086",
+      "g087",
+      "g088",
+      "g089",
+      "g090"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Kleding",
+    "emoji": "👗",
+    "level": "A1",
+    "description": "Kledingstukken en maten.",
+    "grammar": {
+      "title": "Meervoud met -s",
+      "body": "Het meervoud krijgt bijna altijd een -s: one shoe, two shoes. Na een sisklank wordt het -es: dress → dresses. \"Trousers\" is altijd meervoud: These trousers are new. Brits: trousers = broek; \"pants\" is in Groot-Brittannië een onderbroek."
+    },
+    "words": [
+      "g091",
+      "g092",
+      "g093",
+      "g094",
+      "g095",
+      "g096",
+      "g097",
+      "g098"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Transport",
+    "emoji": "🚌",
+    "level": "A1",
+    "description": "Vervoermiddelen en het station.",
+    "grammar": {
+      "title": "By bus, by train, on foot",
+      "body": "Hoe je reist zeg je met \"by\" zonder lidwoord: by bus, by train, by car, by bike. Lopend is \"on foot\". Waarheen zeg je met \"to\": We go to London by train."
+    },
+    "words": [
+      "g099",
+      "g100",
+      "g101",
+      "g102",
+      "g103",
+      "g104",
+      "g105",
+      "g106"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "In de stad",
+    "emoji": "🏛️",
+    "level": "A1",
+    "description": "Belangrijke plekken in de stad.",
+    "grammar": {
+      "title": "Where is…? — Waar is…?",
+      "body": "Enkelvoud: Where is the museum? Meervoud: Where are the toilets? Het antwoord begint met it of they: It is near the church. They are over there."
+    },
+    "words": [
+      "g107",
+      "g108",
+      "g109",
+      "g110",
+      "g111",
+      "g112",
+      "g113",
+      "g114"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Het weer",
+    "emoji": "⛅",
+    "level": "A1",
+    "description": "Over het weer praten.",
+    "grammar": {
+      "title": "Het weer met \"it is\"",
+      "body": "Net als in het Nederlands begin je met \"het\": It is cold (het is koud), it is hot, it is windy. Vragen naar het weer: What is the weather like?"
+    },
+    "words": [
+      "g115",
+      "g116",
+      "g117",
+      "g118",
+      "g119",
+      "g120",
+      "g121",
+      "g122"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Tijdsaanduidingen",
+    "emoji": "⏰",
+    "level": "A1",
+    "description": "Delen van de dag en \"nu\".",
+    "grammar": {
+      "title": "Hoe laat is het? — What time is it?",
+      "body": "Hele uren: It's three o'clock. Let op bij half: \"half past three\" is half VIER (een half uur over drie). Kwart over drie is \"quarter past three\", kwart voor vier \"quarter to four\"."
+    },
+    "words": [
+      "g123",
+      "g124",
+      "g125",
+      "g126",
+      "g127",
+      "g128",
+      "g129",
+      "g130"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Dagen van de week",
+    "emoji": "📅",
+    "level": "A1",
+    "description": "De zeven dagen.",
+    "grammar": {
+      "title": "On + dag, altijd met hoofdletter",
+      "body": "Dagen schrijf je in het Engels met een hoofdletter en je gebruikt \"on\": on Monday (op maandag). Met een -s erachter bedoel je elke week: on Mondays = elke maandag."
+    },
+    "words": [
+      "g131",
+      "g132",
+      "g133",
+      "g134",
+      "g135",
+      "g136",
+      "g137",
+      "g138"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Maanden & seizoenen",
+    "emoji": "🌸",
+    "level": "A1",
+    "description": "Maanden en seizoenen benoemen.",
+    "grammar": {
+      "title": "At, on of in bij tijd",
+      "body": "At + kloktijd (at six o'clock), on + dag (on Monday), in + maand of seizoen (in June, in summer). Maanden krijgen net als dagen een hoofdletter, seizoenen niet."
+    },
+    "words": [
+      "g139",
+      "g140",
+      "g141",
+      "g142",
+      "g143",
+      "g144",
+      "g145",
+      "g146"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Vrije tijd & hobby's",
+    "emoji": "🎭",
+    "level": "A1",
+    "description": "Vertellen wat je leuk vindt.",
+    "grammar": {
+      "title": "I like — ik vind het leuk",
+      "body": "Na \"like\" komt een zelfstandig naamwoord (I like music) of een werkwoord op -ing (I like reading, I like dancing). Sterker is \"love\": I love football. Niet leuk: I don't like rain."
+    },
+    "words": [
+      "g147",
+      "g148",
+      "g149",
+      "g150",
+      "g151",
+      "g152",
+      "g153",
+      "g154"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Sport & natuur",
+    "emoji": "⛵",
+    "level": "A1",
+    "description": "Sport en de natuur om je heen.",
+    "grammar": {
+      "title": "Play, go of do?",
+      "body": "Balsporten en spellen krijgen \"play\": play football, play tennis. Sporten op -ing krijgen \"go\": go swimming, go running. De rest krijgt \"do\": do judo, do sport."
+    },
+    "words": [
+      "g155",
+      "g156",
+      "g157",
+      "g158",
+      "g159",
+      "g160",
+      "g161",
+      "g162"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "De markt",
+    "emoji": "🛒",
+    "level": "A1",
+    "description": "Boodschappen doen op de markt.",
+    "grammar": {
+      "title": "Some en any",
+      "body": "In gewone zinnen gebruik je \"some\" (wat, een paar): I'd like some cheese. In vragen en ontkenningen wordt dat \"any\": Have you got any eggs? We haven't got any bananas."
+    },
+    "words": [
+      "g163",
+      "g164",
+      "g165",
+      "g166",
+      "g167",
+      "g168",
+      "g169",
+      "g170"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Meer kleuren",
+    "emoji": "🎨",
+    "level": "A1",
+    "description": "Extra kleuren en beschrijvingen.",
+    "grammar": {
+      "title": "Brits of Amerikaans?",
+      "body": "Britten schrijven colour, grey en favourite; Amerikanen color, gray en favorite. Vocado gebruikt de Britse spelling. \"Light\" en \"dark\" zet je vóór de kleur: light blue (lichtblauw), dark green (donkergroen)."
+    },
+    "words": [
+      "g171",
+      "g172",
+      "g173",
+      "g174",
+      "g175",
+      "g176",
+      "g177",
+      "g178"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Kleding 2",
+    "emoji": "👗",
+    "level": "A1",
+    "description": "Meer kleding en je aankleden.",
+    "grammar": {
+      "title": "Werkwoorden met een extra woordje",
+      "body": "Sommige werkwoorden krijgen een klein woordje erbij dat de betekenis verandert: put on (aantrekken), take off (uittrekken), get up (opstaan). Dat woordje hoort er altijd bij: Put on your coat! Take off your shoes!"
+    },
+    "words": [
+      "g179",
+      "g180",
+      "g181",
+      "g182",
+      "g183",
+      "g184",
+      "g185",
+      "g186"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Het lichaam 2",
+    "emoji": "🫁",
+    "level": "A1",
+    "description": "Meer lichaamsdelen en wat je ermee doet.",
+    "grammar": {
+      "title": "Have got — hebben",
+      "body": "In Groot-Brittannië zeg je vaak \"have got\" in plaats van \"have\": I've got brown hair, she's got blue eyes. Vraag: Have you got a brother? Ontkenning: I haven't got a bike."
+    },
+    "words": [
+      "g187",
+      "g188",
+      "g189",
+      "g190",
+      "g191",
+      "g192",
+      "g193",
+      "g194"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Het weer 2",
+    "emoji": "🌤️",
+    "level": "A1",
+    "description": "Meer woorden voor weer en lucht.",
+    "grammar": {
+      "title": "It is raining — het gebeurt nu",
+      "body": "Voor iets dat nu bezig is gebruikt het Engels \"to be\" + werkwoord op -ing: It is raining (het regent nu), it is snowing. Die vorm hoef je nu alleen te herkennen. Valse vriend: \"ice\" is ijs waarop je schaatst; een ijsje is \"ice cream\"."
+    },
+    "words": [
+      "g195",
+      "g196",
+      "g197",
+      "g198",
+      "g199",
+      "g200",
+      "g201",
+      "g202"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Hobby's 2",
+    "emoji": "🎵",
+    "level": "A1",
+    "description": "Meer vrijetijdsactiviteiten: tekenen, koken en spelen.",
+    "grammar": {
+      "title": "Can — kunnen",
+      "body": "\"Can\" blijft altijd hetzelfde, ook bij he en she, en daarna komt het hele werkwoord zonder \"to\": I can draw, she can cook. Ontkenning: I can't paint. Vraag: Can you swim?"
+    },
+    "words": [
+      "g203",
+      "g204",
+      "g205",
+      "g206",
+      "g207",
+      "g208",
+      "g209",
+      "g210"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Vervoer 2",
+    "emoji": "🚌",
+    "level": "A1",
+    "description": "Reizen met trein, metro, fiets en boot.",
+    "grammar": {
+      "title": "Leave from, arrive in, arrive at",
+      "body": "Vertrekken doe je \"from\": The train leaves from platform two. Aankomen is \"arrive in\" bij een stad of land (arrive in London) en \"arrive at\" bij een gebouw (arrive at the station) — nooit \"arrive to\". De Londense metro heet ook \"the Tube\"."
+    },
+    "words": [
+      "g211",
+      "g212",
+      "g213",
+      "g214",
+      "g215",
+      "g216",
+      "g217",
+      "g218"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Huis & meubels",
+    "emoji": "🏠",
+    "level": "A1",
+    "description": "Meubels en waar ze staan.",
+    "grammar": {
+      "title": "Voorzetsels van plaats",
+      "body": "in (in), on (op), under (onder), next to (naast), behind (achter), in front of (voor). The milk is in the fridge, the lamp is on the table, the cat is under the chair."
+    },
+    "words": [
+      "g219",
+      "g220",
+      "g221",
+      "g222",
+      "g223",
+      "g224",
+      "g225",
+      "g226"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Kalender & afspraken",
+    "emoji": "📅",
+    "level": "A1",
+    "description": "Data, verjaardagen en afspraken maken.",
+    "grammar": {
+      "title": "Data: the fifth of May",
+      "body": "Voor een datum gebruik je rangtelwoorden: first (1e), second (2e), third (3e), fourth, fifth… Je zegt \"the fifth of May\" en schrijft 5 May. Met \"on\" bedoel je op die dag: My birthday is on the fifth of May."
+    },
+    "words": [
+      "g227",
+      "g228",
+      "g229",
+      "g230",
+      "g231",
+      "g232",
+      "g233",
+      "g234"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Gevoelens",
+    "emoji": "😊",
+    "level": "A1",
+    "description": "Zeggen hoe je je voelt.",
+    "grammar": {
+      "title": "To be + gevoel",
+      "body": "Hoe je je voelt zeg je met \"to be\": I am happy, she is sad. Dat geldt ook waar het Nederlands \"hebben\" gebruikt: I am cold (ik heb het koud), I am hungry (ik heb honger)."
+    },
+    "words": [
+      "g235",
+      "g236",
+      "g237",
+      "g238",
+      "g239",
+      "g240",
+      "g241",
+      "g242"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Hotel & verblijf",
+    "emoji": "🏨",
+    "level": "A1",
+    "description": "Inchecken en vragen stellen in het hotel.",
+    "grammar": {
+      "title": "Can I…? / Could I…? — beleefd vragen",
+      "body": "Met \"Can I…?\" vraag je of iets mag: Can I have the key, please? Nog beleefder is \"Could I…?\": Could I have breakfast at seven? Brits: holiday en lift; Amerikanen zeggen vacation en elevator."
+    },
+    "words": [
+      "g243",
+      "g244",
+      "g245",
+      "g246",
+      "g247",
+      "g248",
+      "g249",
+      "g250"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Noodgevallen",
+    "emoji": "🚨",
+    "level": "A1",
+    "description": "Hulp vragen in een noodsituatie.",
+    "grammar": {
+      "title": "De gebiedende wijs",
+      "body": "Een opdracht geef je met het kale werkwoord: Call the police! Wait here! Een verbod begint met \"don't\": Don't run! Het noodnummer in Groot-Brittannië is 999; 112 werkt er ook."
+    },
+    "words": [
+      "g251",
+      "g252",
+      "g253",
+      "g254",
+      "g255",
+      "g256",
+      "g257",
+      "g258"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Gezondheid",
+    "emoji": "🏥",
+    "level": "A1",
+    "description": "Klachten uitleggen bij de dokter.",
+    "grammar": {
+      "title": "I have a headache — \"a\" bij kwalen",
+      "body": "Bij de meeste kwalen hoort \"a\": I have a headache, a cold (verkoudheid), a cough (hoest), a temperature (verhoging). Let op: \"I feel sick\" betekent ik ben misselijk; \"ill\" is ziek."
+    },
+    "words": [
+      "g259",
+      "g260",
+      "g261",
+      "g262",
+      "g263",
+      "g264",
+      "g265",
+      "g266"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Beschrijvingen",
+    "emoji": "✨",
+    "level": "A1",
+    "description": "Dingen, dieren en mensen beschrijven.",
+    "grammar": {
+      "title": "Bijvoeglijk naamwoord vóór het zelfstandig naamwoord",
+      "body": "Net als in het Nederlands staat het bijvoeglijk naamwoord ervoor: a big dog, a new bike. Begint het met een klinkerklank, dan wordt \"a\" → \"an\": an old house. Versterken doe je met \"very\": very big."
+    },
+    "words": [
+      "g267",
+      "g268",
+      "g269",
+      "g270",
+      "g271",
+      "g272",
+      "g273",
+      "g274"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Gevoelens 2",
+    "emoji": "😊",
+    "level": "A1",
+    "description": "Meer gevoelens: bang, moe, trots en verveeld.",
+    "grammar": {
+      "title": "Bored of boring?",
+      "body": "Een woord op -ed zegt hoe jij je voelt (I am bored — ik verveel me), een woord op -ing zegt hoe iets is (the film is boring — de film is saai). Zo ook excited / exciting en tired / tiring."
+    },
+    "words": [
+      "g275",
+      "g276",
+      "g277",
+      "g278",
+      "g279",
+      "g280",
+      "g281",
+      "g282"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Werkwoorden in actie",
+    "emoji": "⚡",
+    "level": "A1",
+    "description": "De belangrijkste werkwoorden.",
+    "grammar": {
+      "title": "He, she, it + s",
+      "body": "Het werkwoord blijft bijna altijd gelijk: I eat, you eat, we eat, they eat. Alleen bij he, she en it komt er een -s achter: he eats, she drinks, it sleeps. Onregelmatig: have → has, do → does, go → goes."
+    },
+    "words": [
+      "g283",
+      "g284",
+      "g285",
+      "g286",
+      "g287",
+      "g288",
+      "g289",
+      "g290"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Nuttige uitdrukkingen",
+    "emoji": "💬",
+    "level": "A1",
+    "description": "Korte zinnen die je elke dag gebruikt.",
+    "grammar": {
+      "title": "Ontkennen en vragen met do",
+      "body": "Een ontkenning maak je met \"don't\" (bij he / she / it: doesn't): I don't know, he doesn't understand. Een vraag begint met do of does: Do you speak English? Does she live here? Daarna volgt het kale werkwoord."
+    },
+    "words": [
+      "g291",
+      "g292",
+      "g293",
+      "g294",
+      "g295",
+      "g296",
+      "g297",
+      "g298"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Richting wijzen",
+    "emoji": "🗺️",
+    "level": "A1",
+    "description": "De weg vragen en uitleggen.",
+    "grammar": {
+      "title": "De weg wijzen",
+      "body": "Turn left (ga linksaf), turn right (ga rechtsaf), go straight on (ga rechtdoor). Waar iets ligt: It's on the left / on the right. Let op: in Groot-Brittannië rijdt het verkeer links — kijk bij het oversteken eerst naar rechts!"
+    },
+    "words": [
+      "g299",
+      "g300",
+      "g301",
+      "g302",
+      "g303",
+      "g304",
+      "g305",
+      "g306"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "De natuur",
+    "emoji": "🌿",
+    "level": "A1",
+    "description": "Landschap en dieren op het platteland.",
+    "grammar": {
+      "title": "Uitroepen met What a…!",
+      "body": "What a beautiful flower! (Wat een mooie bloem!) What a big horse! Let op twee dieren met een bijzonder meervoud: one sheep, two sheep en one fish, two fish."
+    },
+    "words": [
+      "g307",
+      "g308",
+      "g309",
+      "g310",
+      "g311",
+      "g312",
+      "g313",
+      "g314"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Klaar voor vertrek! 🇬🇧",
+    "emoji": "✈️",
+    "level": "A1",
+    "description": "Vaste uitdrukkingen voor onderweg — je bent op de helft!",
+    "grammar": {
+      "title": "Op de helft — goed bezig!",
+      "body": "Je kent nu ruim 300 woorden. Deze uitdrukkingen hoor je overal in Groot-Brittannië. Onthoud: \"excuse me\" zeg je vooraf, om iemands aandacht te vragen; \"sorry\" zeg je achteraf. Have a nice trip!"
+    },
+    "words": [
+      "g315",
+      "g316",
+      "g317",
+      "g318",
+      "g319",
+      "g320",
+      "g321",
+      "g322"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "In het café",
+    "emoji": "☕",
+    "level": "A1",
+    "description": "Iets bestellen in een Brits café of een tearoom.",
+    "grammar": {
+      "title": "Bestellen — Can I have…?",
+      "body": "In een café vraag je: Can I have a tea, please? of je zegt: I'd like a juice, please. Britten drinken thee meestal met melk (tea with milk). Brits: biscuit = koekje; Amerikanen zeggen cookie."
+    },
+    "words": [
+      "g323",
+      "g324",
+      "g325",
+      "g326",
+      "g327",
+      "g328",
+      "g329",
+      "g330"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "At the restaurant",
+    "emoji": "🍝",
+    "level": "A1",
+    "description": "Aan tafel: bestek, gerechten en zeggen dat het lekker is.",
+    "grammar": {
+      "title": "Maaltijden in Groot-Brittannië",
+      "body": "De drie maaltijden zijn breakfast (ontbijt), lunch en dinner (avondeten, soms ook \"tea\" genoemd). Je gebruikt ze zonder lidwoord en met \"have\": have breakfast, have lunch, have dinner."
+    },
+    "words": [
+      "g331",
+      "g332",
+      "g333",
+      "g334",
+      "g335",
+      "g336",
+      "g337",
+      "g338"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Vervoer",
+    "emoji": "🚆",
+    "level": "A1",
+    "description": "Onderweg met trein en auto in Groot-Brittannië.",
+    "grammar": {
+      "title": "Brits of Amerikaans onderweg",
+      "body": "Britten zeggen lorry (vrachtwagen), return ticket (retourtje), motorway (snelweg) en petrol (benzine); Amerikanen truck, round-trip ticket, highway en gas. Een enkele reis is \"a single\". En denk eraan: in Groot-Brittannië rijd je links."
+    },
+    "words": [
+      "g339",
+      "g340",
+      "g341",
+      "g342",
+      "g343",
+      "g344",
+      "g345",
+      "g346"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Hotel & verblijf 2",
+    "emoji": "🏨",
+    "level": "A1",
+    "description": "Een kamer boeken en vragen wat er is.",
+    "grammar": {
+      "title": "Is there…? / Are there…?",
+      "body": "Wil je weten of iets er is, draai dan \"there is\" om: Is there a car park? — Yes, there is. / No, there isn't. Meervoud: Are there any towels? Zo vraag je in een hotel naar alles wat je nodig hebt."
+    },
+    "words": [
+      "g347",
+      "g348",
+      "g349",
+      "g350",
+      "g351",
+      "g352",
+      "g353",
+      "g354"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Familie 2",
+    "emoji": "👨‍👩‍👧‍👦",
+    "level": "A1",
+    "description": "De bredere familie.",
+    "grammar": {
+      "title": "'s — van wie is het?",
+      "body": "Bezit geef je aan met 's achter de persoon: my mother's car (de auto van mijn moeder), Tom's bike. Opa en oma heten thuis \"grandad\" en \"grandma\". Let op het meervoud: child → children."
+    },
+    "words": [
+      "g355",
+      "g356",
+      "g357",
+      "g358",
+      "g359",
+      "g360",
+      "g361",
+      "g362"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "De weg vragen",
+    "emoji": "🗺️",
+    "level": "A1",
+    "description": "De weg vragen aan een voorbijganger.",
+    "grammar": {
+      "title": "Vraagwoorden",
+      "body": "what (wat), where (waar), when (wanneer), who (wie), why (waarom), how (hoe). Het vraagwoord staat vooraan: Excuse me, where is the station? How do I get to the museum?"
+    },
+    "words": [
+      "g363",
+      "g364",
+      "g365",
+      "g366",
+      "g367",
+      "g368",
+      "g369",
+      "g370"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Het weer 3",
+    "emoji": "☀️",
+    "level": "A1",
+    "description": "Praten over het weer van vandaag.",
+    "grammar": {
+      "title": "Van sun naar sunny",
+      "body": "Met een -y maak je van een weerwoord een bijvoeglijk naamwoord: sun → sunny, cloud → cloudy, rain → rainy, wind → windy. It is rainy today. Britten praten graag over het weer: Lovely day, isn't it?"
+    },
+    "words": [
+      "g371",
+      "g372",
+      "g373",
+      "g374",
+      "g375",
+      "g376",
+      "g377",
+      "g378"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Gezondheid 2",
+    "emoji": "🏥",
+    "level": "A1",
+    "description": "Bij de apotheek.",
+    "grammar": {
+      "title": "Iets vragen bij de apotheek",
+      "body": "Vraag: Have you got something for a cough? (Heeft u iets tegen hoest?) Hoe vaak je iets neemt: once a day (één keer per dag), twice a day (twee keer), three times a day. In Groot-Brittannië heet de apotheek \"the chemist\"."
+    },
+    "words": [
+      "g379",
+      "g380",
+      "g381",
+      "g382",
+      "g383",
+      "g384",
+      "g385",
+      "g386"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Activiteiten & hobby's",
+    "emoji": "🎭",
+    "level": "A1",
+    "description": "Hoe vaak doe je iets?",
+    "grammar": {
+      "title": "Hoe vaak? Always, often, never",
+      "body": "always (altijd), usually (meestal), often (vaak), sometimes (soms), never (nooit). Ze staan vóór het werkwoord (I often play football), maar ná \"to be\" (I am never late)."
+    },
+    "words": [
+      "g387",
+      "g388",
+      "g389",
+      "g390",
+      "g391",
+      "g392",
+      "g393",
+      "g394"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Plannen maken",
+    "emoji": "📅",
+    "level": "A1",
+    "description": "Over de nabije toekomst praten.",
+    "grammar": {
+      "title": "Going to — plannen",
+      "body": "Wat je van plan bent zeg je met \"to be\" + going to + werkwoord: I am going to visit my aunt (ik ga mijn tante bezoeken). We are going to play football tomorrow. Zo praat je over plannen zonder een aparte toekomende tijd."
+    },
+    "words": [
+      "g395",
+      "g396",
+      "g397",
+      "g398",
+      "g399",
+      "g400",
+      "g401",
+      "g402"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "De luchthaven",
+    "emoji": "✈️",
+    "level": "A1",
+    "description": "Op het vliegveld.",
+    "grammar": {
+      "title": "Have to — moeten",
+      "body": "Een verplichting zeg je met \"have to\" + werkwoord: You have to show your passport. We have to wait. Bij he / she wordt het \"has to\". \"Don't have to\" betekent dat iets niet hoeft."
+    },
+    "words": [
+      "g403",
+      "g404",
+      "g405",
+      "g406",
+      "g407",
+      "g408",
+      "g409",
+      "g410"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Bij de dokter",
+    "emoji": "🤒",
+    "level": "A1",
+    "description": "Een gesprek bij de dokter.",
+    "grammar": {
+      "title": "What's the matter? — Wat is er aan de hand?",
+      "body": "De dokter vraagt: What's the matter? Where does it hurt? Jij antwoordt: My arm hurts. Hoe lang al? Met \"for\" noem je de duur (for two days), met \"since\" het begin (since Monday)."
+    },
+    "words": [
+      "g411",
+      "g412",
+      "g413",
+      "g414",
+      "g415",
+      "g416",
+      "g417",
+      "g418"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "Beroepen",
+    "emoji": "💼",
+    "level": "A1",
+    "description": "Vertellen wat iemand doet.",
+    "grammar": {
+      "title": "Beroepen met a / an",
+      "body": "Anders dan in het Nederlands hoort er een lidwoord bij een beroep: I am a teacher (ik ben leraar), she is an engineer. Vragen naar iemands werk: What do you do? Let op de meervouden: man → men, woman → women."
+    },
+    "words": [
+      "g419",
+      "g420",
+      "g421",
+      "g422",
+      "g423",
+      "g424",
+      "g425",
+      "g426"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "De natuur 2",
+    "emoji": "🌿",
+    "level": "A1",
+    "description": "Dieren, bomen en het park.",
+    "grammar": {
+      "title": "Vergelijken: bigger than, the biggest",
+      "body": "Korte woorden krijgen -er en -est: A dog is bigger than a cat. The mouse is the smallest. Lange woorden krijgen more en most: more beautiful. Onregelmatig: good → better → best."
+    },
+    "words": [
+      "g427",
+      "g428",
+      "g429",
+      "g430",
+      "g431",
+      "g432",
+      "g433",
+      "g434"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Technologie",
+    "emoji": "💻",
+    "level": "A1",
+    "description": "Telefoon, computer en berichten.",
+    "grammar": {
+      "title": "Me, you, him, her, us, them",
+      "body": "Na een werkwoord gebruik je me (mij), you, him (hem), her (haar), it, us (ons) en them (hen): Call me! I send him a message. Can you help us? Britten noemen hun mobiele telefoon \"mobile\"; Amerikanen zeggen cell phone."
+    },
+    "words": [
+      "g435",
+      "g436",
+      "g437",
+      "g438",
+      "g439",
+      "g440",
+      "g441",
+      "g442"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Muziek & cultuur",
+    "emoji": "🎶",
+    "level": "A1",
+    "description": "Muziek, feest en theater.",
+    "grammar": {
+      "title": "Verbindingswoorden: and, but, or, so",
+      "body": "and (en), but (maar), or (of), so (dus), because (omdat): I like pop music, but my brother likes rock. Bij een instrument hoort \"the\": play the guitar, play the piano. Brits: theatre en centre; Amerikaans: theater en center."
+    },
+    "words": [
+      "g443",
+      "g444",
+      "g445",
+      "g446",
+      "g447",
+      "g448",
+      "g449",
+      "g450"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Sport gevorderd",
+    "emoji": "⚽",
+    "level": "A1",
+    "description": "Wedstrijden, winnen en verliezen.",
+    "grammar": {
+      "title": "Dagelijkse routine en gewoontes",
+      "body": "Wat je altijd of regelmatig doet zeg je met de gewone tegenwoordige tijd: I get up at seven, I have breakfast, I go to school. Every Saturday we play a match. Bij he / she denk je aan de -s: She gets up at six."
+    },
+    "words": [
+      "g451",
+      "g452",
+      "g453",
+      "g454",
+      "g455",
+      "g456",
+      "g457",
+      "g458"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "Reizen gevorderd",
+    "emoji": "🌍",
+    "level": "A1",
+    "description": "Op reis door Groot-Brittannië.",
+    "grammar": {
+      "title": "Landen en talen met een hoofdletter",
+      "body": "Landen, talen en nationaliteiten krijgen in het Engels altijd een hoofdletter: England — English, the Netherlands — Dutch. I am from the Netherlands, I am Dutch. Groot-Brittannië bestaat uit England, Scotland en Wales."
+    },
+    "words": [
+      "g459",
+      "g460",
+      "g461",
+      "g462",
+      "g463",
+      "g464",
+      "g465",
+      "g466"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "Winkelen gevorderd",
+    "emoji": "🛍️",
+    "level": "A1",
+    "description": "Passen, betalen en openingstijden.",
+    "grammar": {
+      "title": "How much of how many?",
+      "body": "Bij dingen die je kunt tellen vraag je \"how many\": How many apples? Bij wat je niet telt \"how much\": How much money? De prijs vraag je met How much is this? \"Too\" betekent te: too big, too expensive."
+    },
+    "words": [
+      "g467",
+      "g468",
+      "g469",
+      "g470",
+      "g471",
+      "g472",
+      "g473",
+      "g474"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "Stad & toerisme",
+    "emoji": "🏛️",
+    "level": "A1",
+    "description": "Bezienswaardigheden en A1 afgerond!",
+    "grammar": {
+      "title": "Handige vaste uitdrukkingen",
+      "body": "Je hebt A1 afgerond: 60 lessen en ruim 480 woorden. Onthoud deze drie: Well done! (goed gedaan!), Never mind! (geeft niet!) en No problem! (geen probleem!)."
+    },
+    "words": [
+      "g475",
+      "g476",
+      "g477",
+      "g478",
+      "g479",
+      "g480",
+      "g481",
+      "g482"
+    ]
+  }
+]

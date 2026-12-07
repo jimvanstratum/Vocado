@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Vocado",
   "short_name": "Vocado",
-  "description": "Leer een taal voor je vakantie — Italiaans en Spaans",
+  "description": "Leer een taal met Vocado de avocado — Italiaans, Spaans en Engels",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

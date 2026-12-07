@@ -7,7 +7,7 @@ Update dit bestand aan het einde van elke sprint.
 
 ## Wat is Vocado?
 
-Vocado is een Nederlandse PWA (Progressive Web App) waarmee gebruikers Italiaans en (sinds v1.48) Spaans leren via gestructureerde lessen, flashcards en oefeningen. De app is volledig offline bruikbaar via een Service Worker en werkt als geïnstalleerde app op iOS (Safari → "Zet op beginscherm").
+Vocado is een Nederlandse PWA (Progressive Web App) waarmee gebruikers Italiaans, Spaans (sinds v1.48) en Engels (sinds v1.64) leren via gestructureerde lessen, flashcards en oefeningen. Sinds v1.64 is er een speelse modus met de avocado als mascotte, zodat de app ook voor kinderen leuk is. De app is volledig offline bruikbaar via een Service Worker en werkt als geïnstalleerde app op iOS (Safari → "Zet op beginscherm").
 
 De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
@@ -21,7 +21,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 - **Service Worker**: `www/sw.js` — CACHE_NAME wordt automatisch bijgewerkt bij elke `build.py`-run
 - **Hosting**: GitHub Pages onder `https://jimvanstratum.github.io/Vocado/`. De hoofdmap `jimvanstratum.github.io` is een apart repository (alleen `index.html`) dat doorstuurt naar `/Vocado/`; bestaande iPhone-snelkoppelingen wijzen daar sinds v1.55/1.56 naartoe (iOS las het oude manifest met `start_url: /`). Niet verwijderen, anders 404 op de telefoon
 - **Data**: per taal drie JSON-bestanden in `www/data/<code>/` (vocabulary, curriculum, readings) + gedeelde `changelog.json`, geladen via `fetch()` bij opstarten en door `build.py` inline gezet
-- **Opslag**: `localStorage` per taal — Italiaans: `italiano_progress_v2` / `italiano_srs_v2` (ongewijzigd), Spaans: `vocado_es_progress_v1` / `vocado_es_srs_v1`; actieve taal in `vocado_active_lang`; instellingen gedeeld (`italiano_settings_v1`, plaatsingstoets per taal)
+- **Opslag**: `localStorage` per taal — Italiaans: `italiano_progress_v2` / `italiano_srs_v2` (ongewijzigd), Spaans: `vocado_es_progress_v1` / `vocado_es_srs_v1`, Engels: `vocado_en_progress_v1` / `vocado_en_srs_v1`; actieve taal in `vocado_active_lang`; instellingen gedeeld (`italiano_settings_v1`, plaatsingstoets per taal)
 
 ### Sleutelbestanden
 
@@ -31,14 +31,18 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 | `www/js/app.js` | App-logica: navigatie, lesweergave, SRS, statistieken, plaatsingstoets, taalkeuze |
 | `www/js/lang.js` | Taalconfiguratie `LANGS` (naam, vlag, TTS-code, lidwoorden, opslagsleutels) + actieve taal |
 | `www/js/conjugation_es.js` | Spaanse vervoegingsmotor (presente, perfecto, imperfecto, futuro, indefinido, condicional, subjuntivo presente, pluscuamperfecto, imperfecto de subjuntivo `subj_imperf`); `esPickTense(word)` kiest de tijd per niveau/les |
+| `www/js/conjugation_en.js` | Engelse vervoegingsmotor (present simple, present continuous, past simple, will); A1 oefent alleen present simple, met he/she vaker dan toeval (`enPickPerson`) en eigen foute vormen voor meerkeuze (`enDistractors`) |
+| `www/js/mascot.js` | Speelse modus (v1.64): de avocado als inline SVG uit de logo-vormen, gezichten, accessoires, reacties, deeltjes, afsluitscènes, maatje op home, lopertje op de voortgangsbalk. CSS-animaties staan in index.html (blok 'SPEELSE MODUS') |
 | `www/js/exercises.js` | Alle oefentypes (rendering + interactie) |
 | `www/data/it/curriculum.json` | Array van les-objecten (Italiaans) |
 | `www/data/es/…` | Spaanse data, compleet: A1 (les 1–60, 482 woorden), A2 (les 61–120, 480), B1 (les 121–300, 1440), totaal 300 lessen / 2402 woorden, IDs `e001`–`e2402`, 30 leesteksten — gegenereerd door `scripts/generate_es_a1.py`, `generate_es_a2.py`, `generate_es_b1.py` (121–180), `generate_es_b1_blok2.py` (181–240), `generate_es_b1_blok3.py` (241–300) en `build_readings_es.py`. Elk script vervangt alleen zijn eigen lesbereik |
+| `www/data/en/…` | Engelse data (Brits): A1, les 1–60, 482 woorden, IDs `g001`–`g482`, 6 leesteksten — gegenereerd door `scripts/generate_en_a1.py` en `scripts/build_readings_en.py`. Woorden kunnen een veld `emoji` hebben (plaatje in de speelse modus) |
 | `www/data/it/vocabulary.json` | Array van woord-objecten (Italiaans) |
 | `www/data/changelog.json` | Gebruikersgerichte wijzigingen per versie, nieuwste eerst; `build.py` faalt als de bovenste versie niet gelijk is aan de versiestring |
 | `www/data/it/readings.json` | 30 leesteksten (één per blok van 10 lessen), gegenereerd door `scripts/build_readings.py` |
 | `www/sw.js` | Service Worker |
-| `build.py` | Bouwscript: concat → vocado.html; bundelt beide talen inline (`DATA_BY_LANG`); faalt bij dubbele `it`-waarden, dubbele IDs, lessen met onbekend woord-ID of ontbrekende changelog-entry |
+| `build.py` | Bouwscript: concat → vocado.html; bundelt alle talen inline (`DATA_BY_LANG`); faalt bij dubbele `it`-waarden, dubbele IDs, lessen met onbekend woord-ID, ontbrekende changelog-entry, botsende namen in de bundel of een syntaxfout in de bundel (`node --check`, v1.64) |
+| `scripts/add_emoji.py` | Neemt het veld `emoji` van de Engelse woorden over naar Italiaans en Spaans (zelfde vertaling + zelfde les/categorie, of exact gelijke eenduidige vertaling); opnieuw draaien na regenereren |
 | `scripts/generate_a2.py` | Script dat A2-lessen 91–120 heeft gegenereerd (al uitgevoerd) |
 | `scripts/generate_b1*.py` | Scripts die B1-lessen 121–300 hebben gegenereerd (al uitgevoerd) |
 | `scripts/add_b1_extra.py` | Script dat 60 extra B1-woorden (w2651–w2710) heeft toegevoegd (al uitgevoerd) |
@@ -52,7 +56,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.63**, cache buster **?v=57**
+- Huidige versie: **v1.64**, cache buster **?v=58**
 
 ### Build & deploy
 
@@ -110,7 +114,8 @@ Array van woord-objecten:
 - Alle UI-teksten halen taalnaam/vlag uit `getLang()`; nooit meer 'Italiaans' hardcoden
 - Taal wisselen = `switchLang(code)` in app.js: `setActiveLangCode()`, `loadData()`, `initAudio()`, `applyLangUI()`, `navigate()` — zonder herlaad (v1.52)
 - Vervoegen: `conjEngine()` in exercises.js kiest de Italiaanse of Spaanse motor; tijd-sleutels zijn gedeeld (`presente`, `passato`, `imperfetto`, `futuro`); Spaans heeft extra `indefinido`, `condicional`, `subjuntivo`, `pluscuamperfecto`, `subj_imperf` en een eigen tijdkeuze (`E.pick` → `esPickTense`)
-- Spaans A1 spiegelt de Italiaanse A1-thema's (les 1–60), zodat plaatsingstoets en toetslessen zonder aanpassing werken
+- Spaans A1 en Engels A1 spiegelen de Italiaanse A1-thema's (les 1–60), zodat plaatsingstoets en toetslessen zonder aanpassing werken
+- **Engels (v1.64)** wijkt op twee punten af: zelfstandige naamwoorden staan **zonder** lidwoord in de lijst (`dog`), werkwoorden als infinitief **met `to`** (`to eat`). `articleRe` van Engels haalt `the/a/an/to` weg, zodat antwoorden met of zonder goed tellen en de gat-oefeningen de kale stam in de voorbeeldzin vinden. De voorbeeldzin moet het woord daarom letterlijk bevatten (de generator controleert dat)
 - Toetsles-punten en niveaubereiken worden uit het actieve curriculum afgeleid (`activeMilestonePoints()`, `levelRange()`)
 
 ### Conventies
@@ -127,7 +132,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.63)
+## Huidige staat (v1.64)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -202,9 +207,18 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 - **Achievements**: badge-systeem met vergrendelde/behaalde badges
 - **Settings**: thema, TTS-snelheid, dagdoel, data-reset
 - **Placement**: plaatsingstoets (15 vragen, 5 groepen van A1-lessen)
-- **Lang**: taalkeuze bij eerste start (Italiaans, Spaans; Frans 'binnenkort'); wisselen via de vlagknop op het homescherm of Instellingen › Taal
+- **Lang**: taalkeuze bij eerste start (Italiaans, Spaans, Engels; Frans 'binnenkort'); wisselen via de vlagknop op het homescherm of Instellingen › Taal
 
 ### Overige features
+- **Speelse modus** (v1.64, `mascot.js`, instelling `playful`, standaard aan; Instellingen › Weergave): alles hangt aan `isPlayful()` — staat het uit, dan geven de mascotte-functies een lege string terug en ziet de app eruit als voorheen. Onderdelen:
+  - **Mascotte**: `mascotSVG({ mood, acc, anim, size })`. 12 gezichten (`MOODS`), 13 accessoires (`ACCESSORIES`: hoeden, zonnebril, koptelefoon, cape, ballon, beker, vlag, toverstaf), 15 bewegingen (CSS-klasse `mas-a-<naam>`: idle, wave, jump, dance, spin, cheer, flip, nod, hop, shimmy, bow, shake, wobble, stretch, float; `still` = geen beweging)
+  - **Reacties in de les**: `progress.js › recordAnswer` verstuurt het event `vocado-answer`; `react()` toont kort de mascotte met een tekstballon en deeltjes (14 varianten bij goed, 6 troostende bij fout, nooit dezelfde als de laatste drie). Bij 3, 5, 10, 15 en 20 goed op rij een grotere beloning (`COMBOS`). Flashcards geven geen reactie (zelfbeoordeling). Met een tekstveld in focus verschijnt de reactie bovenaan, anders rechtsonder; de laag `#mas-fx` is nooit aanklikbaar
+  - **Afsluitscène**: `sceneHTML(accuracy)` + `playScene()` op de afsluitschermen van les, herhaling en toetsles (10 feestscènes vanaf 70%, 4 aanmoedigende daaronder)
+  - **Homescherm**: `renderBuddy()` vult `#home-buddy` — mascotte met dagelijks wisselend uiterlijk en een begroeting op basis van reeks, herhaling en volgende les; aantikken = willekeurig kunstje met een weetje
+  - **Voortgangsbalk**: `setRunner(pct)` zet een kleine mascotte op de balk van de les
+  - **Plaatjes bij woorden**: `wordEmoji(word)` toont `word.emoji` op de flashcard (Nederlandse kant) en bij de typ-oefening; niet bij meerkeuze, want daar verraadt het plaatje het antwoord. Engels: 294 van 482 woorden (in de generator). Italiaans (252) en Spaans (225) krijgen ze van `scripts/add_emoji.py`, dat de Engelse plaatjes overneemt waar de Nederlandse vertaling overeenkomt. **Na het regenereren van een Spaanse of Italiaanse woordenlijst `add_emoji.py` opnieuw draaien**, anders zijn de plaatjes weg
+  - `prefers-reduced-motion`: animaties en deeltjes uit, plaatjes blijven
+  - **Nieuwe beweging of accessoire toevoegen**: vorm/keyframes toevoegen én opnemen in de lijsten in mascot.js (`REACT_OK`, `SCENES_GOOD`, `DAILY_LOOKS`, …). Bewegende SVG-delen altijd via `piv()` (draaipunt-groep) en alleen `transform` animeren
 - **Dark mode**: handmatig (donker/licht/auto) + systeem-voorkeur (`prefers-color-scheme`)
 - **Streak-teller**: aaneengesloten leerdagen, zichtbaar op homescherm
 - **SRS (SM-2)**: spaced repetition via `srs.js`. Quality-scores per antwoord:
@@ -254,6 +268,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.64 | Engels toegevoegd (A1: 60 lessen, 482 woorden, 6 leesteksten, eigen vervoegingsmotor, emoji per woord) + speelse modus met de avocado als mascotte (mascot.js: reacties, combo's, afsluitscènes, maatje op home, lopertje; instelling om uit te zetten). Plaatjes ook bij 252 Italiaanse en 225 Spaanse woorden (`add_emoji.py`). **vocado.html gerepareerd**: de bundel gaf sinds v1.48 een SyntaxError (dubbele namen Spaanse/Italiaanse motor + loadData-vervanging brak op `${code}`); build.py controleert nu botsende namen en de syntax van de bundel |
 | v1.63 | Fout zoeken: audio werkte nooit (`errorSentence` was niet gedefinieerd), NL-vertaling als hint, luidsprekerknop gestyled; zinsdictee: Controleer-knop had klasse zonder CSS; iOS-stemkeuze slaat nieuwigheidsstemmen over |
 | v1.62 | Android-geluid: audio.js herschreven (cancel/speak-race, geen retry na interrupted, lazy stemkeuze, melding bij ontbrekende taal); module-imports gelijkgetrokken (één instantie per module); SW `ignoreSearch` |
 | v1.61 | iPhone: onderkant viel buiten beeld — opgeslagen maximumhoogte (v1.54) verwijderd, hoogte volgt live meting; 30 px nav-padding in iOS-app |
@@ -345,6 +360,8 @@ Tot B2 = circa **600–800 uur** totale studie.
 | Prioriteit | Sprint | Toelichting |
 |---|---|---|
 | Hoog | **Italiaanse vervoegingsmotor gelijktrekken** | Condizionale en congiuntivo presente ontbreken in de Italiaanse motor, terwijl de B1-lessen ze al behandelen en de Spaanse motor ze wel heeft. Klein werk met directe winst voor bestaande lessen |
+| Hoog | **Engels A2 en B1** | A1 is af (v1.64). Zelfde aanpak als Spaans: generator per blok van 60 lessen, leesteksten per toetsles, thema's spiegelen Italiaans 61–300. Motor heeft continuous, past simple en will al; `enPickTense` per les afstemmen op de grammatica-opbouw |
+| Middel | **Speelse modus uitbreiden** | Meer plaatjes bij Italiaanse en Spaanse woorden (nu ± 10%, vooral A1); stickerboek/verzamelbare outfits; geluidjes; mascotte in de plaatsingstoets |
 | Middel | **Frans** | Staat als 'binnenkort' in het taalkeuzescherm. Architectuur is klaar; nodig: `www/data/fr/`, LANGS-entry in lang.js, eigen vervoegingsmotor, A1 = 60 lessen / 480 woorden (zelfde generator-aanpak als Spaans) |
 | Middel | **Meer leesteksten** | Nu 1 per blok (30). Optie: 1 per les of dialogen met TTS per spreker |
 | Laag | **B2** | Italiaans en Spaans zijn beide compleet t/m B1 (300 lessen); B2 is de volgende inhoudelijke stap na leesteksten/Frans |
@@ -363,3 +380,4 @@ Tot B2 = circa **600–800 uur** totale studie.
 8. **Changelog**: voeg bij elke release bovenaan `www/data/changelog.json` een entry toe in gebruikerstaal (geen technische termen); de build controleert dat de versie overeenkomt
 9. **Module-imports**: elke module moet overal met **hetzelfde** `?v=N` worden geïmporteerd (app.js, exercises.js, srs.js, …). Verschillende versienummers geven twee module-instanties met eigen state — zo bereikten de stemkeuze en de TTS-snelheid de oefeningen nooit (ontdekt in v1.62). Bij een wijziging: het nummer in álle importerende bestanden ophogen. De productie-build bundelt alles en heeft hier geen last van, GitHub Pages serveert losse modules wél
 10. **Rooktest na wijzigingen in exercises.js**: er is geen linter; een niet-bestaande variabele in een klik- of timer-handler geeft geen zichtbare fout (zo was de audio van fout zoeken stuk van v1.42 t/m v1.62). Render daarom na een wijziging elk oefentype in de browser, klik de knoppen en lees `window.onerror`. Controleer ook dat elke nieuwe CSS-klasse in de markup echt in index.html bestaat
+11. **Bundel-botsingen**: `build.py` plakt alle modules in één scope en faalt bij dubbele namen op het hoogste niveau. De losse modules op GitHub Pages merken daar niets van, dus alleen de build vangt dit: vocado.html was zo van v1.48 t/m v1.63 ongemerkt kapot. Nieuwe modules met veel hulpnamen (zoals mascot.js en conjugation_en.js) daarom in één afgesloten blok zetten (`const X = (() => { … return { … }; })();` + `export const naam = X.naam`)

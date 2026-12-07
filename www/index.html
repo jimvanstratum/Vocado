@@ -882,6 +882,175 @@
     .ib-close { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px 2px; flex-shrink: 0; line-height: 1; }
     @media (prefers-color-scheme: light) { .ib-btn { color: #fff; } }
     [data-theme="light"] .ib-btn { color: #fff; }
+  
+    /* ══════════════════════════════════════════════════════════════════════════
+       SPEELSE MODUS (v1.64) — mascotte, animaties en deeltjes. Alles hieronder is alleen zichtbaar als
+       Instellingen › Speelse modus aan staat (mascot.js rendert anders niets; `html.playful` voor de rest).
+       De SVG-onderdelen (.mas-all, .mas-arm-l, …) zijn draaipunt-groepen: alleen `transform` animeren.
+       --mas-iter: 1 = één keer (reactie tijdens de les), infinite = doorlopend (homescherm, afsluitscène).
+       ══════════════════════════════════════════════════════════════════════════ */
+    .mas { display: block; overflow: visible; flex-shrink: 0; }
+    .mas .mas-shadow { opacity: 0.13; }
+    .mas .mas-eye { animation: masBlink 4.4s infinite; }
+    .mas-a-still .mas-eye { animation: none; }
+    @keyframes masBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+    @keyframes masBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.975); } }
+    .mas .mas-twinkle { animation: masTwinkle 0.7s ease-in-out infinite alternate; }
+    @keyframes masTwinkle { from { opacity: 0.2; } to { opacity: 1; } }
+    .mas .mas-sweat { animation: masSweat 1.1s ease-in infinite; }
+    @keyframes masSweat { 0% { transform: translateY(-14px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
+    .mas .mas-zzz { animation: masZzz 2.4s ease-in-out infinite; }
+    .mas .mas-zzz2 { animation-delay: 0.8s; }
+    @keyframes masZzz { 0% { transform: translate(0, 20px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translate(30px, -50px); opacity: 0; } }
+
+    /* rust: ademen en af en toe zwaaien */
+    .mas-a-idle .mas-all { animation: masBreath 3s ease-in-out infinite; }
+    .mas-a-idle .mas-arm-r { animation: masWaveSoft 6s ease-in-out infinite; }
+    @keyframes masWaveSoft { 0%, 68%, 100% { transform: rotate(0); } 74% { transform: rotate(-18deg); } 80% { transform: rotate(10deg); } 86% { transform: rotate(-16deg); } 92% { transform: rotate(6deg); } }
+
+    /* zwaaien */
+    .mas-a-wave .mas-all { animation: masBreath 1.6s ease-in-out var(--mas-iter, 2); }
+    .mas-a-wave .mas-arm-r { animation: masWave 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masWave { 0%, 62%, 100% { transform: rotate(0); } 8%, 32%, 54% { transform: rotate(-24deg); } 20%, 44% { transform: rotate(14deg); } }
+
+    /* springen */
+    .mas-a-jump .mas-all { animation: masJump 1.5s cubic-bezier(0.3, 0.6, 0.4, 1) var(--mas-iter, 1); }
+    .mas-a-jump .mas-arm-l { animation: masArmUpL 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-jump .mas-arm-r { animation: masArmUpR 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-jump .mas-shadow, .mas-a-flip .mas-shadow { animation: masShadow 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masJump { 0%, 62%, 100% { transform: translateY(0) scale(1, 1); } 9% { transform: translateY(0) scale(1.13, 0.83); } 30%, 38% { transform: translateY(-180px) scale(0.95, 1.06); } 52% { transform: translateY(0) scale(1.1, 0.88); } }
+    @keyframes masArmUpR { 0%, 60%, 100% { transform: rotate(0); } 24%, 44% { transform: rotate(-34deg); } }
+    @keyframes masArmUpL { 0%, 60%, 100% { transform: rotate(0); } 24%, 44% { transform: rotate(34deg); } }
+    @keyframes masShadow { 0%, 56%, 100% { transform: scale(1); opacity: 0.13; } 30%, 40% { transform: scale(0.55); opacity: 0.05; } }
+
+    /* dansen */
+    .mas-a-dance .mas-all { animation: masDance 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-dance .mas-arm-l { animation: masDanceArmL 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-dance .mas-arm-r { animation: masDanceArmR 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-dance .mas-leg-l { animation: masDanceLegL 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-dance .mas-leg-r { animation: masDanceLegR 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masDance { 0%, 25%, 50%, 75%, 100% { transform: rotate(0) translateY(0); } 12.5%, 62.5% { transform: rotate(-9deg) translateY(-16px); } 37.5%, 87.5% { transform: rotate(9deg) translateY(-16px); } }
+    @keyframes masDanceArmL { 0%, 25%, 50%, 75%, 100% { transform: rotate(0); } 12.5%, 62.5% { transform: rotate(32deg); } }
+    @keyframes masDanceArmR { 0%, 25%, 50%, 75%, 100% { transform: rotate(0); } 37.5%, 87.5% { transform: rotate(-32deg); } }
+    @keyframes masDanceLegL { 0%, 25%, 50%, 75%, 100% { transform: rotate(0); } 37.5%, 87.5% { transform: rotate(16deg); } }
+    @keyframes masDanceLegR { 0%, 25%, 50%, 75%, 100% { transform: rotate(0); } 12.5%, 62.5% { transform: rotate(-16deg); } }
+
+    /* rondje draaien */
+    .mas-a-spin .mas-turn { animation: masSpin 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-spin .mas-all { animation: masSpinHop 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masSpin { 0%, 64%, 100% { transform: scaleX(1); } 16%, 48% { transform: scaleX(0.04); } 32% { transform: scaleX(-1); } }
+    @keyframes masSpinHop { 0%, 64%, 100% { transform: translateY(0); } 32% { transform: translateY(-46px); } }
+
+    /* juichen */
+    .mas-a-cheer .mas-all { animation: masCheer 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-cheer .mas-arm-r { animation: masCheerArmR 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-cheer .mas-arm-l { animation: masCheerArmL 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masCheer { 0%, 26%, 46%, 66%, 100% { transform: translateY(0); } 16%, 36%, 56% { transform: translateY(-30px); } }
+    @keyframes masCheerArmR { 0%, 68%, 100% { transform: rotate(0); } 12%, 32%, 52% { transform: rotate(-36deg); } 22%, 42% { transform: rotate(-20deg); } }
+    @keyframes masCheerArmL { 0%, 68%, 100% { transform: rotate(0); } 12%, 32%, 52% { transform: rotate(36deg); } 22%, 42% { transform: rotate(20deg); } }
+
+    /* salto */
+    .mas-a-flip .mas-all { animation: masFlipUp 1.5s cubic-bezier(0.3, 0.6, 0.4, 1) var(--mas-iter, 1); }
+    .mas-a-flip .mas-turn { animation: masFlipTurn 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masFlipUp { 0%, 60%, 100% { transform: translateY(0) scale(1, 1); } 8% { transform: translateY(0) scale(1.12, 0.84); } 22%, 40% { transform: translateY(-200px) scale(1, 1); } 52% { transform: translateY(0) scale(1.1, 0.88); } }
+    @keyframes masFlipTurn { 0%, 12% { transform: rotate(0); } 46%, 100% { transform: rotate(-360deg); } }
+
+    /* knikken, huppelen, schuifelen, buigen */
+    .mas-a-nod .mas-all { animation: masNod 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masNod { 0%, 24%, 48%, 100% { transform: translateY(0) scale(1, 1); } 12%, 36% { transform: translateY(0) scale(1.05, 0.93); } }
+    .mas-a-hop .mas-all { animation: masHop 1.4s ease-out var(--mas-iter, 1); }
+    .mas-a-hop .mas-arm-r { animation: masArmUpR 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masHop { 0%, 28%, 56%, 100% { transform: translateY(0) scale(1, 1); } 14%, 42% { transform: translateY(-70px) scale(0.97, 1.04); } 4%, 32% { transform: translateY(0) scale(1.08, 0.9); } }
+    .mas-a-shimmy .mas-all { animation: masShimmy 1.2s ease-in-out var(--mas-iter, 1); }
+    .mas-a-shimmy .mas-arm-l { animation: masDanceArmL 0.6s ease-in-out 2; }
+    .mas-a-shimmy .mas-arm-r { animation: masDanceArmR 0.6s ease-in-out 2; }
+    @keyframes masShimmy { 0%, 72%, 100% { transform: translateX(0) rotate(0); } 9%, 27%, 45%, 63% { transform: translateX(-20px) rotate(-4deg); } 18%, 36%, 54% { transform: translateX(20px) rotate(4deg); } }
+    .mas-a-bow .mas-all { animation: masBow 1.5s ease-in-out var(--mas-iter, 1); }
+    .mas-a-bow .mas-arm-l { animation: masArmUpL 1.5s ease-in-out var(--mas-iter, 1); }
+    @keyframes masBow { 0%, 64%, 100% { transform: rotate(0); } 22%, 46% { transform: rotate(17deg); } }
+
+    /* troosten: nee schudden, wiebelen, moed verzamelen */
+    .mas-a-shake .mas-all { animation: masShake 1.1s ease-in-out var(--mas-iter, 1); }
+    @keyframes masShake { 0%, 60%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(-7deg); } 20%, 40% { transform: rotate(7deg); } }
+    .mas-a-wobble .mas-all { animation: masWobble 1.4s ease-in-out var(--mas-iter, 1); }
+    @keyframes masWobble { 0%, 70%, 100% { transform: scale(1, 1); } 15% { transform: scale(1.12, 0.88); } 30% { transform: scale(0.92, 1.08); } 45% { transform: scale(1.06, 0.95); } 58% { transform: scale(0.98, 1.02); } }
+    .mas-a-stretch .mas-all { animation: masStretch 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-stretch .mas-arm-l { animation: masArmUpL 1.6s ease-in-out var(--mas-iter, 1); }
+    .mas-a-stretch .mas-arm-r { animation: masArmUpR 1.6s ease-in-out var(--mas-iter, 1); }
+    @keyframes masStretch { 0%, 66%, 100% { transform: scale(1, 1); } 12% { transform: scale(1.06, 0.92); } 30%, 48% { transform: scale(0.95, 1.1); } }
+
+    /* zweven (met ballon) */
+    .mas-a-float .mas-all { animation: masFloat 3s ease-in-out infinite; }
+    .mas-a-float .mas-leg-l { animation: masDanceLegL 1.5s ease-in-out infinite; }
+    .mas-a-float .mas-leg-r { animation: masDanceLegR 1.5s ease-in-out infinite; }
+    .mas-a-float .mas-shadow { animation: masShadow 3s ease-in-out infinite; }
+    @keyframes masFloat { 0%, 100% { transform: translateY(-20px) rotate(-3deg); } 50% { transform: translateY(-70px) rotate(3deg); } }
+
+    /* effectenlaag: reacties en deeltjes, nooit aanklikbaar */
+    #mas-fx { position: fixed; top: 0; left: 0; right: 0; height: var(--app-height, 100dvh); pointer-events: none; z-index: 9000; overflow: hidden; }
+    /* tekstballon bóven de mascotte: zo blijft de reactie smal en bedekt hij de knop 'Volgende' niet */
+    .mas-pop { position: absolute; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 0; animation: masPopIn 0.38s cubic-bezier(0.3, 1.45, 0.5, 1) both; }
+    .mas-pop-bottom { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .mas-pop-top { top: calc(var(--safe-t) + 112px); animation-name: masPopInTop; }
+    .mas-pop-combo { left: 0; right: 0; top: auto; bottom: 26%; flex-direction: column; align-items: center; gap: 0; animation-name: masPopInCombo; }
+    .mas-bubble { background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: 16px 16px 4px 16px; padding: 8px 12px; font-size: 15px; font-weight: 800; line-height: 1.25; max-width: 200px; margin: 0 26px -14px 0; position: relative; z-index: 1; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16); }
+    .mas-pop.is-ok .mas-bubble { border-color: var(--green); }
+    .mas-pop-combo .mas-bubble { margin: 0 0 -8px 0; border-radius: 18px; font-size: 20px; padding: 10px 18px; border-color: var(--accent); max-width: 280px; text-align: center; }
+    .mas-pop-out { animation: masPopOut 0.3s ease-in forwards; }
+    @keyframes masPopIn { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes masPopInTop { from { transform: translateX(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes masPopInCombo { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes masPopOut { to { transform: translateY(40%) scale(0.9); opacity: 0; } }
+    .mas-p { position: absolute; border-radius: 2px; opacity: 0; will-change: transform, opacity; }
+    .mas-p-emoji { background: none !important; line-height: 1; }
+    .mas-p-burst { animation: masBurst 1.1s cubic-bezier(0.15, 0.7, 0.3, 1) forwards; }
+    .mas-p-rain, .mas-p-rise { animation: masDrift 2.4s linear forwards; }
+    @keyframes masBurst { 0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.4); } 65% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 130px)) rotate(var(--rot)) scale(1); } }
+    @keyframes masDrift { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); } }
+
+    /* afsluitscène */
+    .mas-scene { display: flex; flex-direction: column; align-items: center; margin: 26px 0 10px; --mas-iter: infinite; }
+    .mas-scene-line { margin-top: 8px; font-size: 15px; font-weight: 800; color: var(--muted); }
+
+    /* maatje op het homescherm */
+    .home-buddy { display: flex; align-items: flex-end; gap: 4px; padding: 10px 20px 0; --mas-iter: 1; }
+    .buddy-mas { background: none; border: none; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .buddy-mas:active { transform: scale(0.96); }
+    .buddy-bubble { flex: 1; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px 16px 16px 4px; padding: 10px 14px; margin-bottom: 30px; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text); }
+    .buddy-pop { animation: buddyPop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    @keyframes buddyPop { from { transform: scale(0.85); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+    /* introkaart en plaatjes bij woorden */
+    .intro-mas { display: flex; justify-content: center; margin: 10px 0 2px; --mas-iter: infinite; }
+    html.playful .intro-mas + .intro-emoji { font-size: 34px; margin-bottom: 6px; }
+    .word-emoji { font-size: 52px; line-height: 1.15; text-align: center; margin-bottom: 4px; animation: emojiPop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .word-emoji.sm { font-size: 34px; }
+    @keyframes emojiPop { from { transform: scale(0.3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* lopertje op de voortgangsbalk */
+    html.playful #screen-lesson .lesson-progress-wrap { margin-top: 18px; }
+    html.playful #screen-lesson .lesson-progress-track { position: relative; overflow: visible; height: 8px; border-radius: 4px; }
+    html.playful #screen-lesson .lesson-progress-fill { border-radius: 4px; background-image: linear-gradient(45deg, rgba(255,255,255,0.22) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.22) 75%, transparent 75%), linear-gradient(90deg, var(--it-green), var(--accent)); background-size: 22px 22px, 100% 100%; animation: masStripes 1.1s linear infinite; }
+    @keyframes masStripes { to { background-position: 22px 0, 0 0; } }
+    #mas-runner { position: absolute; bottom: 4px; left: 0; transform: translateX(-55%); transition: left 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); pointer-events: none; }
+    #mas-runner.is-running .mas-all { animation: masRunBob 0.2s ease-in-out infinite alternate; }
+    #mas-runner.is-running .mas-leg-l { animation: masRunLegA 0.2s linear infinite alternate; }
+    #mas-runner.is-running .mas-leg-r { animation: masRunLegB 0.2s linear infinite alternate; }
+    @keyframes masRunBob { from { transform: translateY(0) rotate(7deg); } to { transform: translateY(-40px) rotate(7deg); } }
+    @keyframes masRunLegA { from { transform: rotate(30deg); } to { transform: rotate(-30deg); } }
+    @keyframes masRunLegB { from { transform: rotate(-30deg); } to { transform: rotate(30deg); } }
+
+    /* kleine speelse accenten */
+    html.playful .mc-option.correct, html.playful .fe-chip.correct { animation: masTada 0.5s ease-out; }
+    @keyframes masTada { 0% { transform: scale(1); } 30% { transform: scale(1.05) rotate(-1.5deg); } 60% { transform: scale(1.03) rotate(1.5deg); } 100% { transform: scale(1); } }
+    html.playful .session-xp-pill.xp-bump { animation: masBump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    @keyframes masBump { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+    /* minder beweging gevraagd door het toestel: alles staat stil, de plaatjes blijven */
+    @media (prefers-reduced-motion: reduce) {
+      .mas *, .mas-pop, .word-emoji, .buddy-pop, html.playful .lesson-progress-fill, html.playful .mc-option.correct, html.playful .fe-chip.correct, html.playful .session-xp-pill.xp-bump { animation: none !important; }
+      #mas-runner { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -932,6 +1101,7 @@
         </div>
       </div>
     </div>
+    <div class="home-buddy" id="home-buddy" style="display:none"></div>
     <div class="course-progress-section">
       <div class="course-progress-header">
         <span class="cp-label" id="cp-label">0 van 60 lessen afgerond</span>
@@ -1034,6 +1204,14 @@
           <button class="settings-seg-btn theme-btn" data-theme="dark">🌙<br><span style="font-size:10px;font-weight:400">Donker</span></button>
         </div>
       </div>
+      <div class="settings-row">
+        <div class="settings-row-label">Speelse modus</div>
+        <div class="settings-row-sub">Vocado de avocado doet mee: animaties, plaatjes bij woorden en een feestje na elke les. Leuk voor kinderen. Zet het uit als je het liever rustig houdt.</div>
+        <div class="settings-btn-group">
+          <button class="settings-seg-btn playful-btn" data-playful="1">🥑<br><span style="font-size:10px;font-weight:400">Aan</span></button>
+          <button class="settings-seg-btn playful-btn" data-playful="0">😌<br><span style="font-size:10px;font-weight:400">Uit</span></button>
+        </div>
+      </div>
     </div>
 
     <div class="settings-section">
@@ -1125,7 +1303,7 @@
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.63 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.64 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1298,7 +1476,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=57';
+  import './js/app.js?v=58';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {

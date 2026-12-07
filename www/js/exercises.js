@@ -4,11 +4,13 @@
  * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro
  */
 
-import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=19';
-import { updateWordState, qualityFromResult } from './srs.js?v=20';
-import { recordAnswer } from './progress.js?v=19';
-import { getLang } from './lang.js?v=2';
-import { ES_PRONOUNS, ES_TENSE_LABELS, esIsConjugatable, esCanUseTense, esConjugateAccepted, esPickTense } from './conjugation_es.js?v=3';
+import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=20';
+import { updateWordState, qualityFromResult } from './srs.js?v=21';
+import { recordAnswer } from './progress.js?v=20';
+import { introMascot, wordEmoji } from './mascot.js?v=1';
+import { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors } from './conjugation_en.js?v=1';
+import { getLang } from './lang.js?v=3';
+import { ES_PRONOUNS, ES_TENSE_LABELS, esIsConjugatable, esCanUseTense, esConjugateAccepted, esPickTense } from './conjugation_es.js?v=4';
 
 // ─── Auto-advance timer (annuleerbaar via goBack) ─────────────────────────────
 let _pendingAdvanceTimer = null;
@@ -787,7 +789,7 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   if (csGroups) queue.push({ type: 'category-sort', words: [...csGroups[0], ...csGroups[1]], isNew: false });
 
   // Vervoegen (v1.45): max 2 per les voor vervoegbare werkwoorden — eerst kiezen, dan typen
-  const conjWords = newWords.filter(w => conjEngine().is(w.it)).slice(0, 2);
+  const conjWords = newWords.filter(canConjugate).slice(0, 2);
   conjWords.forEach((word, i) => queue.push({ type: 'conjugation', word, isNew: false, mode: i === 0 ? 'mc' : 'type' }));
 
   // Review: random type, inclusief alle oefenvormen
@@ -804,7 +806,7 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
       types.push('fill-in-blank-type');
       types.push('find-error');
     }
-    if (conjEngine().is(word.it)) types.push('conjugation');
+    if (canConjugate(word)) types.push('conjugation');
     const type = types[Math.floor(Math.random() * types.length)];
     queue.push({ type, word, isNew: false });
   });
@@ -839,6 +841,7 @@ export function renderLessonIntro(exercise, container, onComplete) {
 
   container.innerHTML = `
     <div class="intro-card">
+      ${introMascot()}
       <div class="intro-emoji">${lesson.emoji}</div>
       <div class="intro-title">${lesson.title}</div>
       <div class="intro-desc">${lesson.description}</div>
@@ -889,6 +892,7 @@ export function renderFlashcard(exercise, container, onComplete) {
       <div class="fc-card" id="fc-card">
         <div class="fc-front">
           <div class="fc-lang">Nederlands</div>
+          ${wordEmoji(word)}
           <div class="fc-word">${word.nl}</div>
           <div class="fc-tap-hint">Tik om te onthullen</div>
         </div>
@@ -1181,6 +1185,7 @@ export function renderTypeExercise(exercise, container, onComplete) {
   container.innerHTML = `
     <div class="ex-label">Typ het ${getLang().adj} woord</div>
     <div class="type-question">
+      ${wordEmoji(word, 'sm')}
       <div class="type-nl">${word.nl}</div>
       ${word.exNl ? `<div class="type-context">"${word.exNl}"</div>` : ''}
     </div>
@@ -1719,11 +1724,21 @@ const IRREG_FUT_STEM = { essere: 'sar', avere: 'avr', andare: 'andr', fare: 'far
 
 /** Actieve vervoegingsmotor (v1.48): Italiaans (hier) of Spaans (conjugation_es.js). */
 function conjEngine() {
-  return getLang().code === 'es'
+  const code = getLang().code;
+  if (code === 'en') return { pronouns: EN_PRONOUNS, labels: EN_TENSE_LABELS, is: enIsConjugatable, can: enCanUseTense,
+        accepted: enConjugateAccepted, aux: () => '', passatoPronoun: p => EN_PRONOUNS[p], pick: enPickTense,
+        pickPerson: enPickPerson, distractors: enDistractors, fromLesson: 36 };   // he/she + s wordt in les 36 uitgelegd
+  return code === 'es'
     ? { pronouns: ES_PRONOUNS, labels: ES_TENSE_LABELS, is: esIsConjugatable, can: esCanUseTense,
         accepted: esConjugateAccepted, aux: () => 'haber', passatoPronoun: p => ES_PRONOUNS[p], pick: esPickTense }
     : { pronouns: PRONOUNS, labels: TENSE_LABELS, is: isConjugatable, can: canUseTense,
         accepted: conjugateAccepted, aux: auxiliary, passatoPronoun: p => (p === 2 ? 'lui' : PRONOUNS[p]), pick: null };
+}
+
+/** Mag dit woord als vervoegoefening in de rij? (vervoegbaar, en de grammatica is al aan bod geweest) */
+function canConjugate(word) {
+  const E = conjEngine();
+  return E.is(word.it) && (!E.fromLesson || (word.lesson || 0) >= E.fromLesson);
 }
 
 /** Is dit woord een enkelvoudige infinitief die de (Italiaanse) motor aankan? */
@@ -1819,7 +1834,7 @@ export function renderConjugation(exercise, container, onComplete) {
   if (!E.is(word.it)) { renderTypeExercise(exercise, container, onComplete); return; }
   const hasTTS = isTTSAvailable();
   const tense  = (exercise.tense && E.can(word.it, exercise.tense)) ? exercise.tense : pickTense(word);
-  const p      = exercise.person ?? Math.floor(Math.random() * 6);
+  const p      = exercise.person ?? (E.pickPerson ? E.pickPerson(word.it) : Math.floor(Math.random() * 6));
   const accepted = E.accepted(word.it, p, tense);
   const answer = accepted[0];
   const useMC  = exercise.mode ? exercise.mode === 'mc' : Math.random() < 0.5;
@@ -1845,8 +1860,10 @@ export function renderConjugation(exercise, container, onComplete) {
   };
 
   if (useMC) {
-    const others = [...new Set([0, 1, 2, 3, 4, 5].filter(i => i !== p).map(i => E.accepted(word.it, i, tense)[0]))]
-      .filter(f => f !== answer);
+    // Vormen van de andere personen als afleiders; de Engelse motor levert er eigen foute vormen bij (te weinig echte)
+    const others = [...new Set([...[0, 1, 2, 3, 4, 5].filter(i => i !== p).map(i => E.accepted(word.it, i, tense)[0]),
+                                ...(E.distractors ? E.distractors(word.it, p, tense) : [])])]
+      .filter(f => !accepted.includes(f));
     const options = shuffleEx([{ text: answer, correct: true }, ...shuffleEx(others).slice(0, 3).map(t => ({ text: t, correct: false }))]);
     container.innerHTML = head + `
       <div class="mc-options">

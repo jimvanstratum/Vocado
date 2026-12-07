@@ -2,7 +2,7 @@
  * Progress — beheer van voortgang, XP, streak en voltooide lessen.
  */
 
-import { getLang } from './lang.js?v=2';
+import { getLang } from './lang.js?v=3';
 
 /** Opslagsleutel van de actieve taal (v1.48: voortgang per taal). */
 function PROG_KEY_() { return getLang().keys.progress; }
@@ -82,6 +82,8 @@ export function recordAnswer(correct) {
   p.totalAnswered = (p.totalAnswered || 0) + 1;
   if (correct) p.totalCorrect = (p.totalCorrect || 0) + 1;
   save(p);
+  // v1.64: laat andere onderdelen (de mascotte) op het antwoord reageren
+  try { window.dispatchEvent(new CustomEvent('vocado-answer', { detail: { correct: !!correct } })); } catch (e) {}
 }
 
 export function completeLesson(lessonId, xpEarned) {

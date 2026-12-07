@@ -1,0 +1,136 @@
+/**
+ * Engelse vervoegingsmotor (v1.64). Woorden staan in de woordenlijst als infinitief met 'to' ('to eat',
+ * 'to get up'); de motor vervoegt het eerste woord en laat de rest staan ('gets up').
+ *
+ * Tijden: presente (present simple), continuous (am/is/are + -ing), past (past simple), futuro (will).
+ * A1 oefent alleen de present simple: daar zit het leerpunt in de derde persoon (he/she eats).
+ * Bij twijfel over een onregelmatig werkwoord: toevoegen aan IRREG_PAST of EXCLUDE, nooit laten gokken.
+ */
+
+// Alles zit in één afgesloten blok: de productie-build (build.py) plakt alle modules in één bestand,
+// en daar mogen hulpnamen als P, C of split niet botsen met die van andere modules.
+const EnConj = (() => {
+  const EN_PRONOUNS = ['I', 'you', 'he/she', 'we', 'you (meervoud)', 'they'];
+  const EN_TENSE_LABELS = {
+    presente:   'present simple (tegenwoordige tijd)',
+    continuous: 'present continuous (nu bezig)',
+    past:       'past simple (verleden tijd)',
+    futuro:     'future met will (toekomende tijd)',
+  };
+
+  // Onpersoonlijk of geen gewoon werkwoord: niet als vervoegoefening
+  const EXCLUDE = new Set(['rain', 'snow', 'can', 'must', 'may', 'should', 'will']);
+
+  const BE_PRES = ['am', 'are', 'is', 'are', 'are', 'are'];
+  const BE_PAST = ['was', 'were', 'was', 'were', 'were', 'were'];
+
+  // Onregelmatige verleden tijd; meerdere vormen = alle goed (eerste is de voorkeursvorm, Brits)
+  const IRREG_PAST = {
+    have: ['had'], do: ['did'], go: ['went'], eat: ['ate'], drink: ['drank'], see: ['saw'], come: ['came'], get: ['got'], give: ['gave'],
+    take: ['took'], make: ['made'], say: ['said'], tell: ['told'], know: ['knew'], think: ['thought'], buy: ['bought'], bring: ['brought'],
+    write: ['wrote'], read: ['read'], speak: ['spoke'], sleep: ['slept'], run: ['ran'], swim: ['swam'], sing: ['sang'], sit: ['sat'],
+    stand: ['stood'], find: ['found'], lose: ['lost'], leave: ['left'], meet: ['met'], pay: ['paid'], put: ['put'], cut: ['cut'], let: ['let'],
+    feel: ['felt'], keep: ['kept'], hear: ['heard'], teach: ['taught'], understand: ['understood'], begin: ['began'], break: ['broke'],
+    choose: ['chose'], drive: ['drove'], fly: ['flew'], forget: ['forgot'], wear: ['wore'], win: ['won'], send: ['sent'], spend: ['spent'],
+    build: ['built'], catch: ['caught'], fall: ['fell'], grow: ['grew'], hold: ['held'], ride: ['rode'], sell: ['sold'], wake: ['woke'],
+    draw: ['drew'], throw: ['threw'], hide: ['hid'], hurt: ['hurt'], shut: ['shut'], lend: ['lent'], mean: ['meant'], ring: ['rang'],
+    rise: ['rose'], shine: ['shone'], sweep: ['swept'], cost: ['cost'], hit: ['hit'], become: ['became'], blow: ['blew'], bite: ['bit'],
+    feed: ['fed'], fight: ['fought'], freeze: ['froze'], hang: ['hung'], lie: ['lay'], light: ['lit'], shake: ['shook'], shoot: ['shot'],
+    steal: ['stole'], stick: ['stuck'], swing: ['swung'], tear: ['tore'], lead: ['led'], lay: ['laid'], set: ['set'], quit: ['quit'],
+    learn: ['learned', 'learnt'], dream: ['dreamed', 'dreamt'], smell: ['smelled', 'smelt'], spell: ['spelled', 'spelt'],
+    burn: ['burned', 'burnt'], spill: ['spilled', 'spilt'], lean: ['leaned', 'leant'],
+  };
+  // Eindmedeklinker verdubbelen vóór -ing/-ed (Brits: ook travel → travelling)
+  const DOUBLE = new Set(['run', 'sit', 'swim', 'stop', 'get', 'put', 'shop', 'cut', 'plan', 'begin', 'win', 'hit', 'let', 'chat', 'clap', 'drop',
+    'hug', 'jog', 'nod', 'rub', 'skip', 'step', 'tap', 'travel', 'forget', 'prefer', 'shut', 'dig', 'beg', 'grab', 'hop', 'knit', 'wrap',
+    'slip', 'trip', 'spin', 'plug', 'stir', 'refer', 'set', 'quit', 'cancel', 'fit', 'pat', 'pet', 'rob', 'tip', 'zip', 'swap']);
+
+  /** Splits 'to get up' → { verb: 'get', rest: ' up' }; null als het geen infinitief met 'to' is. */
+  function split(it) {
+    const m = /^to ([a-z]+)((?: [a-z']+)*)$/.exec((it || '').trim().toLowerCase());
+    return m ? { verb: m[1], rest: m[2] } : null;
+  }
+
+  function enIsConjugatable(it) {
+    const s = split(it);
+    // 'to brush your teeth': het bezittelijk voornaamwoord zou mee moeten veranderen (his/her), dus overslaan
+    return !!s && !EXCLUDE.has(s.verb) && !/ (your|my|one's)( |$)/.test(s.rest);
+  }
+  function enCanUseTense(it, tense) { return enIsConjugatable(it) && (tense in EN_TENSE_LABELS); }
+
+  function third(v) {
+    if (v === 'be') return 'is';
+    if (v === 'have') return 'has';
+    if (/(s|sh|ch|x|z|o)$/.test(v)) return v + 'es';              // watches, goes, does, washes
+    if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + 'ies';      // studies (maar: plays)
+    return v + 's';
+  }
+  function ing(v) {
+    if (v === 'be') return 'being';
+    if (/ie$/.test(v)) return v.slice(0, -2) + 'ying';            // lie → lying
+    if (/[^eoy]e$/.test(v)) return v.slice(0, -1) + 'ing';        // make → making (maar: see → seeing)
+    if (DOUBLE.has(v)) return v + v.slice(-1) + 'ing';            // run → running
+    return v + 'ing';
+  }
+  function pastForms(v, p) {
+    if (v === 'be') return [BE_PAST[p]];
+    if (IRREG_PAST[v]) return IRREG_PAST[v];
+    if (/e$/.test(v)) return [v + 'd'];                           // like → liked
+    if (/[^aeiou]y$/.test(v)) return [v.slice(0, -1) + 'ied'];    // study → studied
+    if (DOUBLE.has(v)) return [v + v.slice(-1) + 'ed'];           // stop → stopped
+    return [v + 'ed'];
+  }
+
+  /** Geaccepteerde antwoorden voor persoon p (eerste = canoniek). */
+  function enConjugateAccepted(it, p, tense = 'presente') {
+    const s = split(it);
+    if (!s) return [it];
+    const { verb, rest } = s;
+    if (tense === 'continuous') return [`${BE_PRES[p]} ${ing(verb)}${rest}`];
+    if (tense === 'past')       return pastForms(verb, p).map(f => f + rest);
+    if (tense === 'futuro')     return [`will ${verb}${rest}`];
+    if (verb === 'be')          return [BE_PRES[p] + rest];
+    return [(p === 2 ? third(verb) : verb) + rest];
+  }
+
+  /** Tijdkeuze per niveau. A1: alleen present simple. */
+  function enPickTense(word) {
+    if (word.level === 'A1') return 'presente';
+    const r = Math.random();
+    if (word.level === 'A2') return r < 0.4 ? 'presente' : r < 0.6 ? 'continuous' : r < 0.85 ? 'past' : 'futuro';
+    return r < 0.3 ? 'presente' : r < 0.5 ? 'continuous' : r < 0.8 ? 'past' : 'futuro';
+  }
+
+  /** In het Engels verschilt alleen he/she; kies die persoon daarom vaker dan toeval. */
+  function enPickPerson(it) {
+    if (split(it)?.verb === 'be') return Math.floor(Math.random() * 6);
+    return Math.random() < 0.5 ? 2 : [0, 1, 3, 5][Math.floor(Math.random() * 4)];
+  }
+
+  /** Plausibele foute vormen voor meerkeuze (de echte vormen van andere personen zijn er in het Engels te weinig). */
+  function enDistractors(it, p, tense = 'presente') {
+    const s = split(it);
+    if (!s) return [];
+    const { verb, rest } = s;
+    const right = new Set(enConjugateAccepted(it, p, tense));
+    const otherBe = BE_PRES[p] === 'is' ? 'are' : 'is';
+    let cand;
+    if (verb === 'be' && tense === 'presente') cand = ['am', 'are', 'is', 'be'];
+    else if (tense === 'presente')   cand = [verb, third(verb), ing(verb), `to ${verb}`];
+    else if (tense === 'continuous') cand = [`${BE_PRES[p]} ${verb}`, ing(verb), `${otherBe} ${ing(verb)}`, verb];
+    else if (tense === 'past')       cand = [verb, third(verb), ing(verb), IRREG_PAST[verb] ? `${verb}ed` : `${verb}`, verb === 'be' ? (BE_PAST[p] === 'was' ? 'were' : 'was') : `did ${verb}ed`];
+    else                             cand = [`will ${third(verb)}`, verb, `will ${ing(verb)}`, third(verb)];
+    return [...new Set(cand.map(f => f + rest))].filter(f => !right.has(f));
+  }
+
+  return { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors };
+})();
+
+export const EN_PRONOUNS = EnConj.EN_PRONOUNS;
+export const EN_TENSE_LABELS = EnConj.EN_TENSE_LABELS;
+export const enIsConjugatable = EnConj.enIsConjugatable;
+export const enCanUseTense = EnConj.enCanUseTense;
+export const enConjugateAccepted = EnConj.enConjugateAccepted;
+export const enPickTense = EnConj.enPickTense;
+export const enPickPerson = EnConj.enPickPerson;
+export const enDistractors = EnConj.enDistractors;

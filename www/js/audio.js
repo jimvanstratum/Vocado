@@ -10,7 +10,7 @@
  *  - referentie naar de utterance vasthouden (Chrome ruimt hem anders soms op vóór het afspelen)
  */
 
-import { getLang } from './lang.js?v=2';
+import { getLang } from './lang.js?v=3';
 
 let voice = null;         // stem van de actieve taal (null = laat het toestel kiezen op utter.lang)
 let voiceLang = null;     // taalcode waarvoor `voice` is gezocht

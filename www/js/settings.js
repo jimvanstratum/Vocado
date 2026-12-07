@@ -1,4 +1,4 @@
-import { getLang } from './lang.js?v=2';
+import { getLang } from './lang.js?v=3';
 /**
  * Settings — gebruikersinstellingen opslaan en ophalen.
  * Sprint 10: thema (auto/licht/donker), dagdoel in minuten.
@@ -10,7 +10,8 @@ const SETTINGS_DEFAULTS = {
   dagdoel:        100,   // XP dagdoel per dag (50/100/150/200 = ~5/10/15/20 min)
   ttsRate:        1.0,   // TTS spreeksnelheid (0.7 = langzaam, 1.0 = normaal, 1.3 = snel)
   placementDone:  false, // plaatsingstoets al afgerond?
-  theme:          'auto' // 'auto' | 'light' | 'dark'
+  theme:          'auto', // 'auto' | 'light' | 'dark'
+  playful:        true    // v1.64: speelse modus (mascotte, animaties, plaatjes); uit te zetten in Instellingen
 };
 
 export function getSettings() {

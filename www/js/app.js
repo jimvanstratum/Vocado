@@ -3,13 +3,14 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech } from './audio.js?v=19';
-import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=20';
+import { initAudio, setTTSRate, stopSpeech } from './audio.js?v=20';
+import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=21';
 import { ID_MAP } from './idmap.js?v=1';
-import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=19';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=27';
-import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10 } from './settings.js?v=18';
-import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=2';
+import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=20';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=28';
+import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10 } from './settings.js?v=19';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo } from './mascot.js?v=1';
+import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=3';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
 const IS_STANDALONE = window.matchMedia('(display-mode: standalone)').matches
@@ -625,6 +626,14 @@ function renderHome() {
       continueContainer.style.display = 'none';
     }
   }
+
+  // v1.64: maatje op het homescherm (speelse modus)
+  const firstBuddy = isPlayful() && !settings.playfulIntroSeen;
+  renderBuddy({
+    streak, dueCount: dueIds.length, goalDone, langName: getLang().name, firstTime: firstBuddy,
+    nextTitle: document.querySelector('#continue-card .continue-card-title')?.textContent || '',
+  });
+  if (firstBuddy) saveSettings({ playfulIntroSeen: true });
 }
 
 // ─── LES ──────────────────────────────────────────────────────────────────────
@@ -709,6 +718,7 @@ function showLessonResumeChoice(lessonId, partial) {
 }
 
 function resumeLesson(lessonId, partial) {
+  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
   currentLesson   = getLessonById(lessonId);
   isMilestoneMode = false;
   isReviewMode    = false;
@@ -739,6 +749,7 @@ function resumeLesson(lessonId, partial) {
 }
 
 function beginLesson(lessonId, forceAll = false) {
+  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
   currentLesson   = getLessonById(lessonId);
   isMilestoneMode = false;
   isReviewMode    = false;
@@ -768,6 +779,7 @@ function beginLesson(lessonId, forceAll = false) {
 
 // ─── REVIEW ───────────────────────────────────────────────────────────────────
 function startReview() {
+  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
   isReviewMode  = true;
   currentLesson = null;
   sessionXP = 0; sessionCorrect = 0; sessionTotal = 0; sessionErrors = []; exerciseHistory = [];
@@ -805,6 +817,7 @@ function startReview() {
 
 // ─── FOUTEN HERHALEN ──────────────────────────────────────────────────────────
 function startErrorRetry() {
+  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
   const errorWords = sessionErrors
     .map(e => VOCAB.find(w => w.it === e.it))
     .filter(Boolean);
@@ -835,6 +848,7 @@ function updateProgress() {
   const pct   = total > 0 ? Math.round(exerciseIndex / total * 100) : 0;
   getProgressBar().style.width  = pct + '%';
   getProgressText().textContent = `${exerciseIndex}/${total}`;
+  setRunner(pct);   // v1.64: mascotte loopt mee op de balk (speelse modus)
   // Toon terug-knop zodra er een vorige oefening is
   const backBtn = $id('ex-back-btn');
   if (backBtn) backBtn.style.display = exerciseIndex > 0 ? 'flex' : 'none';
@@ -945,6 +959,7 @@ function onDone(result) {
 
   exerciseIndex++;
   getSessionXP().textContent = `+${sessionXP} XP`;
+  if (xpEarned > 0) { const pill = getSessionXP(); pill.classList.remove('xp-bump'); void pill.offsetWidth; pill.classList.add('xp-bump'); }
   setTimeout(renderExercise, isMetaCard ? 0 : 250);
 }
 
@@ -985,9 +1000,10 @@ function showLessonComplete() {
     <button class="lc-btn secondary" id="lc-retry-errors">🔁 Oefen foute woorden (${sessionErrors.length})</button>
   ` : '';
 
+  setRunner(100);
   getExContainer().innerHTML = `
     <div class="lesson-complete">
-      <div class="lc-emoji">${emoji}</div>
+      ${sceneHTML(accuracy) || `<div class="lc-emoji">${emoji}</div>`}
       <div class="lc-title">${medal}</div>
       <div class="lc-stats">
         <div class="lc-stat"><div class="lc-stat-val">+${sessionXP}</div><div class="lc-stat-label">XP verdiend</div></div>
@@ -1008,6 +1024,7 @@ function showLessonComplete() {
   $id('lc-home').addEventListener('click', () => navigate('home'));
   $id('lc-next')?.addEventListener('click', () => navigate('lesson', { lessonId: currentLesson.id + 1 }));
   $id('lc-retry-errors')?.addEventListener('click', startErrorRetry);
+  playScene();
 }
 
 function showReviewComplete() {
@@ -1031,9 +1048,10 @@ function showReviewComplete() {
     <button class="lc-btn secondary" id="lc-retry-errors">🔁 Oefen foute woorden (${sessionErrors.length})</button>
   ` : '';
 
+  setRunner(100);
   getExContainer().innerHTML = `
     <div class="lesson-complete">
-      <div class="lc-emoji">${emoji}</div>
+      ${sceneHTML(accuracy) || `<div class="lc-emoji">${emoji}</div>`}
       <div class="lc-title">${medal}</div>
       <div class="lc-stats">
         <div class="lc-stat"><div class="lc-stat-val">+${sessionXP}</div><div class="lc-stat-label">XP verdiend</div></div>
@@ -1050,10 +1068,12 @@ function showReviewComplete() {
   `;
   $id('lc-home').addEventListener('click', () => navigate('home'));
   $id('lc-retry-errors')?.addEventListener('click', startErrorRetry);
+  playScene();
 }
 
 // ─── TOETSLES (MILESTONE QUIZ) ────────────────────────────────────────────────
 function startMilestoneQuiz(checkpoint) {
+  resetCombo();   // v1.64: 'op rij'-teller van de mascotte
   isMilestoneMode  = true;
   currentMilestone = checkpoint;
   isReviewMode     = false;
@@ -1105,7 +1125,7 @@ function showMilestoneComplete(checkpoint, accuracy, xpEarned) {
 
   getExContainer().innerHTML = `
     <div class="lesson-complete">
-      <div class="lc-emoji">${passed ? '🎖️' : '💪'}</div>
+      ${sceneHTML(passed ? 100 : 40) || `<div class="lc-emoji">${passed ? '🎖️' : '💪'}</div>`}
       <div class="lc-title">${MILESTONE_NAMES[checkpoint] || `Toetsles ${checkpoint}`}</div>
       <div class="lc-stats">
         <div class="lc-stat"><div class="lc-stat-val">${accuracy}%</div><div class="lc-stat-label">Nauwkeurig</div></div>
@@ -1126,6 +1146,7 @@ function showMilestoneComplete(checkpoint, accuracy, xpEarned) {
 
   $id('lc-retry')?.addEventListener('click', () => startMilestoneQuiz(checkpoint));
   $id('lc-home').addEventListener('click', () => navigate('home'));
+  playScene();
 }
 
 function resultMedal(accuracy) {
@@ -1188,6 +1209,18 @@ function renderSettings() {
     newBtn.addEventListener('click', () => {
       saveSettings({ ttsRate: val });
       setTTSRate(val);
+      renderSettings();
+    });
+  });
+
+  // v1.64: speelse modus aan/uit
+  document.querySelectorAll('.playful-btn').forEach(btn => {
+    const val = btn.dataset.playful === '1';
+    btn.classList.toggle('active', val === isPlayful());
+    const newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+    newBtn.addEventListener('click', () => {
+      setPlayful(val);
       renderSettings();
     });
   });
@@ -1592,6 +1625,7 @@ async function init() {
   migrateSettingsV10();   // Sprint 10: migreer dagdoel (10/20/30/50 → 50/100/150/200)
   const settings = getSettings();
   applyTheme(settings.theme || 'auto');  // Sprint 10: thema toepassen
+  initPlayful();                          // v1.64: speelse modus (mascotte luistert naar antwoorden)
   initAudio();
   setTTSRate(settings.ttsRate);
   updateStreak();
