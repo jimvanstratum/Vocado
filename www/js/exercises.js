@@ -4,10 +4,10 @@
  * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro
  */
 
-import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=24';
+import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=25';
 import { updateWordState, qualityFromResult } from './srs.js?v=22';
 import { recordAnswer } from './progress.js?v=21';
-import { introMascot, wordEmoji } from './mascot.js?v=4';
+import { introMascot, wordEmoji } from './mascot.js?v=5';
 import { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors } from './conjugation_en.js?v=3';
 import { getLang } from './lang.js?v=4';
 import { ES_PRONOUNS, ES_TENSE_LABELS, esIsConjugatable, esCanUseTense, esConjugateAccepted, esPickTense } from './conjugation_es.js?v=4';

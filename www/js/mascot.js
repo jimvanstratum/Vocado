@@ -11,7 +11,7 @@
  * de aanroepers tonen de gewone weergave.
  */
 
-import { getSettings, saveSettings, getName } from './settings.js?v=22';
+import { getSettings, saveSettings, getName } from './settings.js?v=23';
 
 // Alles zit in één afgesloten blok: de productie-build (build.py) plakt alle modules in één bestand,
 // en daar mogen hulpnamen als P, C of split niet botsen met die van andere modules.

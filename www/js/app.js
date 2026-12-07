@@ -3,14 +3,14 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=24';
-import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=3';
+import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=25';
+import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=4';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=31';
-import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=22';
-import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=4';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=32';
+import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=23';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=5';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
@@ -1250,6 +1250,14 @@ function renderSettings() {
       if (lv !== 'off') haptic('correct', true);
       renderSettings();
     };
+  });
+  // v1.68: tempo van de tikken, alleen op iPhone (Android trilt echt en heeft dit niet nodig)
+  const gapRow = $id('haptics-gap-row');
+  if (gapRow) gapRow.style.display = (typeof navigator.vibrate !== 'function' && hapticsSupported() && hLevel === 'strong') ? 'block' : 'none';
+  const gapNow = [35, 60, 100].includes(Number(settings.hapticsGap)) ? Number(settings.hapticsGap) : 60;
+  document.querySelectorAll('.haptics-gap-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.gap) === gapNow);
+    btn.onclick = () => { saveSettings({ hapticsGap: Number(btn.dataset.gap) }); haptic('wrong', true); renderSettings(); };
   });
   document.querySelectorAll('.haptic-test-btn').forEach(btn => {
     btn.onclick = () => { haptic(btn.dataset.fx, true); playSound(btn.dataset.fx); };

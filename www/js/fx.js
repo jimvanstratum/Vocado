@@ -11,7 +11,7 @@
  * Patronen worden op iPhone dus een reeks losse tikken; een stevige trilling is een snelle reeks (zie iosTimes). Op toestellen zonder één van beide gebeurt er niets.
  */
 
-import { getSettings } from './settings.js?v=22';
+import { getSettings } from './settings.js?v=23';
 
 // Alles in één afgesloten blok (de productie-build plakt alle modules in één bestand; zie build.py).
 const Fx = (() => {
@@ -88,20 +88,26 @@ const Fx = (() => {
     again:    [50, 130, 50],
   };
   const strong = () => getSettings().hapticsLevel !== 'light';
-  let _switchLabel = null, _timers = [];
+  // v1.68: een rij van schakelaars die om de beurt worden omgezet. Eén schakelaar die binnen zijn eigen animatie
+  // wordt teruggezet geeft op de iPhone géén tik (v1.67: 18 ms na elkaar op dezelfde schakelaar = niets te voelen).
+  let _switches = null, _next = 0, _timers = [];
   function iosTick() {
     // Schakelaar-tik (Safari 17.4+). Op andere browsers is dit een onzichtbaar vinkje zonder effect.
     try {
-      if (!_switchLabel) {
-        _switchLabel = document.createElement('label');
-        _switchLabel.setAttribute('aria-hidden', 'true');
-        _switchLabel.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none';
-        const input = document.createElement('input');
-        input.type = 'checkbox'; input.setAttribute('switch', ''); input.tabIndex = -1;
-        _switchLabel.appendChild(input);
-        document.body.appendChild(_switchLabel);
+      if (!_switches) {
+        _switches = [];
+        for (let i = 0; i < 8; i++) {
+          const label = document.createElement('label');
+          label.setAttribute('aria-hidden', 'true');
+          label.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none';
+          const input = document.createElement('input');
+          input.type = 'checkbox'; input.setAttribute('switch', ''); input.tabIndex = -1;
+          label.appendChild(input);
+          document.body.appendChild(label);
+          _switches.push(label);
+        }
       }
-      _switchLabel.click();
+      _switches[_next++ % _switches.length].click();
     } catch (e) { /* geen ondersteuning */ }
   }
   const canVibrate = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
@@ -111,18 +117,19 @@ const Fx = (() => {
 
   /**
    * iPhone kent maar één soort tik en geen sterkte. Een zwaardere of langere trilling maken we daarom van een
-   * snelle reeks tikken: 45 ms → 3 tikken, 95 ms → 5, 220 ms → 10. Bij 'licht' is elke fase één tik.
+   * reeks tikken: 45 ms → 2 tikken, 95 ms → 2, 220 ms → 5. Bij 'licht' is elke fase één tik.
+   * De afstand tussen de tikken (`hapticsGap`, standaard 60 ms) is instelbaar: te snel en de iPhone slikt ze in.
    * @returns {number[]} tijdstippen (ms na nu) waarop een tik moet komen
    */
-  const IOS_GAP = 18;
-  function iosTimes(pat, isStrong) {
+  const iosGap = () => { const g = Number(getSettings().hapticsGap); return g >= 20 && g <= 200 ? g : 60; };
+  function iosTimes(pat, isStrong, gap = iosGap()) {
     const times = []; let at = 0;
     pat.forEach((ms, i) => {
       if (i % 2 === 0) {
-        const n = isStrong ? Math.max(2, Math.min(10, Math.round(ms / IOS_GAP))) : 1;
-        for (let k = 0; k < n; k++) times.push(at + k * IOS_GAP);
-        at += Math.max(ms, n * IOS_GAP);
-      } else at += ms;
+        const n = isStrong ? Math.max(2, Math.min(5, Math.round(ms / 45))) : 1;
+        for (let k = 0; k < n; k++) times.push(at + k * gap);
+        at += n * gap;
+      } else at += Math.max(ms, Math.round(gap * 1.6));   // de pauze moet duidelijk langer zijn dan de afstand in een bons
     });
     return times;
   }

@@ -11,7 +11,7 @@
  */
 
 import { getLang } from './lang.js?v=4';
-import { getSettings } from './settings.js?v=22';
+import { getSettings } from './settings.js?v=23';
 
 let voice = null;         // stem van de actieve taal (null = laat het toestel kiezen op utter.lang)
 let voiceLang = null;     // taalcode waarvoor `voice` is gezocht

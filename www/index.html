@@ -1484,6 +1484,14 @@
           <button class="settings-seg-btn haptics-btn" data-level="light">〰️<br><span style="font-size:10px;font-weight:400">Licht</span></button>
           <button class="settings-seg-btn haptics-btn" data-level="off">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
         </div>
+        <div id="haptics-gap-row" style="display:none">
+          <div class="settings-row-sub" style="margin-top:12px">Tempo van de tikken (iPhone). Voel je weinig, probeer dan een ander tempo:</div>
+          <div class="settings-btn-group">
+            <button class="settings-seg-btn haptics-gap-btn" data-gap="35">🐇<br><span style="font-size:10px;font-weight:400">Snel</span></button>
+            <button class="settings-seg-btn haptics-gap-btn" data-gap="60">🚶<br><span style="font-size:10px;font-weight:400">Middel</span></button>
+            <button class="settings-seg-btn haptics-gap-btn" data-gap="100">🐢<br><span style="font-size:10px;font-weight:400">Rustig</span></button>
+          </div>
+        </div>
         <div class="settings-row-sub" style="margin-top:12px">Voel het verschil:</div>
         <div class="settings-btn-group">
           <button class="settings-seg-btn haptic-test-btn" data-fx="correct">✅<br><span style="font-size:10px;font-weight:400">Goed</span></button>
@@ -1570,7 +1578,7 @@
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.67 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.68 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1763,7 +1771,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=61';
+  import './js/app.js?v=62';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {

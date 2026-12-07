@@ -15,6 +15,7 @@ const SETTINGS_DEFAULTS = {
   sounds:         true,   // v1.65: geluidseffecten (goed/fout, reeks, les afgerond)
   haptics:        true,   // v1.65: trillingen bij antwoorden
   hapticsLevel:   'strong', // v1.67: 'strong' | 'light'
+  hapticsGap:     60,       // v1.68: ms tussen twee tikken op iPhone (35 | 60 | 100)
   name:           '',     // v1.65: voornaam van de gebruiker (komt terug in begroeting en feedback)
   ttsGender:      'auto', // v1.65: voorkeur stem 'auto' | 'f' | 'm'
   ttsVoices:      {},     // v1.65: zelf gekozen toestelstem per taal { it: voiceURI, … }
