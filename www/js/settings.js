@@ -14,6 +14,7 @@ const SETTINGS_DEFAULTS = {
   playful:        true,   // v1.64: speelse modus (mascotte, animaties, plaatjes); uit te zetten in Instellingen
   sounds:         true,   // v1.65: geluidseffecten (goed/fout, reeks, les afgerond)
   haptics:        true,   // v1.65: trillingen bij antwoorden
+  hapticsLevel:   'strong', // v1.67: 'strong' | 'light'
   name:           '',     // v1.65: voornaam van de gebruiker (komt terug in begroeting en feedback)
   ttsGender:      'auto', // v1.65: voorkeur stem 'auto' | 'f' | 'm'
   ttsVoices:      {},     // v1.65: zelf gekozen toestelstem per taal { it: voiceURI, … }

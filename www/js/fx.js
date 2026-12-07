@@ -8,10 +8,10 @@
  *
  * Trillen: `navigator.vibrate` (Android). iPhone kent die functie niet; daar gebruiken we de tik van een
  * schakelaar (`<input type="checkbox" switch>`, Safari 17.4+): een label aanklikken geeft één korte tik.
- * Patronen worden op iPhone dus een reeks losse tikken. Op toestellen zonder één van beide gebeurt er niets.
+ * Patronen worden op iPhone dus een reeks losse tikken; een stevige trilling is een snelle reeks (zie iosTimes). Op toestellen zonder één van beide gebeurt er niets.
  */
 
-import { getSettings } from './settings.js?v=21';
+import { getSettings } from './settings.js?v=22';
 
 // Alles in één afgesloten blok (de productie-build plakt alle modules in één bestand; zie build.py).
 const Fx = (() => {
@@ -70,12 +70,25 @@ const Fx = (() => {
   }
 
   // ── Trillen ─────────────────────────────────────────────────────────────────
+  // Plan (v1.67): trillen alleen waar het iets betekent, en elk moment met een eigen, herkenbaar ritme.
+  //   goed      één stevige tik                 fout      twee zware bonzen ('nee-nee')
+  //   bijna     tik + zachte natik              reeks     oplopend roffeltje, langer bij 10 en 20+
+  //   les klaar drie tikken en een lange slotbons
+  // Geen trilling meer bij het omdraaien of beoordelen van een flashcard: dan valt de rest niet meer op.
+  // Tijden in ms: aan, uit, aan, … Android voelt pas iets vanaf ± 30 ms; de oude 18 ms was daar onvoelbaar.
   const PATTERNS = {
-    correct: [18], wrong: [40, 70, 40], close: [25], tick: [8], pop: [12],
-    combo3: [15, 40, 15, 40, 30], combo5: [15, 35, 15, 35, 15, 35, 45], combo10: [20, 30, 20, 30, 20, 30, 20, 30, 80],
-    complete: [30, 50, 30, 50, 120], again: [20, 60, 20],
+    correct:  [45],
+    close:    [35, 90, 25],
+    wrong:    [95, 80, 95],
+    pop:      [25],
+    combo3:   [30, 55, 30, 55, 75],
+    combo5:   [30, 45, 30, 45, 30, 45, 120],
+    combo10:  [30, 40, 30, 40, 30, 40, 30, 40, 170],
+    complete: [50, 80, 50, 80, 50, 80, 220],
+    again:    [50, 130, 50],
   };
-  let _switchLabel = null;
+  const strong = () => getSettings().hapticsLevel !== 'light';
+  let _switchLabel = null, _timers = [];
   function iosTick() {
     // Schakelaar-tik (Safari 17.4+). Op andere browsers is dit een onzichtbaar vinkje zonder effect.
     try {
@@ -96,16 +109,38 @@ const Fx = (() => {
   /** Kan dit toestel (waarschijnlijk) trillen? Voor de toelichting in Instellingen. */
   function hapticsSupported() { return canVibrate() || isIOS(); }
 
+  /**
+   * iPhone kent maar één soort tik en geen sterkte. Een zwaardere of langere trilling maken we daarom van een
+   * snelle reeks tikken: 45 ms → 3 tikken, 95 ms → 5, 220 ms → 10. Bij 'licht' is elke fase één tik.
+   * @returns {number[]} tijdstippen (ms na nu) waarop een tik moet komen
+   */
+  const IOS_GAP = 18;
+  function iosTimes(pat, isStrong) {
+    const times = []; let at = 0;
+    pat.forEach((ms, i) => {
+      if (i % 2 === 0) {
+        const n = isStrong ? Math.max(2, Math.min(10, Math.round(ms / IOS_GAP))) : 1;
+        for (let k = 0; k < n; k++) times.push(at + k * IOS_GAP);
+        at += Math.max(ms, n * IOS_GAP);
+      } else at += ms;
+    });
+    return times;
+  }
+
   /** Laat het toestel trillen volgens een patroon (naam uit PATTERNS). */
   function haptic(name, force = false) {
     if (!force && !hapticsOn()) return;
     const pat = PATTERNS[name];
     if (!pat) return;
-    if (canVibrate()) { try { navigator.vibrate(pat); } catch (e) {} return; }
+    const isStrong = strong();
+    if (canVibrate()) {
+      // licht: de 'aan'-fasen op 60%, pauzes gelijk (het ritme blijft herkenbaar)
+      try { navigator.vibrate(isStrong ? pat : pat.map((ms, i) => (i % 2 === 0 ? Math.max(20, Math.round(ms * 0.6)) : ms))); } catch (e) {}
+      return;
+    }
     if (!isIOS()) return;
-    // iPhone: elke 'aan'-fase van het patroon wordt één tik
-    let at = 0;
-    pat.forEach((ms, i) => { if (i % 2 === 0) { if (at === 0) iosTick(); else setTimeout(iosTick, at); } at += ms + 40; });
+    _timers.forEach(clearTimeout); _timers = [];   // een nieuwe trilling breekt de vorige af
+    iosTimes(pat, isStrong).forEach(t => { if (t === 0) iosTick(); else _timers.push(setTimeout(iosTick, t)); });
   }
 
   /** Geluid en trilling samen. */
@@ -118,10 +153,10 @@ const Fx = (() => {
     if (_inited) return; _inited = true;
     ['pointerdown', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, unlock, { passive: true }));
     window.addEventListener('vocado-trick', () => feedback('pop'));
-    window.addEventListener('vocado-flip', () => feedback('tick'));
+    window.addEventListener('vocado-flip', () => playSound('tick'));          // geen trilling: zie het plan bij PATTERNS
     window.addEventListener('vocado-answer', (e) => {
       // Flashcards zijn zelfbeoordeling: alleen een tikje, geen goed/fout-geluid
-      if (document.querySelector('#exercise-container .flashcard-ex')) { feedback('tick'); return; }
+      if (document.querySelector('#exercise-container .flashcard-ex')) { playSound('tick'); return; }
       const ok = !!e.detail?.correct;
       _streak = ok ? _streak + 1 : 0;
       if (!ok) feedback('wrong');
@@ -132,7 +167,7 @@ const Fx = (() => {
     });
   }
 
-  return { playSound, haptic, feedback, hapticsSupported, initFx, resetFxStreak };
+  return { playSound, haptic, feedback, hapticsSupported, initFx, resetFxStreak, iosTimes };
 })();
 
 export const playSound = Fx.playSound;

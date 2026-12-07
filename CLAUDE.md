@@ -58,7 +58,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.66**, cache buster **?v=60**
+- Huidige versie: **v1.67**, cache buster **?v=61**
 
 ### Build & deploy
 
@@ -134,7 +134,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.66)
+## Huidige staat (v1.67)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -214,7 +214,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 
 ### Overige features
 - **Naam** (v1.65): instelling `name` (max. 20 tekens, opgeschoond door `cleanName`). Gevraagd bij de taalkeuze (nieuwe gebruikers), één keer via een venster op home (bestaande gebruikers, `nameAsked`) en te wijzigen in Instellingen. Komt terug in de kopregel van home, de begroeting en reacties van de mascotte (regels met `{naam}`), de titel van het afsluitscherm (`resultMedal`) en soms in de melding onder een goed antwoord
-- **Geluid en trillingen** (v1.65, `fx.js`): zie Sleutelbestanden. Trillen op iPhone is niet op een toestel getest
+- **Geluid en trillingen** (v1.65, `fx.js`): zie Sleutelbestanden. **Trillingen (v1.67)**: alleen bij goed, fout, bijna, een reeks (5/10/15/20+) en het afsluitscherm, elk met een eigen ritme (`PATTERNS`, tijden in ms voor Android; minimaal ± 30 ms, korter voelt niemand). iPhone kent maar één soort tik zonder sterkte: een stevige trilling is daar een snelle reeks tikken (`iosTimes`, 18 ms uit elkaar, 2–10 per fase). Instelling `haptics` (aan/uit) + `hapticsLevel` ('strong' standaard, 'light' = één tik per fase / 60% duur). Proefknoppen in Instellingen. Niet toevoegen aan kleine handelingen (kaart omdraaien): dan vallen de betekenisvolle trillingen weg. Of iOS snelle tikreeksen echt als één zwaardere trilling doorgeeft is niet op een toestel bevestigd
 - **Speelse modus** (v1.64, `mascot.js`, instelling `playful`, standaard aan; Instellingen › Weergave): alles hangt aan `isPlayful()` — staat het uit, dan geven de mascotte-functies een lege string terug en ziet de app eruit als voorheen. Onderdelen:
   - **Mascotte**: `mascotSVG({ mood, acc, anim, size })`. Sinds v1.65: 18 gezichten (`MOODS`), 24 accessoires (`ACCESSORIES`: 9 hoeden, zonnebril, bril, snor, masker, koptelefoon, cape, strikje en 8 dingen in de hand) en 50 bewegingen (CSS-klasse `mas-a-<naam>` in index.html; `still` = geen beweging). Uiterlijk en tekst worden los van elkaar gekozen: 42 reacties × 70 complimenten, 30 afsluitlooks × 35 regels, 40 kunstjes × 56 weetjes
   - **Reacties in de les**: `progress.js › recordAnswer` verstuurt het event `vocado-answer`; `react()` toont kort de mascotte met een tekstballon en deeltjes (42 looks bij goed, 18 bij fout; `pickFresh` voorkomt herhaling). **Niet na elk antwoord**: na een reactie blijft de mascotte 2 tot 4 antwoorden stil (`_quiet`), want een reactie op alles werd als irritant ervaren. Uitzondering: bij 5, 10, 15, 20, 30, 40 en 50 goed op rij altijd een grotere beloning (`COMBO_LOOKS`/`COMBO_TEXT`); het antwoord vlak vóór zo'n mijlpaal blijft stil. Geluid en trilling (fx.js) komen wél bij elk antwoord, die hebben eigen schakelaars. Flashcards geven geen reactie (zelfbeoordeling). Met een tekstveld in focus verschijnt de reactie bovenaan, anders rechtsonder; de laag `#mas-fx` is nooit aanklikbaar
@@ -275,6 +275,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.67 | Trillingen opnieuw opgezet (`fx.js`): eigen ritme per moment, standen Stevig/Licht/Uit (`hapticsLevel`), proefknoppen in Instellingen, geen trilling meer bij flashcards |
 | v1.66 | Engels compleet t/m B1: A2 (les 61–120) en B1 (121–300), 1920 nieuwe woorden, 24 leesteksten; Engelse motor: 25 extra onregelmatige werkwoorden, toestandswerkwoorden zonder present continuous (`STATIVE`), uitdrukkingen met een ding als onderwerp uitgesloten (`NO_PERSON`); meer plaatjes bij Italiaans (518) en Spaans (530) via `add_emoji.py`; alle modules een hoger `?v=` |
 | v1.65 | Minder herhaling in de les (`pickSpread`, `spaceOut`); naam van de gebruiker; mascotte × 3 (50 bewegingen, 18 gezichten, 24 accessoires, teksten met naam); geluidseffecten en trillingen (`fx.js`); stemkeuze man/vrouw + keuzelijst, toestelvoorkeur hersteld, snelheid × 0.9; voorbereiding studiostem (`generate_audio.py`, nog geen opnames) |
 | v1.64 | Engels toegevoegd (A1: 60 lessen, 482 woorden, 6 leesteksten, eigen vervoegingsmotor, emoji per woord) + speelse modus met de avocado als mascotte (mascot.js: reacties, combo's, afsluitscènes, maatje op home, lopertje; instelling om uit te zetten). Plaatjes ook bij 252 Italiaanse en 225 Spaanse woorden (`add_emoji.py`). **vocado.html gerepareerd**: de bundel gaf sinds v1.48 een SyntaxError (dubbele namen Spaanse/Italiaanse motor + loadData-vervanging brak op `${code}`); build.py controleert nu botsende namen en de syntax van de bundel |
