@@ -1260,5 +1260,5045 @@
       "g481",
       "g482"
     ]
+  },
+  {
+    "id": 61,
+    "title": "Meningen geven",
+    "emoji": "💬",
+    "level": "A2",
+    "description": "Zeggen wat je ergens van vindt en of je het ermee eens bent.",
+    "grammar": {
+      "title": "I think… / In my opinion…",
+      "body": "Je mening begin je met \"I think (that)…\" of \"In my opinion, …\": I think football is fun. Ben je het eens, dan zeg je \"I agree\"; anders \"I disagree\" of vriendelijker \"I don't think so\". Let op: het is \"I agree\", nooit \"I am agree\"."
+    },
+    "words": [
+      "g483",
+      "g484",
+      "g485",
+      "g486",
+      "g487",
+      "g488",
+      "g489",
+      "g490"
+    ]
+  },
+  {
+    "id": 62,
+    "title": "Past simple",
+    "emoji": "⏮️",
+    "level": "A2",
+    "description": "Vertellen wat er gisteren, vorige week of lang geleden gebeurde.",
+    "grammar": {
+      "title": "Past simple: was / were en -ed",
+      "body": "De verleden tijd van \"to be\" is was (I, he, she, it) of were (you, we, they): I was tired, we were late. Regelmatige werkwoorden krijgen -ed, voor alle personen gelijk: I talked, she talked, they enjoyed. Eindigt het werkwoord op een medeklinker + y, dan wordt het -ied: try → tried."
+    },
+    "words": [
+      "g491",
+      "g492",
+      "g493",
+      "g494",
+      "g495",
+      "g496",
+      "g497",
+      "g498"
+    ]
+  },
+  {
+    "id": 63,
+    "title": "Past simple: onregelmatig",
+    "emoji": "📽️",
+    "level": "A2",
+    "description": "Werkwoorden met een eigen verleden tijd, en vragen stellen met did.",
+    "grammar": {
+      "title": "Onregelmatig + did / didn't",
+      "body": "Veel gewone werkwoorden hebben een eigen verleden tijd: go → went, see → saw, get → got, find → found, tell → told, meet → met. Die leer je uit je hoofd. Bij vragen en ontkenningen gebruik je did / didn't en het hele werkwoord: Did you find it? — No, I didn't find it."
+    },
+    "words": [
+      "g499",
+      "g500",
+      "g501",
+      "g502",
+      "g503",
+      "g504",
+      "g505",
+      "g506"
+    ]
+  },
+  {
+    "id": 64,
+    "title": "De toekomst",
+    "emoji": "🔮",
+    "level": "A2",
+    "description": "Voorspellen, beloven en plannen maken voor later.",
+    "grammar": {
+      "title": "Will en going to",
+      "body": "Met \"will\" + werkwoord voorspel je iets of beslis je op het moment zelf: It will rain tomorrow. I'll help you! (will not = won't). Met \"going to\" vertel je wat je al van plan bent: We are going to visit Grandma on Sunday. Will blijft voor alle personen gelijk."
+    },
+    "words": [
+      "g507",
+      "g508",
+      "g509",
+      "g510",
+      "g511",
+      "g512",
+      "g513",
+      "g514"
+    ]
+  },
+  {
+    "id": 65,
+    "title": "Vergelijken",
+    "emoji": "⚖️",
+    "level": "A2",
+    "description": "Dingen en mensen met elkaar vergelijken.",
+    "grammar": {
+      "title": "Vergelijken: -er than, the -est, as … as",
+      "body": "Korte woorden: tall → taller than → the tallest. Lange woorden: more / the most interesting. Onregelmatig: good → better → the best, bad → worse → the worst, much → more, little → less. Zijn twee dingen gelijk, dan zeg je \"as … as\": Tom is as tall as Ben. Let op: \"than\" (dan) is iets anders dan \"then\" (toen)."
+    },
+    "words": [
+      "g515",
+      "g516",
+      "g517",
+      "g518",
+      "g519",
+      "g520",
+      "g521",
+      "g522"
+    ]
+  },
+  {
+    "id": 66,
+    "title": "Verbindingswoorden",
+    "emoji": "🔗",
+    "level": "A2",
+    "description": "Korte zinnen aan elkaar knopen tot een verhaal.",
+    "grammar": {
+      "title": "But, so, although, however",
+      "body": "\"But\" (maar) en \"so\" (dus) verbinden twee zinnen: I was tired, so I went to bed. \"Although\" (hoewel) staat vóór de bijzin: Although it rained, we played outside. \"However\" (echter) begint een nieuwe zin en krijgt een komma: It rained. However, we played outside. Anders dan in het Nederlands blijft de woordvolgorde gewoon: onderwerp + werkwoord."
+    },
+    "words": [
+      "g523",
+      "g524",
+      "g525",
+      "g526",
+      "g527",
+      "g528",
+      "g529",
+      "g530"
+    ]
+  },
+  {
+    "id": 67,
+    "title": "Werk & kantoor",
+    "emoji": "💼",
+    "level": "A2",
+    "description": "Woorden voor op kantoor: collega's, vergaderen en pauze.",
+    "grammar": {
+      "title": "Must en have to — moeten",
+      "body": "\"Have to\" gebruik je voor regels van buitenaf: I have to start at nine. \"Must\" klinkt sterker en komt vaak van de spreker zelf: I must call Grandma. Na must volgt het werkwoord zonder \"to\" en zonder -s: She must go. Valse vriend: een agenda is in het Brits \"diary\"; \"agenda\" is de lijst met punten van een vergadering."
+    },
+    "words": [
+      "g531",
+      "g532",
+      "g533",
+      "g534",
+      "g535",
+      "g536",
+      "g537",
+      "g538"
+    ]
+  },
+  {
+    "id": 68,
+    "title": "Karaktereigenschappen",
+    "emoji": "🌟",
+    "level": "A2",
+    "description": "Vertellen hoe iemand is.",
+    "grammar": {
+      "title": "Bijwoorden op -ly",
+      "body": "Een bijvoeglijk naamwoord zegt iets over een persoon of ding: He is polite. Een bijwoord zegt hoe iemand iets doet en krijgt meestal -ly: He answers politely. Zo ook kind → kindly, honest → honestly, patient → patiently. Eindigt het woord op -y, dan wordt het -ily: lazy → lazily, happy → happily."
+    },
+    "words": [
+      "g539",
+      "g540",
+      "g541",
+      "g542",
+      "g543",
+      "g544",
+      "g545",
+      "g546"
+    ]
+  },
+  {
+    "id": 69,
+    "title": "Beschrijvingen",
+    "emoji": "🎭",
+    "level": "A2",
+    "description": "Sterke woorden om te vertellen hoe iets was.",
+    "grammar": {
+      "title": "So en such",
+      "body": "Met \"so\" + bijvoeglijk naamwoord maak je iets sterker: The film was so interesting! Staat er een zelfstandig naamwoord achter, dan gebruik je \"such (a)\": It was such an interesting film! She is such a nice person. In het meervoud zonder a: such strange stories."
+    },
+    "words": [
+      "g547",
+      "g548",
+      "g549",
+      "g550",
+      "g551",
+      "g552",
+      "g553",
+      "g554"
+    ]
+  },
+  {
+    "id": 70,
+    "title": "Reizen gevorderd",
+    "emoji": "🧳",
+    "level": "A2",
+    "description": "Op reis naar het buitenland: inpakken, de grens en vertraging.",
+    "grammar": {
+      "title": "Past continuous: was / were + -ing",
+      "body": "Wat op een bepaald moment in het verleden bezig was, zeg je met was / were + werkwoord op -ing: We were waiting at the station. Vaak gebeurt er dan iets korts, in de past simple, met \"when\": We were waiting when the train arrived. Twee dingen tegelijk verbind je met \"while\": I was reading while Dad was driving."
+    },
+    "words": [
+      "g555",
+      "g556",
+      "g557",
+      "g558",
+      "g559",
+      "g560",
+      "g561",
+      "g562"
+    ]
+  },
+  {
+    "id": 71,
+    "title": "Koken gevorderd",
+    "emoji": "👨‍🍳",
+    "level": "A2",
+    "description": "Smaken benoemen en vertellen hoe iets smaakt.",
+    "grammar": {
+      "title": "Taste, smell, look + bijvoeglijk naamwoord",
+      "body": "Na taste (smaken), smell (ruiken), look (eruitzien), sound (klinken) en feel (aanvoelen) komt een bijvoeglijk naamwoord, geen bijwoord: The soup tastes good (niet: well). It smells sweet. That looks delicious! Een vraag stel je met \"What does it taste like?\"."
+    },
+    "words": [
+      "g563",
+      "g564",
+      "g565",
+      "g566",
+      "g567",
+      "g568",
+      "g569",
+      "g570"
+    ]
+  },
+  {
+    "id": 72,
+    "title": "Technologie",
+    "emoji": "📱",
+    "level": "A2",
+    "description": "Apps, internet en online zijn.",
+    "grammar": {
+      "title": "Phrasal verbs: werkwoord + klein woordje",
+      "body": "Veel Engelse werkwoorden krijgen een extra woordje dat de betekenis verandert: switch on (aanzetten), switch off (uitzetten), log in (inloggen), look up (opzoeken), plug in (in het stopcontact steken). Leer ze als één geheel: Switch on the computer and log in. I look up the word online."
+    },
+    "words": [
+      "g571",
+      "g572",
+      "g573",
+      "g574",
+      "g575",
+      "g576",
+      "g577",
+      "g578"
+    ]
+  },
+  {
+    "id": 73,
+    "title": "Natuur & milieu",
+    "emoji": "🌿",
+    "level": "A2",
+    "description": "De natuur om je heen en hoe je er goed voor zorgt.",
+    "grammar": {
+      "title": "Zero conditional: if + tegenwoordige tijd",
+      "body": "Iets wat altijd zo is, zeg je met \"if\" en twee keer de tegenwoordige tijd: If you water a plant, it grows. If it rains, the grass gets wet. Je mag de delen omdraaien, dan vervalt de komma: A plant grows if you water it. \"When\" kan ook: When it is cold, leaves fall."
+    },
+    "words": [
+      "g579",
+      "g580",
+      "g581",
+      "g582",
+      "g583",
+      "g584",
+      "g585",
+      "g586"
+    ]
+  },
+  {
+    "id": 74,
+    "title": "Gezondheid & welzijn",
+    "emoji": "🧘",
+    "level": "A2",
+    "description": "Goed voor jezelf zorgen: bewegen, eten en ontspannen.",
+    "grammar": {
+      "title": "Should — advies geven",
+      "body": "Met \"should\" + werkwoord geef je advies: You should drink more water (je zou meer water moeten drinken). Ontkennend: You shouldn't go to bed so late. Om raad vragen: What should I do? Should blijft voor alle personen gelijk en krijgt geen \"to\"."
+    },
+    "words": [
+      "g587",
+      "g588",
+      "g589",
+      "g590",
+      "g591",
+      "g592",
+      "g593",
+      "g594"
+    ]
+  },
+  {
+    "id": 75,
+    "title": "Relaties & gevoelens",
+    "emoji": "❤️",
+    "level": "A2",
+    "description": "Vriendschap, vertrouwen, ruzie en het weer goedmaken.",
+    "grammar": {
+      "title": "Both, either, neither",
+      "body": "Over twee personen of dingen: \"both\" (allebei) — Both of my friends are kind. \"Either\" (een van beide) — You can ask either of us. \"Neither\" (geen van beide) — Neither of us is angry. Na neither staat het werkwoord in het enkelvoud en komt er geen \"not\" meer bij."
+    },
+    "words": [
+      "g595",
+      "g596",
+      "g597",
+      "g598",
+      "g599",
+      "g600",
+      "g601",
+      "g602"
+    ]
+  },
+  {
+    "id": 76,
+    "title": "Sport & competitie",
+    "emoji": "⚽",
+    "level": "A2",
+    "description": "Spelers, scheidsrechters en kampioenen.",
+    "grammar": {
+      "title": "Well, fast, hard — bijwoorden zonder -ly",
+      "body": "Niet elk bijwoord eindigt op -ly. Bij \"good\" hoort \"well\": She is a good player — she plays well. \"Fast\" en \"hard\" blijven gelijk: He runs fast, we train hard. Let op: \"hardly\" bestaat ook, maar betekent \"nauwelijks\"."
+    },
+    "words": [
+      "g603",
+      "g604",
+      "g605",
+      "g606",
+      "g607",
+      "g608",
+      "g609",
+      "g610"
+    ]
+  },
+  {
+    "id": 77,
+    "title": "Muziek",
+    "emoji": "🎵",
+    "level": "A2",
+    "description": "Instrumenten, een band en optreden.",
+    "grammar": {
+      "title": "Like, love, enjoy + -ing",
+      "body": "Na like, love, enjoy en hate volgt een werkwoord op -ing: I like singing, she loves playing the violin, we enjoy listening to music. Vragen: Do you like dancing? Bij een instrument hoort \"the\": play the drums, play the violin."
+    },
+    "words": [
+      "g611",
+      "g612",
+      "g613",
+      "g614",
+      "g615",
+      "g616",
+      "g617",
+      "g618"
+    ]
+  },
+  {
+    "id": 78,
+    "title": "Zakelijk Engels",
+    "emoji": "🤝",
+    "level": "A2",
+    "description": "Beleefd schrijven en bellen met een bedrijf.",
+    "grammar": {
+      "title": "Formeel of informeel?",
+      "body": "Tegen vrienden zeg je \"Can you…?\", formeel vraag je \"Could you…?\" of \"Would you…?\": Could you send me the form, please? Een formele brief of e-mail begint met \"Dear Mr / Mrs Brown,\" en eindigt met \"Yours sincerely,\" of \"Kind regards,\". Informeel schrijf je \"Hi Tom,\" en \"See you soon\"."
+    },
+    "words": [
+      "g619",
+      "g620",
+      "g621",
+      "g622",
+      "g623",
+      "g624",
+      "g625",
+      "g626"
+    ]
+  },
+  {
+    "id": 79,
+    "title": "Kunst & cultuur",
+    "emoji": "🎨",
+    "level": "A2",
+    "description": "Praten over kunst, kunstenaars en geschiedenis.",
+    "grammar": {
+      "title": "Was painted by — de lijdende vorm herkennen",
+      "body": "Soms is niet belangrijk wie iets doet, maar wat er gebeurt. Dan gebruikt het Engels \"to be\" + voltooid deelwoord: The painting was made in 1850. This statue was made by a famous artist. English is spoken here. Je hoeft deze vorm nu alleen te herkennen: \"by\" zegt door wie."
+    },
+    "words": [
+      "g627",
+      "g628",
+      "g629",
+      "g630",
+      "g631",
+      "g632",
+      "g633",
+      "g634"
+    ]
+  },
+  {
+    "id": 80,
+    "title": "Tea time!",
+    "emoji": "☀️",
+    "level": "A2",
+    "description": "Halverwege A2: de gezellige kant van het Britse leven.",
+    "grammar": {
+      "title": "Question tags: …, isn't it?",
+      "body": "Je bent halverwege A2! Britten plakken graag een kort vraagje achter een zin, zoals ons \"hè?\": It's a lovely day, isn't it? You like tea, don't you? Na een bevestigende zin is het staartje ontkennend, en andersom: You aren't tired, are you? Je hoeft ze nu alleen te herkennen."
+    },
+    "words": [
+      "g635",
+      "g636",
+      "g637",
+      "g638",
+      "g639",
+      "g640",
+      "g641",
+      "g642"
+    ]
+  },
+  {
+    "id": 81,
+    "title": "Politiek & samenleving",
+    "emoji": "📰",
+    "level": "A2",
+    "description": "Eenvoudige woorden over het nieuws en hoe een land bestuurd wordt.",
+    "grammar": {
+      "title": "Someone, anyone, everyone, no one",
+      "body": "Met some-, any-, every- en no- maak je woorden voor personen (-one), dingen (-thing) en plaatsen (-where): someone (iemand), everyone (iedereen), no one (niemand), nothing (niets), everywhere (overal). In vragen en ontkenningen gebruik je any-: Is anyone there? I don't know anything. Het werkwoord staat in het enkelvoud: Everyone is here."
+    },
+    "words": [
+      "g643",
+      "g644",
+      "g645",
+      "g646",
+      "g647",
+      "g648",
+      "g649",
+      "g650"
+    ]
+  },
+  {
+    "id": 82,
+    "title": "Het milieu",
+    "emoji": "🌱",
+    "level": "A2",
+    "description": "Wat mag wel en niet als je de aarde schoon wilt houden.",
+    "grammar": {
+      "title": "Mustn't of don't have to?",
+      "body": "Deze twee lijken op elkaar, maar betekenen iets heel anders. \"Mustn't\" is een verbod: You mustn't throw rubbish in the river (dat mag niet). \"Don't have to\" betekent dat iets niet hoeft: You don't have to use a plastic bag (het mag, maar is niet nodig). Valkuil voor Nederlanders: \"you must not\" is dus nooit \"je hoeft niet\"."
+    },
+    "words": [
+      "g651",
+      "g652",
+      "g653",
+      "g654",
+      "g655",
+      "g656",
+      "g657",
+      "g658"
+    ]
+  },
+  {
+    "id": 83,
+    "title": "Economie",
+    "emoji": "💰",
+    "level": "A2",
+    "description": "Geld sparen, uitgeven en tellen.",
+    "grammar": {
+      "title": "Much, many, a lot of, a few, a little",
+      "body": "Bij wat je kunt tellen: many (veel) en a few (een paar) — many coins, a few pounds. Bij wat je niet telt: much (veel) en a little (een beetje) — much money, a little time. \"A lot of\" kan altijd. Much en many gebruik je vooral in vragen en ontkenningen: I don't have much money. How many coins have you got?"
+    },
+    "words": [
+      "g659",
+      "g660",
+      "g661",
+      "g662",
+      "g663",
+      "g664",
+      "g665",
+      "g666"
+    ]
+  },
+  {
+    "id": 84,
+    "title": "Gezondheid & welzijn 2",
+    "emoji": "🏃",
+    "level": "A2",
+    "description": "Meer over je lichaam en goed voor jezelf zorgen.",
+    "grammar": {
+      "title": "Myself, yourself — wederkerende voornaamwoorden",
+      "body": "Doet iemand iets met of voor zichzelf, dan gebruik je myself, yourself, himself, herself, itself, ourselves, yourselves, themselves: I hurt myself. Look after yourself! She taught herself to swim. Let op: bij wassen en aankleden laat het Engels het woordje meestal weg: I wash, I get dressed."
+    },
+    "words": [
+      "g667",
+      "g668",
+      "g669",
+      "g670",
+      "g671",
+      "g672",
+      "g673",
+      "g674"
+    ]
+  },
+  {
+    "id": 85,
+    "title": "Kunst & literatuur",
+    "emoji": "📚",
+    "level": "A2",
+    "description": "Praten over boeken, schrijvers en verhalen.",
+    "grammar": {
+      "title": "Who, which, that — betrekkelijke bijzinnen",
+      "body": "Met who (personen), which (dingen) of that (beide) plak je extra informatie aan een woord: A writer is a person who writes books. This is the book which I got from Gran. The poem that we read was funny. Het Nederlandse \"die / dat\" is dus who bij mensen en which of that bij dingen."
+    },
+    "words": [
+      "g675",
+      "g676",
+      "g677",
+      "g678",
+      "g679",
+      "g680",
+      "g681",
+      "g682"
+    ]
+  },
+  {
+    "id": 86,
+    "title": "Wetenschap",
+    "emoji": "🔬",
+    "level": "A2",
+    "description": "Ruimte, robots en uitvindingen.",
+    "grammar": {
+      "title": "First conditional: if + present, will",
+      "body": "Iets wat in de toekomst kan gebeuren, zeg je met \"if\" + tegenwoordige tijd en in het andere deel \"will\": If the sky is clear, we will see the moon. Na \"if\" komt dus geen will (niet: if it will be clear). Omdraaien mag: We will see the moon if the sky is clear."
+    },
+    "words": [
+      "g683",
+      "g684",
+      "g685",
+      "g686",
+      "g687",
+      "g688",
+      "g689",
+      "g690"
+    ]
+  },
+  {
+    "id": 87,
+    "title": "De samenleving",
+    "emoji": "🤝",
+    "level": "A2",
+    "description": "Samen dingen doen: clubs, vrijwilligers en goede doelen.",
+    "grammar": {
+      "title": "Werkwoord + to of + -ing?",
+      "body": "Na sommige werkwoorden komt \"to\" + werkwoord: want to, hope to, decide to, learn to, would like to — I want to join the club. Na andere komt de -ing-vorm: enjoy, finish, don't mind — I enjoy helping. Na like, love en start kan het allebei."
+    },
+    "words": [
+      "g691",
+      "g692",
+      "g693",
+      "g694",
+      "g695",
+      "g696",
+      "g697",
+      "g698"
+    ]
+  },
+  {
+    "id": 88,
+    "title": "Onderwijs",
+    "emoji": "🎓",
+    "level": "A2",
+    "description": "School, vakken en slagen of zakken.",
+    "grammar": {
+      "title": "Could en couldn't — kunnen in het verleden",
+      "body": "De verleden tijd van \"can\" is \"could\": I could read when I was five (ik kon lezen toen ik vijf was). Ontkennend: I couldn't find the classroom. Could blijft voor alle personen gelijk en krijgt het hele werkwoord zonder \"to\". Je kent could ook al van beleefd vragen: Could you help me?"
+    },
+    "words": [
+      "g699",
+      "g700",
+      "g701",
+      "g702",
+      "g703",
+      "g704",
+      "g705",
+      "g706"
+    ]
+  },
+  {
+    "id": 89,
+    "title": "Media & communicatie",
+    "emoji": "📱",
+    "level": "A2",
+    "description": "Krant, radio, televisie en sociale media.",
+    "grammar": {
+      "title": "Used to — vroeger",
+      "body": "Iets wat vroeger zo was of wat iemand vroeger vaak deed (en nu niet meer), zeg je met \"used to\" + werkwoord: Grandad used to read the newspaper every morning. We used to have a small television. Vraag en ontkenning gaan met did: Did you use to watch cartoons? I didn't use to like the radio."
+    },
+    "words": [
+      "g707",
+      "g708",
+      "g709",
+      "g710",
+      "g711",
+      "g712",
+      "g713",
+      "g714"
+    ]
+  },
+  {
+    "id": 90,
+    "title": "Toekomst & dromen",
+    "emoji": "🔮",
+    "level": "A2",
+    "description": "Vertellen waar je van droomt en wat je later wilt worden.",
+    "grammar": {
+      "title": "I'd like to, I hope to — dromen en wensen",
+      "body": "Wat je graag zou willen, zeg je met \"would like to\" (kort: I'd like to): I'd like to become a vet. Hoop druk je uit met \"hope to\": I hope to see you soon. Vragen naar later: What do you want to be when you grow up? Valse vriend: \"become\" is worden, niet bekomen of krijgen."
+    },
+    "words": [
+      "g715",
+      "g716",
+      "g717",
+      "g718",
+      "g719",
+      "g720",
+      "g721",
+      "g722"
+    ]
+  },
+  {
+    "id": 91,
+    "title": "Present perfect",
+    "emoji": "⏮️",
+    "level": "A2",
+    "description": "Vertellen wat je al gedaan hebt, zonder te zeggen wanneer.",
+    "grammar": {
+      "title": "Present perfect: have / has + voltooid deelwoord",
+      "body": "De present perfect maak je met have (I, you, we, they) of has (he, she, it) + voltooid deelwoord: I have finished, she has started. Kort: I've, she's. Regelmatige deelwoorden eindigen op -ed; onregelmatige leer je apart: see → seen, eat → eaten, break → broken, be → been. Je gebruikt deze tijd als het resultaat nu telt en het moment niet genoemd wordt."
+    },
+    "words": [
+      "g723",
+      "g724",
+      "g725",
+      "g726",
+      "g727",
+      "g728",
+      "g729",
+      "g730"
+    ]
+  },
+  {
+    "id": 92,
+    "title": "Dagelijkse routine",
+    "emoji": "🌅",
+    "level": "A2",
+    "description": "Van de wekker tot naar school: je ochtend beschrijven.",
+    "grammar": {
+      "title": "Ever en never — ooit en nooit",
+      "body": "Met de present perfect vraag je naar ervaringen: Have you ever got up at four o'clock? (ooit). Antwoord: Yes, I have. / No, I haven't. / No, never. \"Never\" maakt de zin ontkennend zonder not: I have never been late for school. Ever en never staan tussen have en het deelwoord."
+    },
+    "words": [
+      "g731",
+      "g732",
+      "g733",
+      "g734",
+      "g735",
+      "g736",
+      "g737",
+      "g738"
+    ]
+  },
+  {
+    "id": 93,
+    "title": "Afspraken maken",
+    "emoji": "📅",
+    "level": "A2",
+    "description": "Een dag en tijd afspreken, en afzeggen als het niet lukt.",
+    "grammar": {
+      "title": "Just, already, yet",
+      "body": "Drie kleine woorden bij de present perfect. \"Just\" = net: I have just called her. \"Already\" = al, in gewone zinnen: I have already put it in my calendar. \"Yet\" staat aan het eind van vragen (al) en ontkenningen (nog niet): Have you chosen a date yet? — No, not yet."
+    },
+    "words": [
+      "g739",
+      "g740",
+      "g741",
+      "g742",
+      "g743",
+      "g744",
+      "g745",
+      "g746"
+    ]
+  },
+  {
+    "id": 94,
+    "title": "Plannen voor de toekomst",
+    "emoji": "🗓️",
+    "level": "A2",
+    "description": "Kiezen, beslissen en je ergens op verheugen.",
+    "grammar": {
+      "title": "For en since — hoe lang al?",
+      "body": "Iets wat in het verleden begon en nog steeds duurt, zeg je met de present perfect — niet met de tegenwoordige tijd zoals in het Nederlands: I have known her for two years (ik ken haar al twee jaar). \"For\" noemt de duur (for a week, for a long time), \"since\" het beginpunt (since Monday, since 2020). Vraag: How long have you lived here?"
+    },
+    "words": [
+      "g747",
+      "g748",
+      "g749",
+      "g750",
+      "g751",
+      "g752",
+      "g753",
+      "g754"
+    ]
+  },
+  {
+    "id": 95,
+    "title": "Op de markt",
+    "emoji": "🧺",
+    "level": "A2",
+    "description": "Boodschappen doen: hoeveelheden, wegen en vers kopen.",
+    "grammar": {
+      "title": "Present perfect of past simple?",
+      "body": "Noem je wanneer iets gebeurde (yesterday, last week, in 2020, two days ago), dan gebruik je de past simple: I bought fish yesterday. Telt alleen het resultaat en noem je geen moment, dan de present perfect: I have bought fish (het ligt nu in de koelkast). In het Nederlands zeg je in beide gevallen \"ik heb gekocht\" — let dus goed op het tijdswoord."
+    },
+    "words": [
+      "g755",
+      "g756",
+      "g757",
+      "g758",
+      "g759",
+      "g760",
+      "g761",
+      "g762"
+    ]
+  },
+  {
+    "id": 96,
+    "title": "Koken & recepten",
+    "emoji": "👨‍🍳",
+    "level": "A2",
+    "description": "Een recept volgen: snijden, mengen en bakken.",
+    "grammar": {
+      "title": "First, then, next, finally — de volgorde",
+      "body": "In een recept gebruik je de gebiedende wijs (Cut the onion. Don't add salt.) en zet je de stappen op een rij met first (eerst), then / next (daarna), after that (vervolgens) en finally (ten slotte). Na first, next en finally komt een komma: First, cut the onion. Finally, put the cake in the oven."
+    },
+    "words": [
+      "g763",
+      "g764",
+      "g765",
+      "g766",
+      "g767",
+      "g768",
+      "g769",
+      "g770"
+    ]
+  },
+  {
+    "id": 97,
+    "title": "Bioscoop & uitgaan",
+    "emoji": "🎬",
+    "level": "A2",
+    "description": "Naar de film of een voorstelling, en zeggen wat je liever ziet.",
+    "grammar": {
+      "title": "Prefer en would rather — liever",
+      "body": "Wat je in het algemeen liever hebt, zeg je met \"prefer … to …\": I prefer comedies to cartoons. Voor een keuze op dit moment gebruik je \"would rather\" (kort: I'd rather) + werkwoord zonder to: I'd rather watch a comedy tonight. Britten gaan naar de \"cinema\" om een \"film\" te zien; Amerikanen naar de \"movie theater\" voor een \"movie\"."
+    },
+    "words": [
+      "g771",
+      "g772",
+      "g773",
+      "g774",
+      "g775",
+      "g776",
+      "g777",
+      "g778"
+    ]
+  },
+  {
+    "id": 98,
+    "title": "Vrienden & sociale plannen",
+    "emoji": "👫",
+    "level": "A2",
+    "description": "Vrienden uitnodigen en samen iets leuks afspreken.",
+    "grammar": {
+      "title": "Present continuous voor afspraken",
+      "body": "Een afspraak die al vaststaat, zeg je met de present continuous (to be + -ing) en een tijdstip: I'm meeting Tom on Friday. We're having a party next week. Uitnodigen doe je met \"Would you like to come?\"; je antwoordt \"I'd love to!\" of \"I'm sorry, I can't.\""
+    },
+    "words": [
+      "g779",
+      "g780",
+      "g781",
+      "g782",
+      "g783",
+      "g784",
+      "g785",
+      "g786"
+    ]
+  },
+  {
+    "id": 99,
+    "title": "Huis zoeken & huren",
+    "emoji": "🏠",
+    "level": "A2",
+    "description": "Een huis huren, verhuizen en vertellen hoe het eruitziet.",
+    "grammar": {
+      "title": "Ground floor, first floor",
+      "body": "Let op bij verdiepingen: in Groot-Brittannië heet de begane grond \"ground floor\" en is \"first floor\" de eerste verdieping (net als in het Nederlands). In Amerika is \"first floor\" de begane grond. Je woont \"on\" een verdieping: We live on the second floor. Boven en beneden: upstairs en downstairs."
+    },
+    "words": [
+      "g787",
+      "g788",
+      "g789",
+      "g790",
+      "g791",
+      "g792",
+      "g793",
+      "g794"
+    ]
+  },
+  {
+    "id": 100,
+    "title": "🎉 100 lessen!",
+    "emoji": "🏆",
+    "level": "A2",
+    "description": "Honderd lessen: tijd om trots te zijn en door te gaan.",
+    "grammar": {
+      "title": "Good at + -ing",
+      "body": "Waar je goed in bent, zeg je met \"good at\" + zelfstandig naamwoord of werkwoord op -ing: I am good at maths. She is good at drawing. Beter worden: I am getting better at speaking English. Niet zo goed: I am not very good at singing. Een compliment geef je met Well done! of Brilliant!"
+    },
+    "words": [
+      "g795",
+      "g796",
+      "g797",
+      "g798",
+      "g799",
+      "g800",
+      "g801",
+      "g802"
+    ]
+  },
+  {
+    "id": 101,
+    "title": "Bij de bank",
+    "emoji": "🏦",
+    "level": "A2",
+    "description": "Munten, biljetten en geld lenen.",
+    "grammar": {
+      "title": "Borrow of lend?",
+      "body": "Het Nederlands heeft één woord \"lenen\", het Engels twee. \"Borrow\" is van iemand lenen: Can I borrow your pen? \"Lend\" is aan iemand uitlenen: Can you lend me your pen? Brits geld: één pound (£1) is honderd pence; één pence heet een penny. Een biljet is een \"note\" (Amerikaans: bill)."
+    },
+    "words": [
+      "g803",
+      "g804",
+      "g805",
+      "g806",
+      "g807",
+      "g808",
+      "g809",
+      "g810"
+    ]
+  },
+  {
+    "id": 102,
+    "title": "Feestjes & gelegenheden",
+    "emoji": "🎉",
+    "level": "A2",
+    "description": "Een feest organiseren, versieren en iemand feliciteren.",
+    "grammar": {
+      "title": "Gelukwensen en Shall we…?",
+      "body": "Voor een verjaardag zeg je \"Happy birthday!\" of \"Many happy returns!\", met Kerst \"Merry Christmas!\" en bij een prestatie \"Congratulations!\". Een voorstel doe je met \"Shall we…?\" (zullen we…?) of \"Let's…\": Shall we organise a party? Let's decorate the room. \"Shall\" gebruik je alleen bij I en we."
+    },
+    "words": [
+      "g811",
+      "g812",
+      "g813",
+      "g814",
+      "g815",
+      "g816",
+      "g817",
+      "g818"
+    ]
+  },
+  {
+    "id": 103,
+    "title": "Klachten & problemen",
+    "emoji": "😤",
+    "level": "A2",
+    "description": "Beleefd zeggen dat er iets mis is en om een oplossing vragen.",
+    "grammar": {
+      "title": "Too en enough",
+      "body": "\"Too\" (te) staat vóór het bijvoeglijk naamwoord: The room is too noisy. \"Enough\" (genoeg) staat erachter: The room isn't warm enough. Bij een zelfstandig naamwoord staat enough ervoor: There aren't enough towels. Een klacht begin je vriendelijk met \"I'm afraid…\" of \"Excuse me, there is a problem with…\"."
+    },
+    "words": [
+      "g819",
+      "g820",
+      "g821",
+      "g822",
+      "g823",
+      "g824",
+      "g825",
+      "g826"
+    ]
+  },
+  {
+    "id": 104,
+    "title": "Beschrijven van mensen",
+    "emoji": "👤",
+    "level": "A2",
+    "description": "Vertellen hoe iemand eruitziet.",
+    "grammar": {
+      "title": "Volgorde van bijvoeglijke naamwoorden",
+      "body": "Staan er meerdere bijvoeglijke naamwoorden voor een woord, dan is de volgorde: mening – grootte – leeftijd – vorm – kleur. Dus: long blonde hair, short curly hair, a nice tall young man, a long grey beard. Uiterlijk beschrijf je met have got (She has got blue eyes) en met look like: Who do you look like?"
+    },
+    "words": [
+      "g827",
+      "g828",
+      "g829",
+      "g830",
+      "g831",
+      "g832",
+      "g833",
+      "g834"
+    ]
+  },
+  {
+    "id": 105,
+    "title": "Reizen plannen",
+    "emoji": "✈️",
+    "level": "A2",
+    "description": "Een reis voorbereiden: waarheen, waar slapen en wat bekijken.",
+    "grammar": {
+      "title": "I'm planning to… / I'm thinking of …-ing",
+      "body": "Een plan dat al vrij zeker is: \"I'm planning to\" + werkwoord — We're planning to go sightseeing. Iets wat je nog overweegt: \"I'm thinking of\" + werkwoord op -ing — I'm thinking of staying in a hostel. Na een voorzetsel (of, about, for) komt in het Engels altijd de -ing-vorm."
+    },
+    "words": [
+      "g835",
+      "g836",
+      "g837",
+      "g838",
+      "g839",
+      "g840",
+      "g841",
+      "g842"
+    ]
+  },
+  {
+    "id": 106,
+    "title": "Vervoer & mobiliteit",
+    "emoji": "🚇",
+    "level": "A2",
+    "description": "Overstappen, een auto huren en onderweg zijn.",
+    "grammar": {
+      "title": "Get on, get off, get in, get out of",
+      "body": "Bij bus, trein, vliegtuig en fiets stap je \"on\" en \"off\": Get on the bus, get off the train. Bij een auto of taxi is het \"in\" en \"out of\": Get in the car, get out of the taxi. Overstappen is \"change\": You have to change at York. Brits: petrol en motorway; Amerikaans: gas en highway."
+    },
+    "words": [
+      "g843",
+      "g844",
+      "g845",
+      "g846",
+      "g847",
+      "g848",
+      "g849",
+      "g850"
+    ]
+  },
+  {
+    "id": 107,
+    "title": "Spijt & wensen",
+    "emoji": "😔",
+    "level": "A2",
+    "description": "Zeggen dat iets je spijt, en wat je anders had gewild.",
+    "grammar": {
+      "title": "Sorry zeggen en I wish",
+      "body": "Spijt betuig je met \"I'm sorry about\" + ding of \"I'm sorry for\" + werkwoord op -ing: I'm sorry about the mistake. I'm sorry for being late. Het was niet expres: I didn't mean to. Een wens die nu niet kan, begint met \"I wish I could…\": I wish I could come (kon ik maar komen). Een reactie: Never mind! of It's not your fault."
+    },
+    "words": [
+      "g851",
+      "g852",
+      "g853",
+      "g854",
+      "g855",
+      "g856",
+      "g857",
+      "g858"
+    ]
+  },
+  {
+    "id": 108,
+    "title": "Culinaire tradities",
+    "emoji": "🍝",
+    "level": "A2",
+    "description": "Typisch Brits eten: van ontbijt tot hoofdgerecht.",
+    "grammar": {
+      "title": "A slice of, a cup of — hoeveelheden bij eten",
+      "body": "Brood, toast, jam en taart kun je niet tellen; je telt de porties: a slice of toast (een snee), a piece of pie, a jar of jam (een pot), a cup of tea, a bowl of soup (een kom). In het meervoud verandert alleen het eerste woord: two slices of toast. Bekende Britse gerechten: fish and chips, a Sunday roast en een \"full English breakfast\"."
+    },
+    "words": [
+      "g859",
+      "g860",
+      "g861",
+      "g862",
+      "g863",
+      "g864",
+      "g865",
+      "g866"
+    ]
+  },
+  {
+    "id": 109,
+    "title": "Gezondheid & leefstijl",
+    "emoji": "🥗",
+    "level": "A2",
+    "description": "Goede gewoontes en hoe vaak je iets doet.",
+    "grammar": {
+      "title": "How often? — hoe vaak",
+      "body": "Op \"How often…?\" antwoord je met een bijwoord (always, usually, often, sometimes, hardly ever, never) vóór het werkwoord: I usually walk to school. Of met een vaste uitdrukking aan het eind van de zin: once a week (één keer per week), twice a day, three times a month, every day."
+    },
+    "words": [
+      "g867",
+      "g868",
+      "g869",
+      "g870",
+      "g871",
+      "g872",
+      "g873",
+      "g874"
+    ]
+  },
+  {
+    "id": 110,
+    "title": "Sport & outdoor",
+    "emoji": "⛰️",
+    "level": "A2",
+    "description": "Buiten bewegen: klimmen, fietsen en wandelen.",
+    "grammar": {
+      "title": "Voorzetsels van beweging",
+      "body": "Waarheen je beweegt, zeg je met een voorzetsel na het werkwoord: up (omhoog), down (omlaag), over (over … heen), through (door), along (langs), across (naar de overkant), into (naar binnen), out of (naar buiten). We climb up the hill, cycle along the river and walk through the forest."
+    },
+    "words": [
+      "g875",
+      "g876",
+      "g877",
+      "g878",
+      "g879",
+      "g880",
+      "g881",
+      "g882"
+    ]
+  },
+  {
+    "id": 111,
+    "title": "Winkelen & mode",
+    "emoji": "👗",
+    "level": "A2",
+    "description": "Kleren passen, ruilen en zeggen welke je bedoelt.",
+    "grammar": {
+      "title": "One en ones — die ene, die andere",
+      "body": "Om een woord niet te herhalen gebruik je \"one\" (enkelvoud) of \"ones\" (meervoud): I like the blue one (de blauwe). The old ones are too small. Which one do you want? — This one. Britse maten zijn anders dan de Nederlandse: maat 38 is in Groot-Brittannië een 10. Sportschoenen heten \"trainers\" (Amerikaans: sneakers)."
+    },
+    "words": [
+      "g883",
+      "g884",
+      "g885",
+      "g886",
+      "g887",
+      "g888",
+      "g889",
+      "g890"
+    ]
+  },
+  {
+    "id": 112,
+    "title": "Technologie & internet",
+    "emoji": "💻",
+    "level": "A2",
+    "description": "E-mail, bestanden en je scherm.",
+    "grammar": {
+      "title": "Valse vrienden",
+      "body": "Sommige Engelse woorden lijken op een Nederlands woord, maar betekenen iets anders. \"File\" is een bestand (een file is a traffic jam), \"map\" is een landkaart (een map is a folder), \"brave\" is dapper (braaf is good), \"actual\" is werkelijk (actueel is current), \"eventually\" is uiteindelijk (eventueel is possibly) en \"chef\" is een kok (een chef is a boss)."
+    },
+    "words": [
+      "g891",
+      "g892",
+      "g893",
+      "g894",
+      "g895",
+      "g896",
+      "g897",
+      "g898"
+    ]
+  },
+  {
+    "id": 113,
+    "title": "Het weer & de natuur",
+    "emoji": "🌦️",
+    "level": "A2",
+    "description": "Onweer, vorst en de weersverwachting.",
+    "grammar": {
+      "title": "Might — misschien",
+      "body": "Ben je niet zeker, dan gebruik je \"might\" + werkwoord: It might rain this afternoon (het gaat misschien regenen). Ontkennend: It might not snow. Might blijft voor alle personen gelijk en krijgt geen \"to\". Ben je wel zeker, dan zeg je will: It will be cold tonight."
+    },
+    "words": [
+      "g899",
+      "g900",
+      "g901",
+      "g902",
+      "g903",
+      "g904",
+      "g905",
+      "g906"
+    ]
+  },
+  {
+    "id": 114,
+    "title": "Werk & loopbaan",
+    "emoji": "💼",
+    "level": "A2",
+    "description": "Beroepen en vertellen hoe lang iemand iets al doet.",
+    "grammar": {
+      "title": "I have worked as… — werkervaring",
+      "body": "Werk dat in het verleden begon en nog doorgaat, beschrijf je met de present perfect en for of since: My uncle has worked as an engineer for ten years. She has worked here since 2019. Na \"as\" komt het beroep met a / an: as a vet, as an engineer. Is het voorbij, dan de past simple: He worked in a shop in 2015."
+    },
+    "words": [
+      "g907",
+      "g908",
+      "g909",
+      "g910",
+      "g911",
+      "g912",
+      "g913",
+      "g914"
+    ]
+  },
+  {
+    "id": 115,
+    "title": "Kunst & musea",
+    "emoji": "🎨",
+    "level": "A2",
+    "description": "Een museum bezoeken: tentoonstelling, rondleiding en ingang.",
+    "grammar": {
+      "title": "Eeuwen en jaartallen",
+      "body": "Een eeuw noem je met een rangtelwoord: the twelfth century (de twaalfde eeuw), the nineteenth century. Jaartallen spreek je uit in twee delen: 1850 = eighteen fifty, 1999 = nineteen ninety-nine; vanaf 2000 ook two thousand and five. Het voorzetsel is \"in\": in 1850, in the twelfth century."
+    },
+    "words": [
+      "g915",
+      "g916",
+      "g917",
+      "g918",
+      "g919",
+      "g920",
+      "g921",
+      "g922"
+    ]
+  },
+  {
+    "id": 116,
+    "title": "Britse tradities",
+    "emoji": "🎭",
+    "level": "A2",
+    "description": "Kerst, Pasen, vuurwerk en pannenkoeken: feesten in Groot-Brittannië.",
+    "grammar": {
+      "title": "Britse feestdagen",
+      "body": "Op Christmas Day (25 december) krijgen Britse kinderen hun cadeaus; de dag erna heet Boxing Day. Op Pancake Day eet iedereen pannenkoeken, en op Bonfire Night (5 november) is er vuurwerk. Een \"bank holiday\" is een vrije dag voor het hele land. Feestdagen krijgen een hoofdletter; je zegt at Christmas en at Easter, maar on Christmas Day."
+    },
+    "words": [
+      "g923",
+      "g924",
+      "g925",
+      "g926",
+      "g927",
+      "g928",
+      "g929",
+      "g930"
+    ]
+  },
+  {
+    "id": 117,
+    "title": "Onderwijs & leren",
+    "emoji": "📚",
+    "level": "A2",
+    "description": "Toetsen, cijfers en het Britse schoolsysteem.",
+    "grammar": {
+      "title": "Het Britse schoolsysteem",
+      "body": "Britse kinderen gaan van 5 tot 11 jaar naar de \"primary school\" en daarna naar de \"secondary school\", vaak in schooluniform. Op hun zestiende doen ze examens die GCSE's heten. Brits en Amerikaans verschillen hier: maths / math, mark / grade, timetable / schedule, revise / review. Let op: je \"take\" of \"do\" een examen; \"pass\" betekent slagen."
+    },
+    "words": [
+      "g931",
+      "g932",
+      "g933",
+      "g934",
+      "g935",
+      "g936",
+      "g937",
+      "g938"
+    ]
+  },
+  {
+    "id": 118,
+    "title": "Media & nieuws",
+    "emoji": "📰",
+    "level": "A2",
+    "description": "Het nieuws volgen en navertellen wat iemand zegt.",
+    "grammar": {
+      "title": "He says that… / According to…",
+      "body": "Wat iemand zegt, vertel je na met \"say (that)\": The journalist says that the story is true. Het woordje that mag weg: She says it is true. De bron noem je met \"according to\": According to the newspaper, it will snow. Let op: \"say\" krijgt geen persoon erachter (He says that…), \"tell\" wel (He tells me that…)."
+    },
+    "words": [
+      "g939",
+      "g940",
+      "g941",
+      "g942",
+      "g943",
+      "g944",
+      "g945",
+      "g946"
+    ]
+  },
+  {
+    "id": 119,
+    "title": "Duurzaamheid & milieu",
+    "emoji": "🌿",
+    "level": "A2",
+    "description": "Zuinig zijn met stroom, water en spullen.",
+    "grammar": {
+      "title": "Phrasal verbs met een voorwerp",
+      "body": "Bij veel phrasal verbs mag het voorwerp op twee plekken staan: Switch off the light of Switch the light off. Gebruik je it of them, dan moet het in het midden: Switch it off (niet: switch off it). Zo ook: throw it away, pick them up, turn it down (zachter zetten), put it on."
+    },
+    "words": [
+      "g947",
+      "g948",
+      "g949",
+      "g950",
+      "g951",
+      "g952",
+      "g953",
+      "g954"
+    ]
+  },
+  {
+    "id": 120,
+    "title": "🎓 A2 afgerond!",
+    "emoji": "🎓",
+    "level": "A2",
+    "description": "De laatste les van A2: woorden om over taal en leren te praten.",
+    "grammar": {
+      "title": "Gefeliciteerd: A2 compleet!",
+      "body": "Je hebt A2 afgerond: 120 lessen en ruim 960 woorden. Je kunt nu vertellen over vroeger (past simple), over ervaringen (present perfect) en over later (will en going to), en je mening geven. Kom je een woord niet te weten? Vraag: What does this word mean? How do you spell it? Can you say that again, please? Op naar B1!"
+    },
+    "words": [
+      "g955",
+      "g956",
+      "g957",
+      "g958",
+      "g959",
+      "g960",
+      "g961",
+      "g962"
+    ]
+  },
+  {
+    "id": 121,
+    "title": "Vroeger — used to",
+    "emoji": "⏳",
+    "level": "B1",
+    "description": "Vertel hoe het vroeger was: je jeugd, je buurt en wat je toen altijd deed.",
+    "grammar": {
+      "title": "Used to — vroeger wel, nu niet meer",
+      "body": "Met used to + hele werkwoord vertel je over gewoontes en situaties van vroeger die nu voorbij zijn: I used to live in Leeds (ik woonde vroeger in Leeds). Ontkennend en vragend met did, zonder -d: I didn't use to like fish. Did you use to play outside?"
+    },
+    "words": [
+      "g963",
+      "g964",
+      "g965",
+      "g966",
+      "g967",
+      "g968",
+      "g969",
+      "g970"
+    ]
+  },
+  {
+    "id": 122,
+    "title": "Verleden tijd — onregelmatig",
+    "emoji": "🔀",
+    "level": "B1",
+    "description": "Meer onregelmatige werkwoorden voor verhalen over vroeger.",
+    "grammar": {
+      "title": "Onregelmatige verleden tijd — verdieping",
+      "body": "Veel gewone werkwoorden hebben een eigen verleden tijd die je uit het hoofd moet leren: throw → threw, catch → caught, hold → held, dig → dug, feed → fed. Spread blijft gelijk: spread → spread. Na did en didn't gebruik je weer de stam: Did you catch it? — No, I didn't catch it."
+    },
+    "words": [
+      "g971",
+      "g972",
+      "g973",
+      "g974",
+      "g975",
+      "g976",
+      "g977",
+      "g978"
+    ]
+  },
+  {
+    "id": 123,
+    "title": "Past simple of past continuous?",
+    "emoji": "⚖️",
+    "level": "B1",
+    "description": "Wat was er aan de gang, en wat gebeurde er toen ineens?",
+    "grammar": {
+      "title": "Achtergrond en gebeurtenis",
+      "body": "De past continuous (was / were + -ing) schetst wat er aan de gang was; de past simple vertelt wat er toen gebeurde: I was reading when the phone rang. Na while komt meestal de lange handeling, na when de korte: While we were walking, it started to rain."
+    },
+    "words": [
+      "g979",
+      "g980",
+      "g981",
+      "g982",
+      "g983",
+      "g984",
+      "g985",
+      "g986"
+    ]
+  },
+  {
+    "id": 124,
+    "title": "Herinneringen",
+    "emoji": "💭",
+    "level": "B1",
+    "description": "Terugdenken aan school, spelletjes en vriendjes van toen.",
+    "grammar": {
+      "title": "Remember + -ing",
+      "body": "Bij een herinnering aan iets wat je vroeger deed, volgt na remember de -ing-vorm: I remember playing in the snow (ik weet nog dat ik in de sneeuw speelde). Met used to en in those days maak je het beeld compleet: In those days we used to walk to school."
+    },
+    "words": [
+      "g987",
+      "g988",
+      "g989",
+      "g990",
+      "g991",
+      "g992",
+      "g993",
+      "g994"
+    ]
+  },
+  {
+    "id": 125,
+    "title": "Gewoontes vroeger",
+    "emoji": "🔄",
+    "level": "B1",
+    "description": "Hoe vaak deed je iets? Vaste gewoontes van toen en nu.",
+    "grammar": {
+      "title": "Would voor gewoontes van vroeger",
+      "body": "Voor handelingen die zich vroeger steeds herhaalden kun je ook would + hele werkwoord gebruiken: Every summer we would go to the seaside. Voor een toestand (zijn, hebben, wonen) kan dat niet; daar gebruik je used to: I used to have a dog."
+    },
+    "words": [
+      "g995",
+      "g996",
+      "g997",
+      "g998",
+      "g999",
+      "g1000",
+      "g1001",
+      "g1002"
+    ]
+  },
+  {
+    "id": 126,
+    "title": "Verhalen vertellen — deel 1",
+    "emoji": "📖",
+    "level": "B1",
+    "description": "De bouwstenen van een verhaal: personages, plot en plaats.",
+    "grammar": {
+      "title": "Past perfect — wat daarvoor al gebeurd was",
+      "body": "Met had + voltooid deelwoord ga je in een verhaal nog een stap verder terug: When we arrived, the film had already started (was al begonnen). De vorm is voor alle personen gelijk: I had seen, she had gone. Kort: I'd, she'd. Ontkennend: hadn't."
+    },
+    "words": [
+      "g1003",
+      "g1004",
+      "g1005",
+      "g1006",
+      "g1007",
+      "g1008",
+      "g1009",
+      "g1010"
+    ]
+  },
+  {
+    "id": 127,
+    "title": "Verhalen vertellen — deel 2",
+    "emoji": "📚",
+    "level": "B1",
+    "description": "Een verhaal in de goede volgorde vertellen, van begin tot slot.",
+    "grammar": {
+      "title": "Volgorde in een verhaal",
+      "body": "Met signaalwoorden houd je de draad vast: at first (eerst), after that (daarna), afterwards (naderhand), eventually (uiteindelijk). Let op: eventually is een valse vriend — het betekent \"uiteindelijk\", niet \"eventueel\". Wat eerder gebeurde zet je in de past perfect: After we had eaten, we went home."
+    },
+    "words": [
+      "g1011",
+      "g1012",
+      "g1013",
+      "g1014",
+      "g1015",
+      "g1016",
+      "g1017",
+      "g1018"
+    ]
+  },
+  {
+    "id": 128,
+    "title": "Het weer beschrijven",
+    "emoji": "🌦️",
+    "level": "B1",
+    "description": "Onweer, motregen of een fris briesje: het Britse weer in detail.",
+    "grammar": {
+      "title": "So … that en such … that",
+      "body": "So staat vóór een bijvoeglijk naamwoord of bijwoord: It was so cold that the lake froze. Such staat vóór (a / an +) bijvoeglijk naamwoord + zelfstandig naamwoord: It was such a cold day that we stayed in. Zo geef je oorzaak en gevolg in één zin."
+    },
+    "words": [
+      "g1019",
+      "g1020",
+      "g1021",
+      "g1022",
+      "g1023",
+      "g1024",
+      "g1025",
+      "g1026"
+    ]
+  },
+  {
+    "id": 129,
+    "title": "Emoties in het verleden",
+    "emoji": "😢",
+    "level": "B1",
+    "description": "Vertel hoe je je voelde: opgelucht, stomverbaasd of juist dolblij.",
+    "grammar": {
+      "title": "-ed of -ing?",
+      "body": "Bijvoeglijke naamwoorden op -ed zeggen hoe iemand zich voelt, die op -ing wat dat gevoel veroorzaakt: I was disappointed, because the film was disappointing. Dus: I am confused (ik ben in de war), maar: the map is confusing (de kaart is verwarrend)."
+    },
+    "words": [
+      "g1027",
+      "g1028",
+      "g1029",
+      "g1030",
+      "g1031",
+      "g1032",
+      "g1033",
+      "g1034"
+    ]
+  },
+  {
+    "id": 130,
+    "title": "Toetsles — Blok 1",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Herhaling van blok 1: vroeger en nu, met woorden over tijd en verandering.",
+    "grammar": {
+      "title": "Samenvatting blok 1",
+      "body": "Used to en would voor gewoontes van vroeger; past continuous voor de achtergrond en past simple voor de gebeurtenis; past perfect (had + voltooid deelwoord) voor wat daarvóór al gebeurd was. Met so / such … that geef je het gevolg, en met -ed of -ing kies je tussen het gevoel en de oorzaak ervan."
+    },
+    "words": [
+      "g1035",
+      "g1036",
+      "g1037",
+      "g1038",
+      "g1039",
+      "g1040",
+      "g1041",
+      "g1042"
+    ]
+  },
+  {
+    "id": 131,
+    "title": "Would — wat je zou doen",
+    "emoji": "🌟",
+    "level": "B1",
+    "description": "Zeggen wat je zou doen, zou willen of zou durven.",
+    "grammar": {
+      "title": "Would + hele werkwoord",
+      "body": "Would betekent \"zou\" en is voor alle personen gelijk: I would go, she would go. Kort: I'd, she'd; ontkennend: wouldn't. Vraag: Would you accept the job? — Yes, I would. / No, I wouldn't. Erna volgt altijd het hele werkwoord zonder to."
+    },
+    "words": [
+      "g1043",
+      "g1044",
+      "g1045",
+      "g1046",
+      "g1047",
+      "g1048",
+      "g1049",
+      "g1050"
+    ]
+  },
+  {
+    "id": 132,
+    "title": "Als ik…, dan zou ik…",
+    "emoji": "✨",
+    "level": "B1",
+    "description": "Fantaseren over wat je zou doen als alles anders was.",
+    "grammar": {
+      "title": "Second conditional: if + verleden tijd, would",
+      "body": "Voor iets wat nu niet zo is of onwaarschijnlijk is: if + verleden tijd, would + hele werkwoord. If I had more time, I would learn Welsh. De verleden tijd gaat hier niet over vroeger, maar over een verzonnen situatie. Na if komt geen would."
+    },
+    "words": [
+      "g1051",
+      "g1052",
+      "g1053",
+      "g1054",
+      "g1055",
+      "g1056",
+      "g1057",
+      "g1058"
+    ]
+  },
+  {
+    "id": 133,
+    "title": "Beleefd verzoeken",
+    "emoji": "🎩",
+    "level": "B1",
+    "description": "Netjes iets vragen, toestemming krijgen en sorry zeggen.",
+    "grammar": {
+      "title": "Could you…? Would you mind…?",
+      "body": "Hoe langer de vraag, hoe beleefder: Can you help me? → Could you help me, please? → Would you mind helping me? Na would you mind volgt de -ing-vorm. Let op het antwoord: \"No, not at all\" betekent hier: ja hoor, dat doe ik graag. Toestemming vragen: Do you mind if I sit here?"
+    },
+    "words": [
+      "g1059",
+      "g1060",
+      "g1061",
+      "g1062",
+      "g1063",
+      "g1064",
+      "g1065",
+      "g1066"
+    ]
+  },
+  {
+    "id": 134,
+    "title": "Wensen & dromen",
+    "emoji": "🌈",
+    "level": "B1",
+    "description": "Praten over wat je graag anders zou willen en waar je van droomt.",
+    "grammar": {
+      "title": "I wish + verleden tijd",
+      "body": "Met I wish + verleden tijd zeg je dat je iets nu graag anders zou willen: I wish I had a dog (had ik maar een hond). I wish I could fly. Net als bij if gaat de verleden tijd hier niet over vroeger. Bij to be hoor je vaak were: I wish I were taller."
+    },
+    "words": [
+      "g1067",
+      "g1068",
+      "g1069",
+      "g1070",
+      "g1071",
+      "g1072",
+      "g1073",
+      "g1074"
+    ]
+  },
+  {
+    "id": 135,
+    "title": "Advies geven",
+    "emoji": "💡",
+    "level": "B1",
+    "description": "Iemand raad geven en samen een oplossing zoeken.",
+    "grammar": {
+      "title": "If I were you…",
+      "body": "Advies geef je met If I were you, I would… (als ik jou was, zou ik…): If I were you, I'd talk to her. Let op were, ook bij I. Gewoner zijn should en ought to: You should rest. Dringender is had better: You'd better hurry. Advice is niet telbaar: some advice, a piece of advice."
+    },
+    "words": [
+      "g1075",
+      "g1076",
+      "g1077",
+      "g1078",
+      "g1079",
+      "g1080",
+      "g1081",
+      "g1082"
+    ]
+  },
+  {
+    "id": 136,
+    "title": "Op restaurant",
+    "emoji": "🍽️",
+    "level": "B1",
+    "description": "Een tafel reserveren, bestellen en zeggen wat je liever hebt.",
+    "grammar": {
+      "title": "Would rather en would prefer",
+      "body": "Je voorkeur geef je met I'd rather + hele werkwoord (zonder to) of I'd prefer + to: I'd rather have fish. I'd prefer to sit outside. Vragen: Would you rather have rice or chips? In Groot-Brittannië geef je meestal ongeveer tien procent fooi, tenzij de bediening al op de rekening staat."
+    },
+    "words": [
+      "g1083",
+      "g1084",
+      "g1085",
+      "g1086",
+      "g1087",
+      "g1088",
+      "g1089",
+      "g1090"
+    ]
+  },
+  {
+    "id": 137,
+    "title": "Reisplannen maken",
+    "emoji": "✈️",
+    "level": "B1",
+    "description": "Een reis voorbereiden: route, vertrek en wat je wilt zien.",
+    "grammar": {
+      "title": "Afspraken in de toekomst",
+      "body": "Voor vaste afspraken gebruik je de present continuous: We are flying to Edinburgh on Friday. Voor dienstregelingen de present simple: The train leaves at 9.15. Zo klinkt een plan zekerder dan met will: I'm meeting Sam at the station."
+    },
+    "words": [
+      "g1091",
+      "g1092",
+      "g1093",
+      "g1094",
+      "g1095",
+      "g1096",
+      "g1097",
+      "g1098"
+    ]
+  },
+  {
+    "id": 138,
+    "title": "Accommodatie",
+    "emoji": "🏨",
+    "level": "B1",
+    "description": "Van pension tot bed and breakfast: een slaapplek kiezen.",
+    "grammar": {
+      "title": "Both, either, neither",
+      "body": "Bij een keuze uit twee: both (allebei), either (een van beide) en neither (geen van beide). Both hotels are nice. You can choose either room. Neither campsite has a shop. Met of: both of them, neither of us. Na neither staat het werkwoord in het enkelvoud."
+    },
+    "words": [
+      "g1099",
+      "g1100",
+      "g1101",
+      "g1102",
+      "g1103",
+      "g1104",
+      "g1105",
+      "g1106"
+    ]
+  },
+  {
+    "id": 139,
+    "title": "Vervoer & richting",
+    "emoji": "🚆",
+    "level": "B1",
+    "description": "Onderweg op de Britse weg: rotondes, rijstroken en de spits.",
+    "grammar": {
+      "title": "Beleefd de weg vragen",
+      "body": "Een vraag klinkt vriendelijker als je begint met Could you tell me… of Do you know…. Daarna volgt de gewone zinsvolgorde, zonder do / does: Where is the station? → Could you tell me where the station is? Bij ja/nee-vragen gebruik je if: Do you know if this bus goes to York?"
+    },
+    "words": [
+      "g1107",
+      "g1108",
+      "g1109",
+      "g1110",
+      "g1111",
+      "g1112",
+      "g1113",
+      "g1114"
+    ]
+  },
+  {
+    "id": 140,
+    "title": "Toetsles — Blok 2",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Herhaling van blok 2: wensen, advies en op reis.",
+    "grammar": {
+      "title": "Samenvatting blok 2",
+      "body": "Would + hele werkwoord (zou); second conditional: if + verleden tijd, would; I wish + verleden tijd voor wensen; If I were you voor advies; beleefd vragen met Could you…? en Would you mind + -ing; voorkeur met I'd rather; both, either en neither bij een keuze uit twee."
+    },
+    "words": [
+      "g1115",
+      "g1116",
+      "g1117",
+      "g1118",
+      "g1119",
+      "g1120",
+      "g1121",
+      "g1122"
+    ]
+  },
+  {
+    "id": 141,
+    "title": "Zeker of onzeker?",
+    "emoji": "🧠",
+    "level": "B1",
+    "description": "Zeggen hoe zeker je van iets bent en waarom je dat denkt.",
+    "grammar": {
+      "title": "Must, might, can't — hoe zeker ben je?",
+      "body": "Als je iets afleidt uit wat je ziet of weet: must (dat moet wel zo zijn), might / may / could (misschien) en can't (dat kan niet). She must be tired. He might be at home. That can't be true. Let op: het tegenovergestelde van must is hier can't, niet mustn't."
+    },
+    "words": [
+      "g1123",
+      "g1124",
+      "g1125",
+      "g1126",
+      "g1127",
+      "g1128",
+      "g1129",
+      "g1130"
+    ]
+  },
+  {
+    "id": 142,
+    "title": "Wat dan ook, waar dan ook",
+    "emoji": "🔮",
+    "level": "B1",
+    "description": "Woorden op -ever, en zeggen met welk doel je iets doet.",
+    "grammar": {
+      "title": "Woorden op -ever en doel",
+      "body": "Met -ever maak je \"dan ook\": whatever (wat dan ook), wherever (waar dan ook), whoever (wie dan ook), whenever (wanneer dan ook / telkens als). Een doel geef je met to of in order to + hele werkwoord, of met so that + zin: I got up early so that I could see the sunrise."
+    },
+    "words": [
+      "g1131",
+      "g1132",
+      "g1133",
+      "g1134",
+      "g1135",
+      "g1136",
+      "g1137",
+      "g1138"
+    ]
+  },
+  {
+    "id": 143,
+    "title": "Meningen geven",
+    "emoji": "💬",
+    "level": "B1",
+    "description": "Je standpunt onderbouwen en vragen of de ander het ermee eens is.",
+    "grammar": {
+      "title": "Question tags — …, toch?",
+      "body": "Met een kort vraagje achteraan vraag je om instemming: It's a good idea, isn't it? Is de zin bevestigend, dan is de tag ontkennend, en omgekeerd: You don't agree, do you? Gebruik het hulpwerkwoord van de zin; is dat er niet, dan do / does / did: She likes it, doesn't she?"
+    },
+    "words": [
+      "g1139",
+      "g1140",
+      "g1141",
+      "g1142",
+      "g1143",
+      "g1144",
+      "g1145",
+      "g1146"
+    ]
+  },
+  {
+    "id": 144,
+    "title": "Emoties & reacties",
+    "emoji": "❤️",
+    "level": "B1",
+    "description": "Reageren op nieuws: wat jammer, wat fijn, wat gênant.",
+    "grammar": {
+      "title": "Bijvoeglijk naamwoord + voorzetsel",
+      "body": "Veel gevoelswoorden hebben een vast voorzetsel dat je erbij moet leren: afraid of, proud of, ashamed of, jealous of, worried about, embarrassed about, grateful for. Na het voorzetsel komt een zelfstandig naamwoord of een -ing-vorm: I am grateful for your help. She is afraid of flying."
+    },
+    "words": [
+      "g1147",
+      "g1148",
+      "g1149",
+      "g1150",
+      "g1151",
+      "g1152",
+      "g1153",
+      "g1154"
+    ]
+  },
+  {
+    "id": 145,
+    "title": "Werk & loopbaan",
+    "emoji": "💼",
+    "level": "B1",
+    "description": "Praten over je loopbaan: promotie, overwerk en met pensioen gaan.",
+    "grammar": {
+      "title": "Gerund of infinitive?",
+      "body": "Na sommige werkwoorden volgt de -ing-vorm: enjoy, avoid, finish, keep, don't mind — I enjoy working here. Na andere volgt to + hele werkwoord: want, hope, decide, plan, expect — She hopes to get a promotion. Je moet per werkwoord leren welke vorm erbij hoort."
+    },
+    "words": [
+      "g1155",
+      "g1156",
+      "g1157",
+      "g1158",
+      "g1159",
+      "g1160",
+      "g1161",
+      "g1162"
+    ]
+  },
+  {
+    "id": 146,
+    "title": "Op kantoor",
+    "emoji": "🖥️",
+    "level": "B1",
+    "description": "De dagelijkse dingen op kantoor: planning, papierwerk en kopieerapparaat.",
+    "grammar": {
+      "title": "Have something done — iets laten doen",
+      "body": "Als iemand anders iets voor je doet, gebruik je have + ding + voltooid deelwoord: We had the printer repaired (we hebben de printer laten repareren). I'm having my computer checked. Informeel kan ook get: I got my bike fixed."
+    },
+    "words": [
+      "g1163",
+      "g1164",
+      "g1165",
+      "g1166",
+      "g1167",
+      "g1168",
+      "g1169",
+      "g1170"
+    ]
+  },
+  {
+    "id": 147,
+    "title": "Beroepen & vaardigheden",
+    "emoji": "👷",
+    "level": "B1",
+    "description": "Wie doet wat, en waar ben je goed in?",
+    "grammar": {
+      "title": "Good at + -ing",
+      "body": "Na een voorzetsel staat een werkwoord altijd in de -ing-vorm: She is good at solving problems. I'm interested in learning new skills. He left without saying goodbye. Dat geldt na at, in, of, about, for, without en alle andere voorzetsels."
+    },
+    "words": [
+      "g1171",
+      "g1172",
+      "g1173",
+      "g1174",
+      "g1175",
+      "g1176",
+      "g1177",
+      "g1178"
+    ]
+  },
+  {
+    "id": 148,
+    "title": "Discussiëren",
+    "emoji": "🗣️",
+    "level": "B1",
+    "description": "Argumenten ordenen, tegenwerpen en tot een conclusie komen.",
+    "grammar": {
+      "title": "Signaalwoorden in een discussie",
+      "body": "However (echter) en on the other hand (aan de andere kant) leiden een tegenwerping in; furthermore (bovendien) voegt een argument toe; in conclusion sluit af. Ze staan meestal vooraan, gevolgd door een komma: However, I don't agree."
+    },
+    "words": [
+      "g1179",
+      "g1180",
+      "g1181",
+      "g1182",
+      "g1183",
+      "g1184",
+      "g1185",
+      "g1186"
+    ]
+  },
+  {
+    "id": 149,
+    "title": "Gevoelens uitdrukken",
+    "emoji": "🎭",
+    "level": "B1",
+    "description": "Spanning, geduld en moed: zeggen wat iets met je doet.",
+    "grammar": {
+      "title": "Make en let + hele werkwoord",
+      "body": "Na make (veroorzaken, iemand iets laten doen) en let (toestaan) volgt het hele werkwoord zonder to: That song makes me cry. Rainy days make me feel sleepy. My parents let me stay up late. Niet: makes me to cry."
+    },
+    "words": [
+      "g1187",
+      "g1188",
+      "g1189",
+      "g1190",
+      "g1191",
+      "g1192",
+      "g1193",
+      "g1194"
+    ]
+  },
+  {
+    "id": 150,
+    "title": "Toetsles — Blok 3",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Herhaling van blok 3: zekerheid, meningen, werk en gevoelens.",
+    "grammar": {
+      "title": "Samenvatting blok 3",
+      "body": "Must / might / can't voor hoe zeker je bent; question tags (…, isn't it?); bijvoeglijk naamwoord + voorzetsel (good at, afraid of); -ing-vorm of to na een werkwoord; make en let + hele werkwoord; have something done voor wat je laat doen."
+    },
+    "words": [
+      "g1195",
+      "g1196",
+      "g1197",
+      "g1198",
+      "g1199",
+      "g1200",
+      "g1201",
+      "g1202"
+    ]
+  },
+  {
+    "id": 151,
+    "title": "Betrekkelijke bijzinnen — who, which, that",
+    "emoji": "🔗",
+    "level": "B1",
+    "description": "Zeggen over wie of wat je het precies hebt.",
+    "grammar": {
+      "title": "Who, which en that",
+      "body": "Een betrekkelijke bijzin zegt over welke persoon of welk ding je het hebt. Voor personen who (of that), voor dingen which (of that): The woman who lives next door is a vet. The book that you lent me is great. Is het woord lijdend voorwerp, dan mag je het weglaten: the book you lent me."
+    },
+    "words": [
+      "g1203",
+      "g1204",
+      "g1205",
+      "g1206",
+      "g1207",
+      "g1208",
+      "g1209",
+      "g1210"
+    ]
+  },
+  {
+    "id": 152,
+    "title": "Betrekkelijke bijzinnen — extra informatie",
+    "emoji": "🎯",
+    "level": "B1",
+    "description": "Extra informatie toevoegen tussen komma's.",
+    "grammar": {
+      "title": "Bijzinnen tussen komma's",
+      "body": "Soms geeft de bijzin alleen extra informatie; de zin klopt ook zonder. Dan zet je komma's en gebruik je who of which, nooit that: My sister, who lives in Leeds, is a nurse. Whose betekent \"van wie / wiens\": Tom, whose dad is a baker, brought bread. Where gebruik je voor plaatsen: Bath, where we stayed, is lovely."
+    },
+    "words": [
+      "g1211",
+      "g1212",
+      "g1213",
+      "g1214",
+      "g1215",
+      "g1216",
+      "g1217",
+      "g1218"
+    ]
+  },
+  {
+    "id": 153,
+    "title": "Passieve vorm",
+    "emoji": "🔄",
+    "level": "B1",
+    "description": "Zeggen wat er gedaan wordt, zonder te zeggen door wie.",
+    "grammar": {
+      "title": "De lijdende vorm: be + voltooid deelwoord",
+      "body": "In de passive is belangrijk wat er gebeurt, niet wie het doet. Tegenwoordige tijd: am / is / are + voltooid deelwoord — The letters are delivered every morning. Verleden tijd: was / were — This bridge was built in 1890. Wie het deed noem je met by: It was designed by a Scottish engineer."
+    },
+    "words": [
+      "g1219",
+      "g1220",
+      "g1221",
+      "g1222",
+      "g1223",
+      "g1224",
+      "g1225",
+      "g1226"
+    ]
+  },
+  {
+    "id": 154,
+    "title": "Bij de dokter",
+    "emoji": "🏥",
+    "level": "B1",
+    "description": "Klachten beschrijven en begrijpen wat de huisarts zegt.",
+    "grammar": {
+      "title": "Passive: I was told, I was given",
+      "body": "In het Engels wordt de persoon vaak het onderwerp van een lijdende zin: I was given some tablets (ik kreeg tabletten). She was told to rest (er werd haar gezegd dat ze moest rusten). We were asked to wait. Zo hoef je niet te zeggen wie het deed."
+    },
+    "words": [
+      "g1227",
+      "g1228",
+      "g1229",
+      "g1230",
+      "g1231",
+      "g1232",
+      "g1233",
+      "g1234"
+    ]
+  },
+  {
+    "id": 155,
+    "title": "Gezondheid & welzijn",
+    "emoji": "🧘",
+    "level": "B1",
+    "description": "Fit blijven: bewegen, eten en een gezonde leefstijl.",
+    "grammar": {
+      "title": "The more…, the more…",
+      "body": "Met the + vergrotende trap, the + vergrotende trap zeg je \"hoe…, hoe…\": The more you exercise, the fitter you get. The earlier you go to bed, the better you feel. Vaste uitdrukking: The sooner, the better (hoe eerder, hoe beter)."
+    },
+    "words": [
+      "g1235",
+      "g1236",
+      "g1237",
+      "g1238",
+      "g1239",
+      "g1240",
+      "g1241",
+      "g1242"
+    ]
+  },
+  {
+    "id": 156,
+    "title": "Het lichaam",
+    "emoji": "🦴",
+    "level": "B1",
+    "description": "Meer lichaamsdelen, van voorhoofd tot enkel.",
+    "grammar": {
+      "title": "Myself, yourself, himself…",
+      "body": "Als onderwerp en lijdend voorwerp dezelfde persoon zijn, gebruik je een wederkerend voornaamwoord: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. I hurt myself. She cut herself. Ook in de betekenis \"zelf\": I made it myself. By myself = alleen."
+    },
+    "words": [
+      "g1243",
+      "g1244",
+      "g1245",
+      "g1246",
+      "g1247",
+      "g1248",
+      "g1249",
+      "g1250"
+    ]
+  },
+  {
+    "id": 157,
+    "title": "Sport & beweging",
+    "emoji": "⚽",
+    "level": "B1",
+    "description": "Wedstrijden, toernooien en wie er wint.",
+    "grammar": {
+      "title": "Could, was able to, managed to",
+      "body": "Voor iets wat je vroeger in het algemeen kon, gebruik je could: I could swim when I was five. Voor iets wat op één bepaald moment lukte, gebruik je was / were able to of managed to: She was able to win the final. We managed to score in the last minute. Ontkennend kan altijd couldn't."
+    },
+    "words": [
+      "g1251",
+      "g1252",
+      "g1253",
+      "g1254",
+      "g1255",
+      "g1256",
+      "g1257",
+      "g1258"
+    ]
+  },
+  {
+    "id": 158,
+    "title": "Voeding & koken",
+    "emoji": "🍳",
+    "level": "B1",
+    "description": "Smaak en structuur: rauw, romig, sappig of knapperig.",
+    "grammar": {
+      "title": "Too much, too many, enough",
+      "body": "Too much (te veel) gebruik je bij niet-telbare woorden, too many bij telbare: too much salt, too many chips. Enough (genoeg) staat vóór een zelfstandig naamwoord maar achter een bijvoeglijk naamwoord: enough sugar, sweet enough. Not spicy enough = niet pittig genoeg."
+    },
+    "words": [
+      "g1259",
+      "g1260",
+      "g1261",
+      "g1262",
+      "g1263",
+      "g1264",
+      "g1265",
+      "g1266"
+    ]
+  },
+  {
+    "id": 159,
+    "title": "Milieu & natuur",
+    "emoji": "🌍",
+    "level": "B1",
+    "description": "Afval, verpakking en wat je zelf kunt doen voor een schone omgeving.",
+    "grammar": {
+      "title": "Passive met can, must en should",
+      "body": "Na een modaal werkwoord gebruik je be + voltooid deelwoord: Glass can be recycled. Litter must be put in the bin. Less plastic should be used. Ontkennend: Batteries must not be thrown away with the rubbish."
+    },
+    "words": [
+      "g1267",
+      "g1268",
+      "g1269",
+      "g1270",
+      "g1271",
+      "g1272",
+      "g1273",
+      "g1274"
+    ]
+  },
+  {
+    "id": 160,
+    "title": "Toetsles — Blok 4",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Herhaling van blok 4: betrekkelijke bijzinnen, de lijdende vorm, gezondheid en milieu.",
+    "grammar": {
+      "title": "Samenvatting blok 4",
+      "body": "Betrekkelijke bijzinnen met who, which, that, whose en where; de passive (is made, was built, can be recycled, I was told); wederkerende voornaamwoorden (myself); the more…, the better; too much / too many / enough; could en was able to."
+    },
+    "words": [
+      "g1275",
+      "g1276",
+      "g1277",
+      "g1278",
+      "g1279",
+      "g1280",
+      "g1281",
+      "g1282"
+    ]
+  },
+  {
+    "id": 161,
+    "title": "Al een tijdje bezig",
+    "emoji": "🔄",
+    "level": "B1",
+    "description": "Zeggen hoe lang iets al aan de gang is.",
+    "grammar": {
+      "title": "Present perfect continuous",
+      "body": "Have / has been + -ing gebruik je voor iets wat in het verleden begon en nog steeds doorgaat, vaak met for of since: I have been learning English for two years. It has been raining all day. Vraag: How long have you been waiting? Bij toestanden (know, be, have) gebruik je de gewone present perfect: I have known her for years."
+    },
+    "words": [
+      "g1283",
+      "g1284",
+      "g1285",
+      "g1286",
+      "g1287",
+      "g1288",
+      "g1289",
+      "g1290"
+    ]
+  },
+  {
+    "id": 162,
+    "title": "Bijzinnen — oorzaak & reden",
+    "emoji": "🔗",
+    "level": "B1",
+    "description": "Uitleggen waarom iets gebeurt en wat het gevolg is.",
+    "grammar": {
+      "title": "Because of, due to, so, therefore",
+      "body": "Na because volgt een hele zin: We stayed in because it was raining. Na because of, due to en thanks to volgt een zelfstandig naamwoord: We stayed in because of the rain. Het gevolg geef je met so, that's why, as a result of het formelere therefore."
+    },
+    "words": [
+      "g1291",
+      "g1292",
+      "g1293",
+      "g1294",
+      "g1295",
+      "g1296",
+      "g1297",
+      "g1298"
+    ]
+  },
+  {
+    "id": 163,
+    "title": "Bijzinnen — tegenstelling",
+    "emoji": "↔️",
+    "level": "B1",
+    "description": "Twee dingen tegenover elkaar zetten: hoewel, ondanks, terwijl.",
+    "grammar": {
+      "title": "Although, despite, whereas",
+      "body": "Na although en even though volgt een zin: Although it was cold, we went swimming. Na despite en in spite of volgt een zelfstandig naamwoord of -ing-vorm: Despite the cold, we went swimming. Whereas vergelijkt twee dingen: I like tea, whereas my sister prefers coffee."
+    },
+    "words": [
+      "g1299",
+      "g1300",
+      "g1301",
+      "g1302",
+      "g1303",
+      "g1304",
+      "g1305",
+      "g1306"
+    ]
+  },
+  {
+    "id": 164,
+    "title": "Bijzinnen — tijd",
+    "emoji": "⏰",
+    "level": "B1",
+    "description": "Zeggen wanneer iets gebeurt: zodra, totdat, terwijl.",
+    "grammar": {
+      "title": "As soon as, until, while",
+      "body": "Na tijdwoorden als when, as soon as, until, once en before gebruik je de tegenwoordige tijd, ook als je het over de toekomst hebt: I'll call you as soon as I arrive (niet: will arrive). We'll wait until the rain stops. While betekent \"terwijl\": Don't talk while you are eating."
+    },
+    "words": [
+      "g1307",
+      "g1308",
+      "g1309",
+      "g1310",
+      "g1311",
+      "g1312",
+      "g1313",
+      "g1314"
+    ]
+  },
+  {
+    "id": 165,
+    "title": "Indirecte rede — basis",
+    "emoji": "🗨️",
+    "level": "B1",
+    "description": "Navertellen wat iemand anders heeft gezegd.",
+    "grammar": {
+      "title": "Reported speech: zeggen wat iemand zei",
+      "body": "Als je navertelt wat iemand zei, gaat de tijd meestal een stap terug: \"I am tired\" → She said (that) she was tired. \"I will help\" → He said he would help. \"I have finished\" → She said she had finished. Let op: say zonder persoon, tell mét persoon — He told me that he was late."
+    },
+    "words": [
+      "g1315",
+      "g1316",
+      "g1317",
+      "g1318",
+      "g1319",
+      "g1320",
+      "g1321",
+      "g1322"
+    ]
+  },
+  {
+    "id": 166,
+    "title": "Indirecte rede — vragen",
+    "emoji": "❓",
+    "level": "B1",
+    "description": "Navertellen wat iemand heeft gevraagd.",
+    "grammar": {
+      "title": "Reported questions",
+      "body": "In een nagevraagde vraag staat het onderwerp weer vóór het werkwoord en vervalt do / does / did: \"Where do you live?\" → She asked me where I lived. Bij ja/nee-vragen gebruik je if of whether: \"Are you hungry?\" → He asked if I was hungry. Er komt geen vraagteken."
+    },
+    "words": [
+      "g1323",
+      "g1324",
+      "g1325",
+      "g1326",
+      "g1327",
+      "g1328",
+      "g1329",
+      "g1330"
+    ]
+  },
+  {
+    "id": 167,
+    "title": "Technologie & internet",
+    "emoji": "💻",
+    "level": "B1",
+    "description": "Apparaten, opladen en inloggen.",
+    "grammar": {
+      "title": "Werkwoorden die je kunt splitsen",
+      "body": "Veel werkwoorden met een bijwoord kun je splitsen: plug in the charger of plug the charger in. Bij een voornaamwoord (it, them) móét dat: plug it in, turn it off, look it up — niet: plug in it. Bij log in gebruik je to of into: log in to your account."
+    },
+    "words": [
+      "g1331",
+      "g1332",
+      "g1333",
+      "g1334",
+      "g1335",
+      "g1336",
+      "g1337",
+      "g1338"
+    ]
+  },
+  {
+    "id": 168,
+    "title": "Sociale media",
+    "emoji": "📱",
+    "level": "B1",
+    "description": "Plaatsen, reageren en je privacy beschermen.",
+    "grammar": {
+      "title": "Tell en ask + (not) to",
+      "body": "Een opdracht of verzoek vertel je na met tell / ask + persoon + to + hele werkwoord: \"Delete it!\" → He told me to delete it. \"Please share the photo.\" → She asked me to share the photo. Ontkennend met not to: Mum told me not to share my password."
+    },
+    "words": [
+      "g1339",
+      "g1340",
+      "g1341",
+      "g1342",
+      "g1343",
+      "g1344",
+      "g1345",
+      "g1346"
+    ]
+  },
+  {
+    "id": 169,
+    "title": "Film, boeken & muziek",
+    "emoji": "🎬",
+    "level": "B1",
+    "description": "Praten over series, boeken en wat jij ervan vindt.",
+    "grammar": {
+      "title": "So do I, neither do I",
+      "body": "Zeggen dat iets ook voor jou geldt: So + hulpwerkwoord + I — \"I love this series.\" \"So do I.\" Bij een ontkenning: Neither + hulpwerkwoord + I — \"I don't like sad films.\" \"Neither do I.\" Het hulpwerkwoord volgt de zin: \"I've read it.\" \"So have I.\" \"I can't sing.\" \"Neither can I.\""
+    },
+    "words": [
+      "g1347",
+      "g1348",
+      "g1349",
+      "g1350",
+      "g1351",
+      "g1352",
+      "g1353",
+      "g1354"
+    ]
+  },
+  {
+    "id": 170,
+    "title": "Toetsles — Blok 5",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Herhaling van blok 5: verbindingswoorden, navertellen en de digitale wereld.",
+    "grammar": {
+      "title": "Samenvatting blok 5",
+      "body": "Present perfect continuous (have been + -ing); oorzaak (because of, due to), tegenstelling (although, despite) en tijd (as soon as, until, while); reported speech: de tijd een stap terug, vragen met if / whether; tell / ask + to; So do I en Neither do I."
+    },
+    "words": [
+      "g1355",
+      "g1356",
+      "g1357",
+      "g1358",
+      "g1359",
+      "g1360",
+      "g1361",
+      "g1362"
+    ]
+  },
+  {
+    "id": 171,
+    "title": "Vergelijkingen",
+    "emoji": "📊",
+    "level": "B1",
+    "description": "Zeggen dat dingen gelijk zijn, of juist heel verschillend.",
+    "grammar": {
+      "title": "As … as en meer",
+      "body": "Gelijk: as + bijvoeglijk naamwoord + as — Wales is not as big as Scotland. Twee keer zo…: twice as expensive as. Versterken doe je met much, far of a bit vóór de vergrotende trap: far more interesting, a bit colder. Bij de overtreffende trap: by far the best."
+    },
+    "words": [
+      "g1363",
+      "g1364",
+      "g1365",
+      "g1366",
+      "g1367",
+      "g1368",
+      "g1369",
+      "g1370"
+    ]
+  },
+  {
+    "id": 172,
+    "title": "Superlatieven",
+    "emoji": "🏆",
+    "level": "B1",
+    "description": "Sterke woorden voor als \"very\" niet genoeg is.",
+    "grammar": {
+      "title": "Overtreffende trap en sterke woorden",
+      "body": "Overtreffende trap: the + -est of the most — the tallest, the most beautiful. Vaak met ever: the best film I have ever seen. Sterke woorden als enormous, tiny en starving betekenen al \"heel…\"; versterk ze daarom met absolutely, niet met very: absolutely enormous."
+    },
+    "words": [
+      "g1371",
+      "g1372",
+      "g1373",
+      "g1374",
+      "g1375",
+      "g1376",
+      "g1377",
+      "g1378"
+    ]
+  },
+  {
+    "id": 173,
+    "title": "Hypothese — type 1",
+    "emoji": "🔮",
+    "level": "B1",
+    "description": "Voorwaarden stellen: tenzij, zolang, voor het geval dat.",
+    "grammar": {
+      "title": "First conditional — meer dan if",
+      "body": "De eerste voorwaardelijke zin ken je al: if + tegenwoordige tijd, will. In plaats van if kun je ook unless (tenzij = if not), as long as en provided that (zolang, mits) gebruiken: We'll go unless it rains. You can come as long as you are quiet. In case = voor het geval dat: Take a coat in case it gets cold."
+    },
+    "words": [
+      "g1379",
+      "g1380",
+      "g1381",
+      "g1382",
+      "g1383",
+      "g1384",
+      "g1385",
+      "g1386"
+    ]
+  },
+  {
+    "id": 174,
+    "title": "Hypothese — type 2",
+    "emoji": "💫",
+    "level": "B1",
+    "description": "Verzonnen situaties: stel dat, had ik maar, zelfs als.",
+    "grammar": {
+      "title": "Second conditional — verdieping",
+      "body": "Voor verzonnen situaties: if + verleden tijd, would / could / might + hele werkwoord. If I lived by the sea, I could swim every day. Met if only (… maar) versterk je een wens: If only I had more time! What if…? en supposing…? openen een gedachte-experiment: What if we missed the plane?"
+    },
+    "words": [
+      "g1387",
+      "g1388",
+      "g1389",
+      "g1390",
+      "g1391",
+      "g1392",
+      "g1393",
+      "g1394"
+    ]
+  },
+  {
+    "id": 175,
+    "title": "Formeel & informeel",
+    "emoji": "👔",
+    "level": "B1",
+    "description": "De juiste toon kiezen: netjes of juist losjes.",
+    "grammar": {
+      "title": "Formeel en informeel Engels",
+      "body": "Het Engels heeft geen \"u\", dus beleefdheid zit in je woordkeuze. Formeel: geen samentrekkingen (I am, do not), hele zinnen, would en could: I would be grateful if you could help me. Informeel: I'm, don't, korte zinnen en woorden als no worries (geen probleem) en mate (maat). Aanspreken: Mr, Mrs of Ms + achternaam."
+    },
+    "words": [
+      "g1395",
+      "g1396",
+      "g1397",
+      "g1398",
+      "g1399",
+      "g1400",
+      "g1401",
+      "g1402"
+    ]
+  },
+  {
+    "id": 176,
+    "title": "Britse regio's",
+    "emoji": "🗺️",
+    "level": "B1",
+    "description": "Landen, graafschappen en streken van het Verenigd Koninkrijk.",
+    "grammar": {
+      "title": "The bij aardrijkskundige namen",
+      "body": "Geen the bij de meeste landen, steden, graafschappen en losse bergen of meren: Scotland, York, Kent, Ben Nevis, Loch Ness. Wel the bij namen met kingdom of republic, bij meervouden en bij rivieren, zeeën en bergketens: the United Kingdom, the Netherlands, the Thames, the North Sea, the Highlands."
+    },
+    "words": [
+      "g1403",
+      "g1404",
+      "g1405",
+      "g1406",
+      "g1407",
+      "g1408",
+      "g1409",
+      "g1410"
+    ]
+  },
+  {
+    "id": 177,
+    "title": "Britse keuken verdieping",
+    "emoji": "🍝",
+    "level": "B1",
+    "description": "Typisch Britse gerechten, van Sunday roast tot scones.",
+    "grammar": {
+      "title": "Made of, made from, made with",
+      "body": "Made of gebruik je als je het materiaal nog herkent: a table made of wood. Made from als het veranderd is: Cheese is made from milk. Made with noemt een ingrediënt: This pie is made with chicken. Het is steeds een passive: is / are made."
+    },
+    "words": [
+      "g1411",
+      "g1412",
+      "g1413",
+      "g1414",
+      "g1415",
+      "g1416",
+      "g1417",
+      "g1418"
+    ]
+  },
+  {
+    "id": 178,
+    "title": "Cultuur & etiquette",
+    "emoji": "🤝",
+    "level": "B1",
+    "description": "Britse omgangsvormen: in de rij staan, op tijd komen en een praatje maken.",
+    "grammar": {
+      "title": "Be used to en get used to",
+      "body": "Be used to + -ing of zelfstandig naamwoord = gewend zijn aan: I am used to driving on the left. Get used to = wennen aan: You will soon get used to the weather. Verwar het niet met used to + hele werkwoord (vroeger): I used to live in York."
+    },
+    "words": [
+      "g1419",
+      "g1420",
+      "g1421",
+      "g1422",
+      "g1423",
+      "g1424",
+      "g1425",
+      "g1426"
+    ]
+  },
+  {
+    "id": 179,
+    "title": "Toekomstplannen",
+    "emoji": "🚀",
+    "level": "B1",
+    "description": "Doelen stellen en vooruitkijken naar wat komt.",
+    "grammar": {
+      "title": "Plannen en vooruitkijken",
+      "body": "Na hope, plan, intend en want volgt to + hele werkwoord: I hope to study in Edinburgh. Na look forward to volgt juist de -ing-vorm, want dit to is een voorzetsel: I am looking forward to seeing you. Wat op een bepaald moment af zal zijn: By next summer I will have finished school."
+    },
+    "words": [
+      "g1427",
+      "g1428",
+      "g1429",
+      "g1430",
+      "g1431",
+      "g1432",
+      "g1433",
+      "g1434"
+    ]
+  },
+  {
+    "id": 180,
+    "title": "🎓 B1 blok 1 afgerond!",
+    "emoji": "🎓",
+    "level": "B1",
+    "description": "Je hebt het eerste B1-blok afgerond: woorden om terug en vooruit te kijken.",
+    "grammar": {
+      "title": "Gefeliciteerd: B1 blok 1 compleet!",
+      "body": "Je hebt 60 nieuwe lessen en 480 woorden achter de rug, met de belangrijkste B1-grammatica: used to, past perfect, would en de second conditional, wish, de passive, reported speech, betrekkelijke bijzinnen en verbindingswoorden. Well done — carry on like this!"
+    },
+    "words": [
+      "g1435",
+      "g1436",
+      "g1437",
+      "g1438",
+      "g1439",
+      "g1440",
+      "g1441",
+      "g1442"
+    ]
+  },
+  {
+    "id": 181,
+    "title": "Past perfect — vorming",
+    "emoji": "📜",
+    "level": "B1",
+    "description": "Vertellen wat er al gebeurd was vóór iets anders in het verleden.",
+    "grammar": {
+      "title": "Past perfect: had + voltooid deelwoord",
+      "body": "De past perfect maak je met had + voltooid deelwoord, voor alle personen gelijk: I had finished, she had left, they had gone. Kort: I'd, she'd. Ontkenning en vraag: We hadn't eaten. Had you seen it before? Je gebruikt hem voor iets dat al gebeurd was vóór een ander moment in het verleden."
+    },
+    "words": [
+      "g1443",
+      "g1444",
+      "g1445",
+      "g1446",
+      "g1447",
+      "g1448",
+      "g1449",
+      "g1450"
+    ]
+  },
+  {
+    "id": 182,
+    "title": "Past perfect in verhalen",
+    "emoji": "📜",
+    "level": "B1",
+    "description": "De volgorde van gebeurtenissen duidelijk maken in een verhaal.",
+    "grammar": {
+      "title": "Past simple + past perfect",
+      "body": "In een verhaal staat de gebeurtenis in de past simple en wat daarvóór kwam in de past perfect: He missed the train because he had overslept. Na when maakt de tijd verschil: When I arrived, she left (daarna) — When I arrived, she had left (al weg)."
+    },
+    "words": [
+      "g1451",
+      "g1452",
+      "g1453",
+      "g1454",
+      "g1455",
+      "g1456",
+      "g1457",
+      "g1458"
+    ]
+  },
+  {
+    "id": 183,
+    "title": "Britse geschiedenis",
+    "emoji": "🏛️",
+    "level": "B1",
+    "description": "Van de Romeinen en de Vikingen tot de Normandiërs.",
+    "grammar": {
+      "title": "Geschiedenis vertellen",
+      "body": "Geschiedenis vertel je in de past simple: The Romans built roads. The Normans invaded England in 1066. Jaartallen en eeuwen krijgen in: in 1066, in the twelfth century. Let op: the twelfth century is de twaalfde eeuw, dus de jaren 1100–1199."
+    },
+    "words": [
+      "g1459",
+      "g1460",
+      "g1461",
+      "g1462",
+      "g1463",
+      "g1464",
+      "g1465",
+      "g1466"
+    ]
+  },
+  {
+    "id": 184,
+    "title": "Kunst & architectuur",
+    "emoji": "🎨",
+    "level": "B1",
+    "description": "Kathedralen, torens en standbeelden beschrijven.",
+    "grammar": {
+      "title": "De lijdende vorm in andere tijden",
+      "body": "De lijdende vorm (passive) is altijd een vorm van to be + voltooid deelwoord. Je kent is built en was built; zo gaan de andere tijden: has been built (is gebouwd), is being restored (wordt nu gerestaureerd), will be opened (zal geopend worden), can be seen (is te zien)."
+    },
+    "words": [
+      "g1467",
+      "g1468",
+      "g1469",
+      "g1470",
+      "g1471",
+      "g1472",
+      "g1473",
+      "g1474"
+    ]
+  },
+  {
+    "id": 185,
+    "title": "Beroemde Britten",
+    "emoji": "🌟",
+    "level": "B1",
+    "description": "Het leven van bekende mensen vertellen.",
+    "grammar": {
+      "title": "Een levensverhaal vertellen",
+      "body": "Een biografie staat in de past simple: She was born in 1820, grew up in Derbyshire and moved to London. Let op: was born is altijd lijdend (niet: she is born in 1820). Leeftijd en volgorde: at the age of ten, as a child, later, in her thirties."
+    },
+    "words": [
+      "g1475",
+      "g1476",
+      "g1477",
+      "g1478",
+      "g1479",
+      "g1480",
+      "g1481",
+      "g1482"
+    ]
+  },
+  {
+    "id": 186,
+    "title": "Het Victoriaanse tijdperk",
+    "emoji": "🖼️",
+    "level": "B1",
+    "description": "De tijd van koningin Victoria, Dickens en de eerste spoorwegen.",
+    "grammar": {
+      "title": "Een periode beschrijven",
+      "body": "Voor een periode gebruik je during (tijdens), throughout (de hele periode door) en from … to: during her reign, throughout the nineteenth century, from 1837 to 1901. For zegt hoe lang: Victoria ruled for 63 years. By betekent uiterlijk / tegen: by 1900."
+    },
+    "words": [
+      "g1483",
+      "g1484",
+      "g1485",
+      "g1486",
+      "g1487",
+      "g1488",
+      "g1489",
+      "g1490"
+    ]
+  },
+  {
+    "id": 187,
+    "title": "Moderne geschiedenis",
+    "emoji": "📰",
+    "level": "B1",
+    "description": "De twintigste eeuw: van wederopbouw tot nu.",
+    "grammar": {
+      "title": "Past perfect continuous herkennen",
+      "body": "Had been + -ing zegt dat iets al een tijd bezig was vóór een moment in het verleden: By 1970 the Beatles had been playing together for a decade. Je hoeft de vorm nu alleen te herkennen. Vergelijk: had played (afgerond) — had been playing (al een tijd bezig)."
+    },
+    "words": [
+      "g1491",
+      "g1492",
+      "g1493",
+      "g1494",
+      "g1495",
+      "g1496",
+      "g1497",
+      "g1498"
+    ]
+  },
+  {
+    "id": 188,
+    "title": "Tradities & feestdagen",
+    "emoji": "🎄",
+    "level": "B1",
+    "description": "Typisch Britse feestdagen en gebruiken.",
+    "grammar": {
+      "title": "It is said that … — men zegt dat",
+      "body": "Bij tradities weet je vaak niet wie iets zegt of gelooft. Dan gebruik je een lijdende vorm: It is said that the tradition is very old. Of korter: The festival is said to date back to Roman times. Zo ook: is believed to, is thought to, is known to."
+    },
+    "words": [
+      "g1499",
+      "g1500",
+      "g1501",
+      "g1502",
+      "g1503",
+      "g1504",
+      "g1505",
+      "g1506"
+    ]
+  },
+  {
+    "id": 189,
+    "title": "Britse muziek",
+    "emoji": "🎵",
+    "level": "B1",
+    "description": "Van koren en doedelzakken tot bands op tournee.",
+    "grammar": {
+      "title": "De -ing-vorm als onderwerp",
+      "body": "Een werkwoord kan het onderwerp van de zin zijn; dan krijgt het -ing: Singing in a choir is fun. Playing the bagpipes is hard. In het Nederlands gebruik je hier vaak het hele werkwoord (zingen is leuk). Het werkwoord daarna staat in het enkelvoud: Learning songs takes time."
+    },
+    "words": [
+      "g1507",
+      "g1508",
+      "g1509",
+      "g1510",
+      "g1511",
+      "g1512",
+      "g1513",
+      "g1514"
+    ]
+  },
+  {
+    "id": 190,
+    "title": "Toetsles B1 — Blok 7",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 7: geschiedenis, kunst en tradities.",
+    "grammar": {
+      "title": "Samenvatting Blok 7",
+      "body": "Past perfect: had + voltooid deelwoord voor wat eerder gebeurde (She had left). Geschiedenis en biografieën in de past simple (was born, grew up). Lijdende vorm in alle tijden: has been built, is being restored, is said to be. En de -ing-vorm als onderwerp: Singing is fun."
+    },
+    "words": [
+      "g1515",
+      "g1516",
+      "g1517",
+      "g1518",
+      "g1519",
+      "g1520",
+      "g1521",
+      "g1522"
+    ]
+  },
+  {
+    "id": 191,
+    "title": "Third conditional — vorming",
+    "emoji": "💭",
+    "level": "B1",
+    "description": "Wat er gebeurd zou zijn als het anders was gelopen.",
+    "grammar": {
+      "title": "Third conditional: if + past perfect, would have",
+      "body": "Over een verleden dat niet meer te veranderen is: if + past perfect, would have + voltooid deelwoord. If you had asked me, I would have come (maar je vroeg het niet). Kort: I'd have, wouldn't have. Met could have zeg je wat mogelijk was geweest: We could have won."
+    },
+    "words": [
+      "g1523",
+      "g1524",
+      "g1525",
+      "g1526",
+      "g1527",
+      "g1528",
+      "g1529",
+      "g1530"
+    ]
+  },
+  {
+    "id": 192,
+    "title": "Spijt uitdrukken",
+    "emoji": "😔",
+    "level": "B1",
+    "description": "Zeggen dat je iets anders had moeten doen.",
+    "grammar": {
+      "title": "Should have — had moeten",
+      "body": "Spijt of kritiek over het verleden: should have + voltooid deelwoord. I should have listened (ik had moeten luisteren, maar deed het niet). Ontkennend: I shouldn't have said that. Na regret volgt de -ing-vorm: I regret selling my bike."
+    },
+    "words": [
+      "g1531",
+      "g1532",
+      "g1533",
+      "g1534",
+      "g1535",
+      "g1536",
+      "g1537",
+      "g1538"
+    ]
+  },
+  {
+    "id": 193,
+    "title": "Wensen in het verleden",
+    "emoji": "🌠",
+    "level": "B1",
+    "description": "Zeggen wat je graag anders had gezien.",
+    "grammar": {
+      "title": "I wish / if only + past perfect",
+      "body": "Een wens over het verleden: I wish + past perfect. I wish I had learnt to swim (had ik maar leren zwemmen). If only is sterker: If only I had studied harder! Vergelijk met nu: I wish I had a dog (ik heb er geen) — I wish I had had a dog as a child."
+    },
+    "words": [
+      "g1539",
+      "g1540",
+      "g1541",
+      "g1542",
+      "g1543",
+      "g1544",
+      "g1545",
+      "g1546"
+    ]
+  },
+  {
+    "id": 194,
+    "title": "Financiën & bankzaken",
+    "emoji": "🏦",
+    "level": "B1",
+    "description": "Een rekening, een lening en geld overmaken.",
+    "grammar": {
+      "title": "Mixed conditionals — een eerste kennismaking",
+      "body": "Soms heeft iets uit het verleden een gevolg voor nu. Dan combineer je: if + past perfect, would + hele werkwoord. If I had saved more, I would have more money now. Vergelijk met de third conditional, waar ook het gevolg in het verleden ligt: … I would have bought the car."
+    },
+    "words": [
+      "g1547",
+      "g1548",
+      "g1549",
+      "g1550",
+      "g1551",
+      "g1552",
+      "g1553",
+      "g1554"
+    ]
+  },
+  {
+    "id": 195,
+    "title": "Economie & geld",
+    "emoji": "💶",
+    "level": "B1",
+    "description": "Over groei, schulden en de kosten van het leven praten.",
+    "grammar": {
+      "title": "Ontelbare woorden: money, advice, news",
+      "body": "Sommige woorden zijn in het Engels ontelbaar: ze krijgen geen a / an, geen meervoud en een werkwoord in het enkelvoud. Money is important. Zo ook wealth, growth, advice, information, news en furniture. Wil je toch tellen: a piece of advice, a bit of news. Niet: an advice, informations."
+    },
+    "words": [
+      "g1555",
+      "g1556",
+      "g1557",
+      "g1558",
+      "g1559",
+      "g1560",
+      "g1561",
+      "g1562"
+    ]
+  },
+  {
+    "id": 196,
+    "title": "Belastingen & administratie",
+    "emoji": "📄",
+    "level": "B1",
+    "description": "Formulieren, handtekeningen en deadlines.",
+    "grammar": {
+      "title": "By of until? Termijnen aangeven",
+      "body": "By betekent \"uiterlijk\": Send the form by Friday (vrijdag moet het binnen zijn). Until betekent \"tot en met dat moment\": The office is open until five. Within geeft een termijn: within ten days. Het Nederlandse \"tot vrijdag\" kan dus by of until zijn. On time is stipt op tijd, in time is nog net op tijd."
+    },
+    "words": [
+      "g1563",
+      "g1564",
+      "g1565",
+      "g1566",
+      "g1567",
+      "g1568",
+      "g1569",
+      "g1570"
+    ]
+  },
+  {
+    "id": 197,
+    "title": "Wonen & huren",
+    "emoji": "🏠",
+    "level": "B1",
+    "description": "Een huurwoning zoeken en zeggen wat je graag anders zou zien.",
+    "grammar": {
+      "title": "I wish … would — ergernis uiten",
+      "body": "Met I wish + would zeg je dat je wilt dat iemand anders iets (anders) gaat doen: I wish the landlord would fix the heating. I wish it would stop raining. Over jezelf of over een toestand gebruik je de verleden tijd: I wish I had a bigger room. I wish it were brighter."
+    },
+    "words": [
+      "g1571",
+      "g1572",
+      "g1573",
+      "g1574",
+      "g1575",
+      "g1576",
+      "g1577",
+      "g1578"
+    ]
+  },
+  {
+    "id": 198,
+    "title": "Verhuizen",
+    "emoji": "📦",
+    "level": "B1",
+    "description": "Dozen inpakken, verhuizen en je draai vinden.",
+    "grammar": {
+      "title": "Must have, might have, can't have",
+      "body": "Zo trek je een conclusie over het verleden: must have + voltooid deelwoord (het kan haast niet anders), might have (misschien), can't have (onmogelijk). The keys must have fallen out of the box. They might have been left in the van. He can't have forgotten."
+    },
+    "words": [
+      "g1579",
+      "g1580",
+      "g1581",
+      "g1582",
+      "g1583",
+      "g1584",
+      "g1585",
+      "g1586"
+    ]
+  },
+  {
+    "id": 199,
+    "title": "Buurt & omgeving",
+    "emoji": "🏘️",
+    "level": "B1",
+    "description": "Je wijk beschrijven: levendig, rustig of goed bereikbaar.",
+    "grammar": {
+      "title": "Samengestelde bijvoeglijke naamwoorden",
+      "body": "Twee woorden met een streepje vormen samen één bijvoeglijk naamwoord: a well-known street, an old-fashioned pub, a family-friendly area, a second-hand bike. Met een getal blijft het zelfstandig naamwoord enkelvoud: a five-minute walk, a two-bedroom flat (niet: five-minutes)."
+    },
+    "words": [
+      "g1587",
+      "g1588",
+      "g1589",
+      "g1590",
+      "g1591",
+      "g1592",
+      "g1593",
+      "g1594"
+    ]
+  },
+  {
+    "id": 200,
+    "title": "Toetsles B1 — Blok 8",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 8: spijt, wensen, geld en wonen.",
+    "grammar": {
+      "title": "Samenvatting Blok 8",
+      "body": "Third conditional: If I had known, I would have come. Spijt en wensen: I should have listened, I wish I had gone, if only. Conclusies over het verleden: must have, might have, can't have. Ergernis: I wish he would call. Termijnen: by Friday (uiterlijk), until five (tot). En samengesteld: a two-bedroom flat."
+    },
+    "words": [
+      "g1595",
+      "g1596",
+      "g1597",
+      "g1598",
+      "g1599",
+      "g1600",
+      "g1601",
+      "g1602"
+    ]
+  },
+  {
+    "id": 201,
+    "title": "Reported speech — verzoeken en opdrachten",
+    "emoji": "🧠",
+    "level": "B1",
+    "description": "Navertellen wat iemand vroeg, zei of verbood.",
+    "grammar": {
+      "title": "Werkwoord + persoon + to",
+      "body": "Een verzoek of opdracht vertel je na met werkwoord + persoon + to + hele werkwoord: \"Please wait.\" → She asked me to wait. Hetzelfde patroon hoort bij advise, encourage, persuade, beg, forbid en enable: He advised us to leave early. Ontkennend met not to: She begged me not to tell. Let op: I want you to come (niet: I want that you come)."
+    },
+    "words": [
+      "g1603",
+      "g1604",
+      "g1605",
+      "g1606",
+      "g1607",
+      "g1608",
+      "g1609",
+      "g1610"
+    ]
+  },
+  {
+    "id": 202,
+    "title": "Reported speech — tijd en plaats",
+    "emoji": "🧠",
+    "level": "B1",
+    "description": "Navertellen: de tijd schuift op, en \"gisteren\" ook.",
+    "grammar": {
+      "title": "Tijd, plaats en whether",
+      "body": "Bij navertellen schuift de tijd één stap terug (is → was, saw → had seen, will → would) en veranderen tijd en plaats mee: yesterday → the day before, tomorrow → the following day, tonight → that night, here → there. Een ja/nee-vraag krijgt if of whether: He asked whether I was ready."
+    },
+    "words": [
+      "g1611",
+      "g1612",
+      "g1613",
+      "g1614",
+      "g1615",
+      "g1616",
+      "g1617",
+      "g1618"
+    ]
+  },
+  {
+    "id": 203,
+    "title": "Twijfel & onzekerheid",
+    "emoji": "🤔",
+    "level": "B1",
+    "description": "Zeggen dat je iets niet zeker weet.",
+    "grammar": {
+      "title": "Twijfel uitdrukken",
+      "body": "Met it seems (that) en apparently zeg je dat je iets gehoord of gezien hebt, maar het niet zeker weet: Apparently, the shop is closed. Met may, might en could laat je de mogelijkheid open: It might rain. Na doubtful en not sure volgt whether of if: I am not sure whether he is coming."
+    },
+    "words": [
+      "g1619",
+      "g1620",
+      "g1621",
+      "g1622",
+      "g1623",
+      "g1624",
+      "g1625",
+      "g1626"
+    ]
+  },
+  {
+    "id": 204,
+    "title": "Meningen nuanceren",
+    "emoji": "💬",
+    "level": "B1",
+    "description": "Niet zwart-wit: je mening afzwakken en twee kanten laten zien.",
+    "grammar": {
+      "title": "Twee kanten laten zien",
+      "body": "Met on the one hand … on the other hand zet je twee kanten naast elkaar. Je zwakt een uitspraak af met to some extent (tot op zekere hoogte), in a way (in zekere zin) en not entirely (niet helemaal). Britten doen dat graag: I am afraid that is not entirely true klinkt beleefder dan That is wrong."
+    },
+    "words": [
+      "g1627",
+      "g1628",
+      "g1629",
+      "g1630",
+      "g1631",
+      "g1632",
+      "g1633",
+      "g1634"
+    ]
+  },
+  {
+    "id": 205,
+    "title": "Onderwijs & studie",
+    "emoji": "📚",
+    "level": "B1",
+    "description": "Het Britse schoolsysteem: van comprehensive school tot sixth form.",
+    "grammar": {
+      "title": "Vragen naar het onderwerp",
+      "body": "Vraag je naar het onderwerp van de zin, dan gebruik je geen do / does / did en blijft de volgorde gewoon: Who teaches maths? What happened in class? Which school has the best results? Vergelijk: Who did you see? (jij zag iemand) — Who saw you? (iemand zag jou)."
+    },
+    "words": [
+      "g1635",
+      "g1636",
+      "g1637",
+      "g1638",
+      "g1639",
+      "g1640",
+      "g1641",
+      "g1642"
+    ]
+  },
+  {
+    "id": 206,
+    "title": "Universiteit & wetenschap",
+    "emoji": "🎓",
+    "level": "B1",
+    "description": "Studeren in Groot-Brittannië: colleges, beurzen en een tussenjaar.",
+    "grammar": {
+      "title": "Stop, try, forget: -ing of to?",
+      "body": "Bij een paar werkwoorden verandert de betekenis. Stop + -ing is ophouden met iets (She stopped working), stop + to is stoppen om iets te gaan doen (I stopped to ask). Try + to is je best doen, try + -ing is iets uitproberen. Forget en remember + to gaan over wat je nog moet doen, met -ing over een herinnering."
+    },
+    "words": [
+      "g1643",
+      "g1644",
+      "g1645",
+      "g1646",
+      "g1647",
+      "g1648",
+      "g1649",
+      "g1650"
+    ]
+  },
+  {
+    "id": 207,
+    "title": "Lezen & schrijven",
+    "emoji": "📖",
+    "level": "B1",
+    "description": "Een tekst opbouwen: van kladversie tot samenvatting.",
+    "grammar": {
+      "title": "Woordvolgorde: geen omkering",
+      "body": "In een Engelse zin staat het onderwerp vóór het werkwoord, ook als de zin met een tijd of plaats begint: Yesterday I wrote an essay (niet: Yesterday wrote I). Aan het eind komt plaats vóór tijd: I read the chapter in bed last night. Bijwoorden als often en always staan vóór het hoofdwerkwoord."
+    },
+    "words": [
+      "g1651",
+      "g1652",
+      "g1653",
+      "g1654",
+      "g1655",
+      "g1656",
+      "g1657",
+      "g1658"
+    ]
+  },
+  {
+    "id": 208,
+    "title": "Examen & beoordeling",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Proefexamens, herkansingen en cijfers.",
+    "grammar": {
+      "title": "Future continuous en future perfect",
+      "body": "Will be + -ing: iets is op een moment in de toekomst bezig. This time next week we will be doing a mock exam. Will have + voltooid deelwoord: iets is vóór een moment in de toekomst klaar, vaak met by: By Friday I will have finished my coursework."
+    },
+    "words": [
+      "g1659",
+      "g1660",
+      "g1661",
+      "g1662",
+      "g1663",
+      "g1664",
+      "g1665",
+      "g1666"
+    ]
+  },
+  {
+    "id": 209,
+    "title": "Taalgebruik & stijl",
+    "emoji": "✍️",
+    "level": "B1",
+    "description": "Spreektaal, deftig Engels en accenten.",
+    "grammar": {
+      "title": "Omkering na een ontkennend bijwoord (herkennen)",
+      "body": "In heel formele of literaire taal staat een ontkennend bijwoord soms vooraan; dan draaien hulpwerkwoord en onderwerp om, net als in een vraag: Seldom have I heard such a speech. Never had she seen so much snow. Je hoeft dit alleen te herkennen. Gewoon zeg je: I have seldom heard …"
+    },
+    "words": [
+      "g1667",
+      "g1668",
+      "g1669",
+      "g1670",
+      "g1671",
+      "g1672",
+      "g1673",
+      "g1674"
+    ]
+  },
+  {
+    "id": 210,
+    "title": "Toetsles B1 — Blok 9",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 9: navertellen, nuanceren en onderwijs.",
+    "grammar": {
+      "title": "Samenvatting Blok 9",
+      "body": "Navertellen: She asked me to wait; he said he had seen her the day before; they asked whether I was ready. Twijfel en nuance: it seems, apparently, to some extent, on the one hand … on the other hand. Verder: Who teaches maths? zonder do, stop to ask of stop asking, geen omkering na Yesterday, en will have finished."
+    },
+    "words": [
+      "g1675",
+      "g1676",
+      "g1677",
+      "g1678",
+      "g1679",
+      "g1680",
+      "g1681",
+      "g1682"
+    ]
+  },
+  {
+    "id": 211,
+    "title": "Relaties & vriendschap",
+    "emoji": "🤝",
+    "level": "B1",
+    "description": "Over vrienden, kennissen en vertrouwen praten.",
+    "grammar": {
+      "title": "Each other en myself",
+      "body": "Wederkerig (elkaar) is each other: They trust each other. We rely on each other. Wederkerend (zichzelf) is myself, yourself, himself, herself, ourselves, themselves: She taught herself. Vergelijk: They looked at themselves (in de spiegel) — They looked at each other."
+    },
+    "words": [
+      "g1683",
+      "g1684",
+      "g1685",
+      "g1686",
+      "g1687",
+      "g1688",
+      "g1689",
+      "g1690"
+    ]
+  },
+  {
+    "id": 212,
+    "title": "Liefde & romantiek",
+    "emoji": "❤️",
+    "level": "B1",
+    "description": "Verliefd, verloofd en samen iets gemeen hebben.",
+    "grammar": {
+      "title": "So do I / neither do I",
+      "body": "Zeggen dat iets ook voor jou geldt: so + hulpwerkwoord + onderwerp. \"I love walking.\" \"So do I.\" Bij een ontkenning: neither. \"I can't dance.\" \"Neither can I.\" Het hulpwerkwoord volgt de eerste zin: am → So am I, went → So did I, have been → So have I."
+    },
+    "words": [
+      "g1691",
+      "g1692",
+      "g1693",
+      "g1694",
+      "g1695",
+      "g1696",
+      "g1697",
+      "g1698"
+    ]
+  },
+  {
+    "id": 213,
+    "title": "Conflicten & verzoening",
+    "emoji": "🕊️",
+    "level": "B1",
+    "description": "Ruzie maken, sorry zeggen en het weer goedmaken.",
+    "grammar": {
+      "title": "Werkwoord + vast voorzetsel",
+      "body": "Veel werkwoorden hebben een vast voorzetsel dat je erbij moet leren: argue with someone about something, apologise for, forgive someone for, shout at, agree with, depend on, wait for. Na het voorzetsel krijgt een werkwoord -ing: She apologised for being late."
+    },
+    "words": [
+      "g1699",
+      "g1700",
+      "g1701",
+      "g1702",
+      "g1703",
+      "g1704",
+      "g1705",
+      "g1706"
+    ]
+  },
+  {
+    "id": 214,
+    "title": "Karakter & persoonlijkheid",
+    "emoji": "🎭",
+    "level": "B1",
+    "description": "Iemands karakter genuanceerd beschrijven.",
+    "grammar": {
+      "title": "Versterken en afzwakken: quite, rather, fairly",
+      "body": "Van zwak naar sterk: fairly (redelijk), quite (best wel), rather (nogal, vaak bij iets negatiefs), very, really, extremely. Bij woorden die zelf al \"heel erg\" betekenen (brilliant, awful, exhausted) gebruik je absolutely: absolutely brilliant (niet: very brilliant)."
+    },
+    "words": [
+      "g1707",
+      "g1708",
+      "g1709",
+      "g1710",
+      "g1711",
+      "g1712",
+      "g1713",
+      "g1714"
+    ]
+  },
+  {
+    "id": 215,
+    "title": "Psychologie & gevoelens",
+    "emoji": "🧠",
+    "level": "B1",
+    "description": "Zeggen wat iets met je doet.",
+    "grammar": {
+      "title": "Feel like, can't help, can't stand + -ing",
+      "body": "Drie handige uitdrukkingen voor gevoelens, alle drie met de -ing-vorm: I feel like crying (ik kan wel huilen / ik heb zin om …), I can't help laughing (ik moet wel lachen), I can't stand waiting (ik kan niet tegen wachten). Feel like + zelfstandig naamwoord kan ook: I feel like a cup of tea."
+    },
+    "words": [
+      "g1715",
+      "g1716",
+      "g1717",
+      "g1718",
+      "g1719",
+      "g1720",
+      "g1721",
+      "g1722"
+    ]
+  },
+  {
+    "id": 216,
+    "title": "Dromen & ambities",
+    "emoji": "🌟",
+    "level": "B1",
+    "description": "Vertellen waar je naartoe wilt.",
+    "grammar": {
+      "title": "Was going to — plannen van vroeger",
+      "body": "Met was / were going to vertel je over een plan of voornemen uit het verleden, vaak een dat niet doorging: I was going to study medicine, but I chose music. Ook voor wat je net wilde doen: I was just going to call you. Vergelijk: I am going to (plan nu) — I was going to (plan toen)."
+    },
+    "words": [
+      "g1723",
+      "g1724",
+      "g1725",
+      "g1726",
+      "g1727",
+      "g1728",
+      "g1729",
+      "g1730"
+    ]
+  },
+  {
+    "id": 217,
+    "title": "Succes & falen",
+    "emoji": "🏆",
+    "level": "B1",
+    "description": "Over slagen, mislukken en doorzetten.",
+    "grammar": {
+      "title": "Keep, give up, end up + -ing",
+      "body": "Doorgaan, ophouden en uitkomen bij: keep (on) + -ing is blijven doen (Keep trying!), give up + -ing is ophouden met (He gave up running), end up + -ing is uiteindelijk toch doen (We ended up winning). Ook carry on en go on krijgen -ing: She carried on working. Succeed krijgt in + -ing: They succeeded in reaching the top."
+    },
+    "words": [
+      "g1731",
+      "g1732",
+      "g1733",
+      "g1734",
+      "g1735",
+      "g1736",
+      "g1737",
+      "g1738"
+    ]
+  },
+  {
+    "id": 218,
+    "title": "Geluk & tevredenheid",
+    "emoji": "😊",
+    "level": "B1",
+    "description": "Over geluk, dankbaarheid en rust praten.",
+    "grammar": {
+      "title": "Uitroepen: What a …! How …!",
+      "body": "Een uitroep begint met what of how. What + (a / an) + zelfstandig naamwoord: What a lovely day! What beautiful flowers! How + bijvoeglijk naamwoord: How kind of you! How wonderful! Bij ontelbare woorden en meervoud vervalt a: What luck! Zo klinkt je Engels meteen enthousiaster."
+    },
+    "words": [
+      "g1739",
+      "g1740",
+      "g1741",
+      "g1742",
+      "g1743",
+      "g1744",
+      "g1745",
+      "g1746"
+    ]
+  },
+  {
+    "id": 219,
+    "title": "Stress & ontspanning",
+    "emoji": "🧘",
+    "level": "B1",
+    "description": "Zeggen dat het te veel is, en hoe je tot rust komt.",
+    "grammar": {
+      "title": "Zich ontspannen = to relax",
+      "body": "Veel Nederlandse werkwoorden met \"zich\" hebben in het Engels geen myself of yourself: zich ontspannen = relax, zich voelen = feel, zich concentreren = concentrate, zich herinneren = remember, zich haasten = hurry. Dus: I can't relax (niet: relax myself). How do you feel? Wel met -self: enjoy yourself, hurt yourself."
+    },
+    "words": [
+      "g1747",
+      "g1748",
+      "g1749",
+      "g1750",
+      "g1751",
+      "g1752",
+      "g1753",
+      "g1754"
+    ]
+  },
+  {
+    "id": 220,
+    "title": "Toetsles B1 — Blok 10",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 10: vriendschap, karakter en gevoelens.",
+    "grammar": {
+      "title": "Samenvatting Blok 10",
+      "body": "Each other (elkaar) en myself (mezelf). So do I / Neither do I. Vaste voorzetsels: quarrel about, rely on. Versterken: fairly, quite, rather, absolutely. Feel like en can't help + -ing. Keep trying en give up trying. What a lovely day! How kind! En: relax en feel zonder myself."
+    },
+    "words": [
+      "g1755",
+      "g1756",
+      "g1757",
+      "g1758",
+      "g1759",
+      "g1760",
+      "g1761",
+      "g1762"
+    ]
+  },
+  {
+    "id": 221,
+    "title": "Huisdieren",
+    "emoji": "🐕",
+    "level": "B1",
+    "description": "Puppy's, kittens en cavia's: praten over huisdieren.",
+    "grammar": {
+      "title": "Engelse \"verkleinwoorden\"",
+      "body": "Het Engels heeft geen vaste verkleinvorm zoals -je. Meestal zet je little ervoor: a little basket (een mandje). Bij dieren en in kindertaal bestaan wel uitgangen: -y / -ie (doggy, kitty, birdie) en -let of -ling voor jonge dieren (piglet, duckling). Veel jonge dieren hebben een eigen woord: puppy, kitten, lamb."
+    },
+    "words": [
+      "g1763",
+      "g1764",
+      "g1765",
+      "g1766",
+      "g1767",
+      "g1768",
+      "g1769",
+      "g1770"
+    ]
+  },
+  {
+    "id": 222,
+    "title": "Wilde dieren",
+    "emoji": "🦁",
+    "level": "B1",
+    "description": "Roofdieren, bedreigde soorten en dieren uit de Britse natuur.",
+    "grammar": {
+      "title": "Onregelmatige meervouden bij dieren",
+      "body": "Veel dierennamen hebben een bijzonder meervoud. Zelfde vorm: one sheep — two sheep, en zo ook deer en fish. De klinker verandert: mouse — mice, goose — geese. -f wordt -ves: wolf — wolves, calf — calves. Na -x, -s en -ch komt -es: fox — foxes. Species is enkelvoud én meervoud: one species, two species."
+    },
+    "words": [
+      "g1771",
+      "g1772",
+      "g1773",
+      "g1774",
+      "g1775",
+      "g1776",
+      "g1777",
+      "g1778"
+    ]
+  },
+  {
+    "id": 223,
+    "title": "Planten & tuinieren",
+    "emoji": "🌿",
+    "level": "B1",
+    "description": "Wortels, bollen en bloemen die bloeien of verwelken.",
+    "grammar": {
+      "title": "Few, a few, little, a little",
+      "body": "A few (bij telbare woorden) en a little (bij ontelbare) betekenen \"een paar / een beetje\": a few flowers, a little water. Zonder a is het negatief, \"weinig\": few roses bloom here, too little water. Plenty of betekent ruim voldoende, hardly any bijna geen."
+    },
+    "words": [
+      "g1779",
+      "g1780",
+      "g1781",
+      "g1782",
+      "g1783",
+      "g1784",
+      "g1785",
+      "g1786"
+    ]
+  },
+  {
+    "id": 224,
+    "title": "Landschappen & geografie",
+    "emoji": "🏔️",
+    "level": "B1",
+    "description": "Heide, kliffen en watervallen: het Britse landschap.",
+    "grammar": {
+      "title": "Waar ligt het? In the north of, on the coast",
+      "body": "Ligging beschrijf je met vaste voorzetsels: in the north of England (in het noorden van), north of London (ten noorden van), on the coast, on the horizon, on a hill, in the mountains, in a valley, at the foot of a mountain. Let op het verschil: in the north of Wales ligt binnen Wales, north of Wales ligt erbuiten."
+    },
+    "words": [
+      "g1787",
+      "g1788",
+      "g1789",
+      "g1790",
+      "g1791",
+      "g1792",
+      "g1793",
+      "g1794"
+    ]
+  },
+  {
+    "id": 225,
+    "title": "De zee & het strand",
+    "emoji": "🏖️",
+    "level": "B1",
+    "description": "Getijden, golven en veilig zwemmen aan de Britse kust.",
+    "grammar": {
+      "title": "Voorzetsels van beweging",
+      "body": "Along (langs), across (naar de overkant van), through (door … heen), towards (in de richting van), past (voorbij), into (in, naar binnen) en out of (uit): We walked along the shore towards the lighthouse. Let op: in the water is \"waar\", into the water is \"waarheen\"."
+    },
+    "words": [
+      "g1795",
+      "g1796",
+      "g1797",
+      "g1798",
+      "g1799",
+      "g1800",
+      "g1801",
+      "g1802"
+    ]
+  },
+  {
+    "id": 226,
+    "title": "Bergen & wandelen",
+    "emoji": "⛰️",
+    "level": "B1",
+    "description": "Veilig de heuvels in: paden, toppen en goede schoenen.",
+    "grammar": {
+      "title": "Had better, ought to, be supposed to",
+      "body": "Advies en afspraken: you had better ('d better) + hele werkwoord is een dringend advies: You'd better take a map. Ought to betekent hetzelfde als should: You ought to stay on the footpath. Be supposed to zegt wat de bedoeling of afspraak is: We are supposed to be back by six."
+    },
+    "words": [
+      "g1803",
+      "g1804",
+      "g1805",
+      "g1806",
+      "g1807",
+      "g1808",
+      "g1809",
+      "g1810"
+    ]
+  },
+  {
+    "id": 227,
+    "title": "Klimaat & klimaatverandering",
+    "emoji": "🌍",
+    "level": "B1",
+    "description": "Over hittegolven, droogte en een stijgende zeespiegel praten.",
+    "grammar": {
+      "title": "Hoe waarschijnlijk is het?",
+      "body": "Voorspellingen met een kans erbij: is likely to (waarschijnlijk), is unlikely to (waarschijnlijk niet), is bound to (zeker, onvermijdelijk) en may well (goed mogelijk): The sea level is bound to rise. Summers are likely to get hotter. Daarna volgt steeds het hele werkwoord."
+    },
+    "words": [
+      "g1811",
+      "g1812",
+      "g1813",
+      "g1814",
+      "g1815",
+      "g1816",
+      "g1817",
+      "g1818"
+    ]
+  },
+  {
+    "id": 228,
+    "title": "Duurzaamheid & recycling",
+    "emoji": "♻️",
+    "level": "B1",
+    "description": "Minder weggooien, slimmer kopen.",
+    "grammar": {
+      "title": "By, instead of, without + -ing",
+      "body": "Na een voorzetsel krijgt een werkwoord altijd -ing. By + -ing zegt hoe je iets doet: You save packaging by buying loose fruit. Instead of + -ing betekent in plaats van: Walk instead of taking the car. Without + -ing is zonder te: without wasting water."
+    },
+    "words": [
+      "g1819",
+      "g1820",
+      "g1821",
+      "g1822",
+      "g1823",
+      "g1824",
+      "g1825",
+      "g1826"
+    ]
+  },
+  {
+    "id": 229,
+    "title": "Energie & grondstoffen",
+    "emoji": "⚡",
+    "level": "B1",
+    "description": "Van steenkool naar wind en zon.",
+    "grammar": {
+      "title": "Wel of geen the? Algemeen of specifiek",
+      "body": "Praat je over iets in het algemeen, dan krijgen ontelbare woorden en meervouden geen the: Coal is a fossil fuel. Wind turbines produce clean energy. Bedoel je iets specifieks, dan wel: The coal from Wales was famous. The wind turbines near our school are new. Het Nederlands zegt vaak wél \"de\": de natuur = nature."
+    },
+    "words": [
+      "g1827",
+      "g1828",
+      "g1829",
+      "g1830",
+      "g1831",
+      "g1832",
+      "g1833",
+      "g1834"
+    ]
+  },
+  {
+    "id": 230,
+    "title": "Toetsles B1 — Blok 11",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 11: dieren, landschap en klimaat.",
+    "grammar": {
+      "title": "Samenvatting Blok 11",
+      "body": "Little en -y / -let als verkleining; mouse — mice en wolf — wolves; few en a few, little en a little; in the north of en on the coast; voorzetsels van beweging; had better en ought to; is likely to en is bound to; by + -ing; en energy zonder the, maar the energy we use."
+    },
+    "words": [
+      "g1835",
+      "g1836",
+      "g1837",
+      "g1838",
+      "g1839",
+      "g1840",
+      "g1841",
+      "g1842"
+    ]
+  },
+  {
+    "id": 231,
+    "title": "Film & bioscoop",
+    "emoji": "🎬",
+    "level": "B1",
+    "description": "Over première, rolverdeling en ondertiteling praten.",
+    "grammar": {
+      "title": "Bijzin met het voorzetsel achteraan",
+      "body": "In een bijzin schuift het voorzetsel naar achteren en mag who, which of that wegvallen: the film (that) I told you about, the actor (who) she was talking to, the sequel everyone is waiting for. Het Nederlands zet het vooraan: de film waarover ik je vertelde. Whose betekent van wie / wiens: my gran, whose hearing is poor."
+    },
+    "words": [
+      "g1843",
+      "g1844",
+      "g1845",
+      "g1846",
+      "g1847",
+      "g1848",
+      "g1849",
+      "g1850"
+    ]
+  },
+  {
+    "id": 232,
+    "title": "Theater & musical",
+    "emoji": "🎭",
+    "level": "B1",
+    "description": "Een avond naar het theater: van doek op tot applaus.",
+    "grammar": {
+      "title": "Een verhaal navertellen in de tegenwoordige tijd",
+      "body": "De inhoud van een toneelstuk, film of boek vertel je in de present simple, ook al heb je het gisteren gezien: The curtain rises and a girl walks onto the stage. She meets a stranger, who gives her a letter. Zo lijkt het alsof het nu gebeurt. Vergeet de -s bij he / she / it niet."
+    },
+    "words": [
+      "g1851",
+      "g1852",
+      "g1853",
+      "g1854",
+      "g1855",
+      "g1856",
+      "g1857",
+      "g1858"
+    ]
+  },
+  {
+    "id": 233,
+    "title": "Schilderkunst & musea",
+    "emoji": "🖌️",
+    "level": "B1",
+    "description": "Een schilderij beschrijven: wat zie je en hoe komt het over?",
+    "grammar": {
+      "title": "Look, seem, look like en look as if",
+      "body": "Na look en seem volgt een bijvoeglijk naamwoord: The fruit looks real. The artist seems tired. Look like + zelfstandig naamwoord: It looks like a dream. Look as if + zin: It looks as if it is still wet. Voor de plek in het schilderij: in the foreground, in the background."
+    },
+    "words": [
+      "g1859",
+      "g1860",
+      "g1861",
+      "g1862",
+      "g1863",
+      "g1864",
+      "g1865",
+      "g1866"
+    ]
+  },
+  {
+    "id": 234,
+    "title": "Fotografie & design",
+    "emoji": "📷",
+    "level": "B1",
+    "description": "Scherpstellen, bijsnijden en een goed ontwerp maken.",
+    "grammar": {
+      "title": "Hard of hardly? Bijwoorden met een addertje",
+      "body": "De meeste bijwoorden krijgen -ly: careful — carefully, easy — easily. Maar: good — well, en fast, hard en late blijven gelijk: She works hard. Hardly betekent juist \"nauwelijks\" en lately \"de laatste tijd\". Na look, feel en turn out volgt een bijvoeglijk naamwoord of well: The photo turned out well."
+    },
+    "words": [
+      "g1867",
+      "g1868",
+      "g1869",
+      "g1870",
+      "g1871",
+      "g1872",
+      "g1873",
+      "g1874"
+    ]
+  },
+  {
+    "id": 235,
+    "title": "Kranten & journalistiek",
+    "emoji": "📰",
+    "level": "B1",
+    "description": "Britse kranten lezen en koppen begrijpen.",
+    "grammar": {
+      "title": "Krantenkoppen lezen",
+      "body": "Engelse koppen hebben een eigen grammatica: lidwoorden en to be vallen weg, de present simple staat voor iets wat net gebeurd is (Storm hits Scotland) en to + werkwoord voor de toekomst (Queen to visit Wales = gaat bezoeken). Een voltooid deelwoord is lijdend: Three rescued at sea."
+    },
+    "words": [
+      "g1875",
+      "g1876",
+      "g1877",
+      "g1878",
+      "g1879",
+      "g1880",
+      "g1881",
+      "g1882"
+    ]
+  },
+  {
+    "id": 236,
+    "title": "Radio & televisie",
+    "emoji": "📺",
+    "level": "B1",
+    "description": "Zeggen wat je leuk vindt aan radio en tv, met nadruk.",
+    "grammar": {
+      "title": "Nadruk leggen: What I like is …",
+      "body": "Wil je iets benadrukken, begin dan met what (= dat wat): What I like about this show is the music. What I missed was the last episode. Of gebruik it is / was … that: It is the quiz show that Dad never misses. In het Nederlands: \"Wat ik leuk vind, is …\"."
+    },
+    "words": [
+      "g1883",
+      "g1884",
+      "g1885",
+      "g1886",
+      "g1887",
+      "g1888",
+      "g1889",
+      "g1890"
+    ]
+  },
+  {
+    "id": 237,
+    "title": "Reclame & marketing",
+    "emoji": "📢",
+    "level": "B1",
+    "description": "De taal van advertenties en slogans begrijpen.",
+    "grammar": {
+      "title": "Reclametaal",
+      "body": "Reclame spreekt je direct aan met de gebiedende wijs: Book today! Try it now! Don't miss out! Verder veel overtreffende trappen (the best, the freshest), korte zinnen zonder werkwoord (New! Half price!) en rijm of herhaling in slogans. Lees ook de kleine lettertjes: while stocks last."
+    },
+    "words": [
+      "g1891",
+      "g1892",
+      "g1893",
+      "g1894",
+      "g1895",
+      "g1896",
+      "g1897",
+      "g1898"
+    ]
+  },
+  {
+    "id": 238,
+    "title": "Mode & trends",
+    "emoji": "👗",
+    "level": "B1",
+    "description": "Kleding en stijl in detail beschrijven.",
+    "grammar": {
+      "title": "Volgorde van bijvoeglijke naamwoorden",
+      "body": "Staan er meer bijvoeglijke naamwoorden voor een woord, dan is de volgorde vast: mening – grootte – leeftijd – vorm – kleur – materiaal: a lovely long green silk dress, big square glasses, a smart new outfit. Eerst dus wat jij vindt, als laatste waar het van gemaakt is."
+    },
+    "words": [
+      "g1899",
+      "g1900",
+      "g1901",
+      "g1902",
+      "g1903",
+      "g1904",
+      "g1905",
+      "g1906"
+    ]
+  },
+  {
+    "id": 239,
+    "title": "Evenementen & festivals",
+    "emoji": "🎪",
+    "level": "B1",
+    "description": "Een programma lezen en vertellen wat er komt.",
+    "grammar": {
+      "title": "Be about to en be due to",
+      "body": "Be about to + werkwoord: iets gaat zo meteen gebeuren. Hurry up, the show is about to start. Be due to + werkwoord: iets staat gepland voor een bepaald moment: The band is due to arrive at six. Voor vaste tijden in een programma kan ook de present simple: The doors open at six."
+    },
+    "words": [
+      "g1907",
+      "g1908",
+      "g1909",
+      "g1910",
+      "g1911",
+      "g1912",
+      "g1913",
+      "g1914"
+    ]
+  },
+  {
+    "id": 240,
+    "title": "Toetsles B1 — Blok 12",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 12: film, kunst en media. Hiermee sluit je het tweede deel van B1 af!",
+    "grammar": {
+      "title": "Samenvatting Blok 12",
+      "body": "Bijzinnen met het voorzetsel achteraan (the film I told you about); een verhaal navertellen in de present simple; look, seem en look as if; hard en hardly, good en well; krantenkoppen; What I like is …; de volgorde van bijvoeglijke naamwoorden; is about to en is due to. Well done: je hebt blok 2 van B1 afgerond!"
+    },
+    "words": [
+      "g1915",
+      "g1916",
+      "g1917",
+      "g1918",
+      "g1919",
+      "g1920",
+      "g1921",
+      "g1922"
+    ]
+  },
+  {
+    "id": 241,
+    "title": "Politiek — basis",
+    "emoji": "🏛️",
+    "level": "B1",
+    "description": "De belangrijkste woorden om het Britse nieuws over politiek te volgen.",
+    "grammar": {
+      "title": "De lijdende vorm in het nieuws: it is said that",
+      "body": "In nieuwsberichten staat vaak niet wie iets zegt of doet. Het Engels gebruikt dan de lijdende vorm: It is said that the government has a new plan (men zegt dat…), A new law was passed yesterday. Ook: It is believed that…, It has been reported that…"
+    },
+    "words": [
+      "g1923",
+      "g1924",
+      "g1925",
+      "g1926",
+      "g1927",
+      "g1928",
+      "g1929",
+      "g1930"
+    ]
+  },
+  {
+    "id": 242,
+    "title": "Verkiezingen & democratie",
+    "emoji": "🗳️",
+    "level": "B1",
+    "description": "Stemmen, kandidaten en peilingen: zo praat je over verkiezingen.",
+    "grammar": {
+      "title": "Verwachtingen: is expected to, is likely to",
+      "body": "Over een uitslag kun je alleen iets verwachten. Gebruik de lijdende vorm + to: The party is expected to win (naar verwachting wint de partij), She is said to be popular. Met likely zeg je hoe waarschijnlijk iets is: He is likely to lose, It is unlikely to change."
+    },
+    "words": [
+      "g1931",
+      "g1932",
+      "g1933",
+      "g1934",
+      "g1935",
+      "g1936",
+      "g1937",
+      "g1938"
+    ]
+  },
+  {
+    "id": 243,
+    "title": "Rechten & plichten",
+    "emoji": "⚖️",
+    "level": "B1",
+    "description": "Wat mag je, wat moet je? Rechten en plichten van burgers.",
+    "grammar": {
+      "title": "Recht en plicht: be entitled to, be obliged to",
+      "body": "Een recht druk je uit met be entitled to of be allowed to: You are entitled to a refund. Een plicht met have to, must of het formele be obliged to: Drivers are obliged to carry a licence. Let op: you mustn't = het mag niet, you don't have to = het hoeft niet."
+    },
+    "words": [
+      "g1939",
+      "g1940",
+      "g1941",
+      "g1942",
+      "g1943",
+      "g1944",
+      "g1945",
+      "g1946"
+    ]
+  },
+  {
+    "id": 244,
+    "title": "Justitie & wetgeving",
+    "emoji": "⚖️",
+    "level": "B1",
+    "description": "Van rechter tot getuige: zakelijke woorden over de rechtspraak.",
+    "grammar": {
+      "title": "Juridische taal: werkwoord + voorzetsel",
+      "body": "Veel juridische werkwoorden hebben een vast voorzetsel, gevolgd door de -ing-vorm: to accuse someone of stealing, to be charged with a crime, to be convicted of theft. In het nieuws staan ze meestal in de lijdende vorm: He was accused of lying. Onthoud ook: innocent until proven guilty."
+    },
+    "words": [
+      "g1947",
+      "g1948",
+      "g1949",
+      "g1950",
+      "g1951",
+      "g1952",
+      "g1953",
+      "g1954"
+    ]
+  },
+  {
+    "id": 245,
+    "title": "Immigratie & integratie",
+    "emoji": "🌍",
+    "level": "B1",
+    "description": "Verhuizen naar een ander land en daar je weg vinden.",
+    "grammar": {
+      "title": "Used to, be used to en get used to",
+      "body": "I used to live in Poland = vroeger woonde ik in Polen (nu niet meer). I am used to the weather = ik ben aan het weer gewend. I am getting used to driving on the left = ik raak eraan gewend. Na be / get used to volgt een zelfstandig naamwoord of de -ing-vorm."
+    },
+    "words": [
+      "g1955",
+      "g1956",
+      "g1957",
+      "g1958",
+      "g1959",
+      "g1960",
+      "g1961",
+      "g1962"
+    ]
+  },
+  {
+    "id": 246,
+    "title": "Vrijwilligerswerk & hulp",
+    "emoji": "🤲",
+    "level": "B1",
+    "description": "Iets doen voor een ander: vrijwilligerswerk en goede doelen.",
+    "grammar": {
+      "title": "Hulp aanbieden: Shall I…? Would you like me to…?",
+      "body": "Bied hulp aan met Shall I…? (Shall I carry that for you?), Would you like me to…? (Would you like me to call someone?) of Let me… (Let me help you). Spontaan aanbieden doe je met will: I'll do it! Aannemen: Yes, please, that would be great."
+    },
+    "words": [
+      "g1963",
+      "g1964",
+      "g1965",
+      "g1966",
+      "g1967",
+      "g1968",
+      "g1969",
+      "g1970"
+    ]
+  },
+  {
+    "id": 247,
+    "title": "Religie & geloof",
+    "emoji": "⛪",
+    "level": "B1",
+    "description": "Neutraal en respectvol praten over geloof en levensovertuiging.",
+    "grammar": {
+      "title": "Werkwoord + vast voorzetsel: believe in, belong to",
+      "body": "Sommige werkwoorden horen bij één voorzetsel: to believe in (geloven in), to belong to (horen bij), to pray for (bidden voor), to depend on (afhangen van). In een vraag schuift het voorzetsel naar achteren: What do you believe in? Which church do they belong to?"
+    },
+    "words": [
+      "g1971",
+      "g1972",
+      "g1973",
+      "g1974",
+      "g1975",
+      "g1976",
+      "g1977",
+      "g1978"
+    ]
+  },
+  {
+    "id": 248,
+    "title": "Gelijkheid & diversiteit",
+    "emoji": "🌈",
+    "level": "B1",
+    "description": "Gelijke kansen, vooroordelen en verschillen tussen mensen bespreken.",
+    "grammar": {
+      "title": "Gelijkheid uitdrukken: as … as, the same … as",
+      "body": "Gelijk: Women should earn as much as men; She does the same job as her colleague. Ongelijk: not as … as (He is not as tall as his sister). Let op het bijwoord bij treat: to treat everyone equally, to treat someone fairly."
+    },
+    "words": [
+      "g1979",
+      "g1980",
+      "g1981",
+      "g1982",
+      "g1983",
+      "g1984",
+      "g1985",
+      "g1986"
+    ]
+  },
+  {
+    "id": 249,
+    "title": "Oorlog & vrede",
+    "emoji": "🕊️",
+    "level": "B1",
+    "description": "Zakelijk en neutraal: woorden uit het nieuws over conflicten en vrede.",
+    "grammar": {
+      "title": "So … that en such … that",
+      "body": "Met so + bijvoeglijk naamwoord + that geef je een gevolg aan: The talks were so long that everyone was exhausted. Vóór een zelfstandig naamwoord gebruik je such (a): It was such a long conflict that nobody remembered the cause."
+    },
+    "words": [
+      "g1987",
+      "g1988",
+      "g1989",
+      "g1990",
+      "g1991",
+      "g1992",
+      "g1993",
+      "g1994"
+    ]
+  },
+  {
+    "id": 250,
+    "title": "Toetsles B1 — Blok 13",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 13: politiek, recht en samenleving.",
+    "grammar": {
+      "title": "Samenvatting blok 13",
+      "body": "Lijdende vorm in het nieuws: It is said that…, The party is expected to win. Recht en plicht: be entitled to, be obliged to. Gewoonte en wennen: I used to…, I am used to + -ing. Vergelijken en gevolg: as … as, so … that, such a … that."
+    },
+    "words": [
+      "g1995",
+      "g1996",
+      "g1997",
+      "g1998",
+      "g1999",
+      "g2000",
+      "g2001",
+      "g2002"
+    ]
+  },
+  {
+    "id": 251,
+    "title": "Solliciteren — verdieping",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Een nette sollicitatiebrief schrijven, van aanhef tot afsluiting.",
+    "grammar": {
+      "title": "Formele briefconventies",
+      "body": "Ken je de naam niet, begin dan met Dear Sir or Madam en sluit af met Yours faithfully. Ken je de naam wel (Dear Mrs Jones), dan eindig je met Yours sincerely. De eerste zin zegt waarom je schrijft: I am writing to apply for the position of… Schrijf alles voluit: I am, niet I'm."
+    },
+    "words": [
+      "g2003",
+      "g2004",
+      "g2005",
+      "g2006",
+      "g2007",
+      "g2008",
+      "g2009",
+      "g2010"
+    ]
+  },
+  {
+    "id": 252,
+    "title": "Het sollicitatiegesprek",
+    "emoji": "🤝",
+    "level": "B1",
+    "description": "Jezelf goed presenteren in een sollicitatiegesprek.",
+    "grammar": {
+      "title": "Over jezelf praten: voorzetsel + -ing",
+      "body": "Na een voorzetsel staat de -ing-vorm: I am good at solving problems, I am interested in working abroad, I am used to working in a team. Ervaring tot nu: present perfect (I have worked in a shop for two years); afgesloten periode: past simple (I worked there in 2020)."
+    },
+    "words": [
+      "g2011",
+      "g2012",
+      "g2013",
+      "g2014",
+      "g2015",
+      "g2016",
+      "g2017",
+      "g2018"
+    ]
+  },
+  {
+    "id": 253,
+    "title": "Vergaderen — verdieping",
+    "emoji": "📊",
+    "level": "B1",
+    "description": "Een vergadering leiden en volgen: van agendapunt tot rondvraag.",
+    "grammar": {
+      "title": "Beleefd inbreken en doorgaan in een vergadering",
+      "body": "Val iemand beleefd in de rede met Sorry to interrupt, but… of Could I just add something? De voorzitter stuurt met Shall we move on to the next item? en Let's come back to that later. De rondvraag heet any other business, afgekort AOB."
+    },
+    "words": [
+      "g2019",
+      "g2020",
+      "g2021",
+      "g2022",
+      "g2023",
+      "g2024",
+      "g2025",
+      "g2026"
+    ]
+  },
+  {
+    "id": 254,
+    "title": "Presentaties geven",
+    "emoji": "📈",
+    "level": "B1",
+    "description": "Een duidelijke presentatie opbouwen en je publiek meenemen.",
+    "grammar": {
+      "title": "Een presentatie structureren: firstly, moving on, to sum up",
+      "body": "Vertel eerst wat je gaat doen: Today I'd like to talk about… Orden met firstly, secondly, finally. Ga naar een nieuw deel met Moving on to… of Let's turn to… Sluit af met To sum up, … en nodig uit tot vragen: Are there any questions?"
+    },
+    "words": [
+      "g2027",
+      "g2028",
+      "g2029",
+      "g2030",
+      "g2031",
+      "g2032",
+      "g2033",
+      "g2034"
+    ]
+  },
+  {
+    "id": 255,
+    "title": "E-mails & brieven",
+    "emoji": "✉️",
+    "level": "B1",
+    "description": "Zakelijke e-mails en brieven: onderwerp, bijlage en nette slotzinnen.",
+    "grammar": {
+      "title": "Een formele e-mail opbouwen",
+      "body": "Begin met de reden: I am writing to enquire about… of With reference to your email of 3 May, … Houd de kern kort, met één onderwerp per alinea. Sluit af met I look forward to hearing from you (let op: to + -ing) en Kind regards. Een bijlage kondig je aan met Please find attached…"
+    },
+    "words": [
+      "g2035",
+      "g2036",
+      "g2037",
+      "g2038",
+      "g2039",
+      "g2040",
+      "g2041",
+      "g2042"
+    ]
+  },
+  {
+    "id": 256,
+    "title": "Onderhandelen",
+    "emoji": "🤝",
+    "level": "B1",
+    "description": "Tot een goede afspraak komen: bieden, toegeven en voorwaarden stellen.",
+    "grammar": {
+      "title": "Voorwaarden stellen: provided that, unless, as long as",
+      "body": "Met provided that en as long as stel je een voorwaarde: We can lower the price provided that you order today; You can pay later as long as you sign now. Unless betekent tenzij: We cannot deliver unless you pay in advance. Na deze woorden volgt de tegenwoordige tijd, ook als je de toekomst bedoelt."
+    },
+    "words": [
+      "g2043",
+      "g2044",
+      "g2045",
+      "g2046",
+      "g2047",
+      "g2048",
+      "g2049",
+      "g2050"
+    ]
+  },
+  {
+    "id": 257,
+    "title": "Bedrijfscultuur",
+    "emoji": "🏢",
+    "level": "B1",
+    "description": "Hoe het eraan toegaat op een Brits kantoor: beleefd, indirect en met thee.",
+    "grammar": {
+      "title": "Britse bedrijfscultuur: beleefd en indirect",
+      "body": "Britten verzachten wat ze zeggen. Kritiek klinkt als I'm afraid there is a small problem, of That's quite a brave idea (= ik vind het riskant). Woorden als a bit, rather, perhaps en I was wondering if… maken een zin vriendelijker. Collega's spreken elkaar meestal bij de voornaam aan."
+    },
+    "words": [
+      "g2051",
+      "g2052",
+      "g2053",
+      "g2054",
+      "g2055",
+      "g2056",
+      "g2057",
+      "g2058"
+    ]
+  },
+  {
+    "id": 258,
+    "title": "Import & export",
+    "emoji": "🚢",
+    "level": "B1",
+    "description": "Goederen de grens over: woorden voor handel, douane en transport.",
+    "grammar": {
+      "title": "Altijd meervoud of juist ontelbaar",
+      "body": "Goods en customs (douane) zijn altijd meervoud: The goods are in the warehouse. Information, advice, equipment en furniture zijn ontelbaar: geen -s en geen a / an. Zeg dus some information of a piece of advice, nooit informations of an advice."
+    },
+    "words": [
+      "g2059",
+      "g2060",
+      "g2061",
+      "g2062",
+      "g2063",
+      "g2064",
+      "g2065",
+      "g2066"
+    ]
+  },
+  {
+    "id": 259,
+    "title": "Klantenservice",
+    "emoji": "📞",
+    "level": "B1",
+    "description": "Klanten netjes te woord staan, aan de balie en per e-mail.",
+    "grammar": {
+      "title": "Beleefde verzoeken: Would you mind…? I would be grateful if…",
+      "body": "Hoe indirecter, hoe beleefder. Could you send me the invoice? is neutraal. Would you mind waiting a moment? is beleefder: na mind volgt de -ing-vorm, en instemmen doe je met Not at all. Schriftelijk: I would be grateful if you could send me the details."
+    },
+    "words": [
+      "g2067",
+      "g2068",
+      "g2069",
+      "g2070",
+      "g2071",
+      "g2072",
+      "g2073",
+      "g2074"
+    ]
+  },
+  {
+    "id": 260,
+    "title": "Toetsles B1 — Blok 14",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 14: zakelijk Engels op kantoor en in de handel.",
+    "grammar": {
+      "title": "Samenvatting blok 14",
+      "body": "Brief: Dear Sir or Madam … Yours faithfully; Dear Mrs Jones … Yours sincerely. Presentatie: firstly, moving on, to sum up. Beleefd vragen: Would you mind + -ing, I would be grateful if you could… Onderhandelen: provided that, as long as, unless + tegenwoordige tijd."
+    },
+    "words": [
+      "g2075",
+      "g2076",
+      "g2077",
+      "g2078",
+      "g2079",
+      "g2080",
+      "g2081",
+      "g2082"
+    ]
+  },
+  {
+    "id": 261,
+    "title": "In het ziekenhuis",
+    "emoji": "🏥",
+    "level": "B1",
+    "description": "Onderzoek, opname en ontslag: begrijpen wat de arts of verpleegkundige vraagt.",
+    "grammar": {
+      "title": "Gebiedende wijs: instructies van de arts",
+      "body": "Een instructie is de kale stam van het werkwoord: Breathe in. Lie down. Keep still. Ontkennend met don't: Don't move. Artsen maken het vriendelijker met please, Could you…? of I'd like you to…: Could you roll up your sleeve, please?"
+    },
+    "words": [
+      "g2083",
+      "g2084",
+      "g2085",
+      "g2086",
+      "g2087",
+      "g2088",
+      "g2089",
+      "g2090"
+    ]
+  },
+  {
+    "id": 262,
+    "title": "De apotheek",
+    "emoji": "💊",
+    "level": "B1",
+    "description": "Medicijnen halen en begrijpen hoe je ze moet gebruiken.",
+    "grammar": {
+      "title": "Hoe vaak en wanneer: doseringen begrijpen",
+      "body": "Hoe vaak: once a day, twice a day, three times a day, every four hours. Wanneer: before meals, after meals, with food, at bedtime. Advies krijg je met should en shouldn't: You should finish the whole course; You shouldn't drive after taking this."
+    },
+    "words": [
+      "g2091",
+      "g2092",
+      "g2093",
+      "g2094",
+      "g2095",
+      "g2096",
+      "g2097",
+      "g2098"
+    ]
+  },
+  {
+    "id": 263,
+    "title": "Geestelijke gezondheid",
+    "emoji": "🧠",
+    "level": "B1",
+    "description": "Open en zonder schaamte praten over hoe het met je gaat.",
+    "grammar": {
+      "title": "Voorzichtig advies geven",
+      "body": "Bij gevoelige onderwerpen klinkt you must te hard. Zachter: Have you thought about talking to someone? It might help to take a break. You could try going for a walk. Why don't you ask for help? Na thought about en try volgt de -ing-vorm."
+    },
+    "words": [
+      "g2099",
+      "g2100",
+      "g2101",
+      "g2102",
+      "g2103",
+      "g2104",
+      "g2105",
+      "g2106"
+    ]
+  },
+  {
+    "id": 264,
+    "title": "Eerste hulp",
+    "emoji": "🚑",
+    "level": "B1",
+    "description": "Weten wat je zegt en doet als iemand gewond raakt.",
+    "grammar": {
+      "title": "Zero conditional: vaste instructies met if",
+      "body": "Voor regels die altijd gelden gebruik je if + tegenwoordige tijd, met daarna de gebiedende wijs of de tegenwoordige tijd: If someone faints, lay them on their back. If a wound bleeds, press on it with a clean cloth. In Groot-Brittannië bel je bij nood 999."
+    },
+    "words": [
+      "g2107",
+      "g2108",
+      "g2109",
+      "g2110",
+      "g2111",
+      "g2112",
+      "g2113",
+      "g2114"
+    ]
+  },
+  {
+    "id": 265,
+    "title": "Wetenschap — basis",
+    "emoji": "🔬",
+    "level": "B1",
+    "description": "Hoe onderzoekers werken: proeven doen, meten en bewijzen.",
+    "grammar": {
+      "title": "The more…, the more… — hoe meer, hoe meer",
+      "body": "Twee dingen die samen veranderen verbind je met the + vergrotende trap, twee keer: The more we test, the more we learn. The bigger the sample, the better the result. Het lidwoord the staat er beide keren; in korte zinnen mag het werkwoord weg: The sooner, the better."
+    },
+    "words": [
+      "g2115",
+      "g2116",
+      "g2117",
+      "g2118",
+      "g2119",
+      "g2120",
+      "g2121",
+      "g2122"
+    ]
+  },
+  {
+    "id": 266,
+    "title": "Biologie & geneeskunde",
+    "emoji": "🧬",
+    "level": "B1",
+    "description": "Van cel tot vaccin: de bouwstenen van het leven en de geneeskunde.",
+    "grammar": {
+      "title": "Meervouden uit het Latijn en Grieks",
+      "body": "Wetenschappelijke woorden houden vaak hun oude meervoud: one bacterium → two bacteria, analysis → analyses, crisis → crises, phenomenon → phenomena. Bacteria is dus meervoud: These bacteria are harmless. Virus en vaccine zijn regelmatig: viruses, vaccines."
+    },
+    "words": [
+      "g2123",
+      "g2124",
+      "g2125",
+      "g2126",
+      "g2127",
+      "g2128",
+      "g2129",
+      "g2130"
+    ]
+  },
+  {
+    "id": 267,
+    "title": "Wiskunde & natuurkunde",
+    "emoji": "🔢",
+    "level": "B1",
+    "description": "Rekenen in het Engels en de eerste begrippen uit de natuurkunde.",
+    "grammar": {
+      "title": "Sommen en getallen uitspreken",
+      "body": "Two plus two equals four; ten minus three is seven; three times four is twelve; ten divided by two is five. Een kommagetal spreek je uit met point: 0.5 = nought point five (het Engels schrijft een punt). 50% = fifty per cent, ½ = a half, ¼ = a quarter."
+    },
+    "words": [
+      "g2131",
+      "g2132",
+      "g2133",
+      "g2134",
+      "g2135",
+      "g2136",
+      "g2137",
+      "g2138"
+    ]
+  },
+  {
+    "id": 268,
+    "title": "Uitvindingen & ontdekkingen",
+    "emoji": "💡",
+    "level": "B1",
+    "description": "Slimme ideeën die de wereld veranderden, en de mensen erachter.",
+    "grammar": {
+      "title": "Waarvoor dient het? Used for + -ing, used to + werkwoord",
+      "body": "Het doel van een voorwerp beschrijf je met be used for + -ing of be used to + werkwoord: A telescope is used for looking at the stars; It is used to look at the stars. Verwar dit niet met I used to (vroeger deed ik) en I am used to (ik ben gewend aan)."
+    },
+    "words": [
+      "g2139",
+      "g2140",
+      "g2141",
+      "g2142",
+      "g2143",
+      "g2144",
+      "g2145",
+      "g2146"
+    ]
+  },
+  {
+    "id": 269,
+    "title": "Ruimtevaart & sterrenkunde",
+    "emoji": "🚀",
+    "level": "B1",
+    "description": "Van raket tot sterrenstelsel: praten over de ruimte.",
+    "grammar": {
+      "title": "The sun, the moon — maar Mars zonder lidwoord",
+      "body": "Dingen waar er maar één van is krijgen the: the sun, the moon, the Earth, the universe, the solar system. Namen van planeten niet: Mars, Venus, Jupiter. Space in de betekenis de ruimte staat ook zonder lidwoord: She spent six months in space."
+    },
+    "words": [
+      "g2147",
+      "g2148",
+      "g2149",
+      "g2150",
+      "g2151",
+      "g2152",
+      "g2153",
+      "g2154"
+    ]
+  },
+  {
+    "id": 270,
+    "title": "Toetsles B1 — Blok 15",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 15: gezondheid, onderzoek en wetenschap.",
+    "grammar": {
+      "title": "Samenvatting blok 15",
+      "body": "Instructies: Take a deep breath, Don't move. Vaste regels: If someone faints, lay them down. Voorzichtig advies: Have you thought about + -ing? Vergelijken: The more…, the more… Doel: used for + -ing. Let op meervouden als bacteria en phenomena, en op the sun tegenover Mars."
+    },
+    "words": [
+      "g2155",
+      "g2156",
+      "g2157",
+      "g2158",
+      "g2159",
+      "g2160",
+      "g2161",
+      "g2162"
+    ]
+  },
+  {
+    "id": 271,
+    "title": "De kapper & schoonheid",
+    "emoji": "💇",
+    "level": "B1",
+    "description": "Naar de kapper: zeggen hoe je het wilt hebben.",
+    "grammar": {
+      "title": "Have / get something done — iets laten doen",
+      "body": "Doe je iets niet zelf, gebruik dan have + voorwerp + voltooid deelwoord: I had my hair cut (ik heb mijn haar laten knippen), She is having her nails done. In spreektaal ook get: I must get my hair cut. Vergelijk: I cut my hair = ik heb het zelf geknipt."
+    },
+    "words": [
+      "g2163",
+      "g2164",
+      "g2165",
+      "g2166",
+      "g2167",
+      "g2168",
+      "g2169",
+      "g2170"
+    ]
+  },
+  {
+    "id": 272,
+    "title": "De auto & garage",
+    "emoji": "🚗",
+    "level": "B1",
+    "description": "Pech onderweg en de auto naar de garage brengen.",
+    "grammar": {
+      "title": "Need + -ing: iets moet gebeuren",
+      "body": "Als iets onderhoud nodig heeft, zeg je need + -ing: The brakes need checking, The car needs washing. Het betekent hetzelfde als need to be + voltooid deelwoord (The brakes need to be checked). Laat je het doen, dan zeg je: I'm having the tyres changed. Britse autowoorden: bonnet (motorkap), boot (kofferbak), petrol (benzine)."
+    },
+    "words": [
+      "g2171",
+      "g2172",
+      "g2173",
+      "g2174",
+      "g2175",
+      "g2176",
+      "g2177",
+      "g2178"
+    ]
+  },
+  {
+    "id": 273,
+    "title": "Post & pakketjes",
+    "emoji": "📮",
+    "level": "B1",
+    "description": "Brieven en pakjes versturen en volgen in Groot-Brittannië.",
+    "grammar": {
+      "title": "Twee voorwerpen: send someone something",
+      "body": "Werkwoorden als send, give, post en bring kunnen op twee manieren: I sent my aunt a parcel, of I sent a parcel to my aunt. Is het voorwerp een voornaamwoord (it, them), dan kan alleen de tweede: I sent it to her. In de lijdende vorm: She was sent a parcel."
+    },
+    "words": [
+      "g2179",
+      "g2180",
+      "g2181",
+      "g2182",
+      "g2183",
+      "g2184",
+      "g2185",
+      "g2186"
+    ]
+  },
+  {
+    "id": 274,
+    "title": "De bank & verzekeringen",
+    "emoji": "🏦",
+    "level": "B1",
+    "description": "Een verzekering afsluiten en schade melden.",
+    "grammar": {
+      "title": "In case — voor het geval dat",
+      "body": "In case gebruik je voor een voorzorg: Take out insurance in case something goes wrong (voor het geval dat). Erna volgt de tegenwoordige tijd, niet will. Vergelijk met if: I'll take an umbrella in case it rains (ik neem hem nu al mee) tegenover I'll take an umbrella if it rains (alleen als het regent)."
+    },
+    "words": [
+      "g2187",
+      "g2188",
+      "g2189",
+      "g2190",
+      "g2191",
+      "g2192",
+      "g2193",
+      "g2194"
+    ]
+  },
+  {
+    "id": 275,
+    "title": "Recepten & koken verdieping",
+    "emoji": "👨‍🍳",
+    "level": "B1",
+    "description": "Een Engels recept stap voor stap kunnen volgen.",
+    "grammar": {
+      "title": "Recepttaal: stappen in volgorde",
+      "body": "Recepten gebruiken de gebiedende wijs: Chop the onion, stir the sauce. De volgorde geef je aan met first, then, next en finally. Met until en once verbind je stappen: Simmer until the sauce is thick; Once the water boils, add the pasta. Na until en once staat de tegenwoordige tijd."
+    },
+    "words": [
+      "g2195",
+      "g2196",
+      "g2197",
+      "g2198",
+      "g2199",
+      "g2200",
+      "g2201",
+      "g2202"
+    ]
+  },
+  {
+    "id": 276,
+    "title": "Huishouden & schoonmaken",
+    "emoji": "🧹",
+    "level": "B1",
+    "description": "Wie doet wat in huis? Vegen, strijken en afwassen.",
+    "grammar": {
+      "title": "Make of do?",
+      "body": "Do gebruik je voor taken en werk: do the washing-up, do the ironing, do the hoovering, do the shopping. Make gebruik je als er iets ontstaat: make the bed, make a mess, make breakfast, make a list. Ezelsbruggetje: do = bezig zijn, make = iets maken."
+    },
+    "words": [
+      "g2203",
+      "g2204",
+      "g2205",
+      "g2206",
+      "g2207",
+      "g2208",
+      "g2209",
+      "g2210"
+    ]
+  },
+  {
+    "id": 277,
+    "title": "Doe-het-zelf & reparatie",
+    "emoji": "🔧",
+    "level": "B1",
+    "description": "Zelf klussen: gereedschap, lekkages en wanneer je toch de klusjesman belt.",
+    "grammar": {
+      "title": "Zeggen wat er mis is: won't en keeps + -ing",
+      "body": "Werkt iets niet, dan zeg je won't + werkwoord: The tap won't turn off, The door won't close. Gebeurt iets steeds opnieuw, dan gebruik je keep + -ing: The light keeps flickering, The tap keeps dripping. In het verleden: It wouldn't start, It kept making a noise."
+    },
+    "words": [
+      "g2211",
+      "g2212",
+      "g2213",
+      "g2214",
+      "g2215",
+      "g2216",
+      "g2217",
+      "g2218"
+    ]
+  },
+  {
+    "id": 278,
+    "title": "Tuinieren & buitenleven",
+    "emoji": "🌻",
+    "level": "B1",
+    "description": "Gras maaien, de heg knippen en genieten in de tuin.",
+    "grammar": {
+      "title": "Look, smell, feel, sound + bijvoeglijk naamwoord",
+      "body": "Na zintuigwerkwoorden staat een bijvoeglijk naamwoord, geen bijwoord: The roses smell lovely, The lawn looks tidy, That sounds great (niet: sounds greatly). Met like volgt een zelfstandig naamwoord: It smells like summer, It looks like rain."
+    },
+    "words": [
+      "g2219",
+      "g2220",
+      "g2221",
+      "g2222",
+      "g2223",
+      "g2224",
+      "g2225",
+      "g2226"
+    ]
+  },
+  {
+    "id": 279,
+    "title": "Feest & vieren",
+    "emoji": "🎉",
+    "level": "B1",
+    "description": "Een feest geven: uitnodigen, verkleden en kaarsjes uitblazen.",
+    "grammar": {
+      "title": "Uitnodigen, aannemen en afslaan",
+      "body": "Uitnodigen: Would you like to come to my party? How about coming round on Saturday? Aannemen: I'd love to! That sounds great. Beleefd afslaan: I'd love to, but I'm afraid I can't. Na how about volgt de -ing-vorm. Op een uitnodiging staat vaak RSVP: laat weten of je komt."
+    },
+    "words": [
+      "g2227",
+      "g2228",
+      "g2229",
+      "g2230",
+      "g2231",
+      "g2232",
+      "g2233",
+      "g2234"
+    ]
+  },
+  {
+    "id": 280,
+    "title": "Toetsles B1 — Blok 16",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 16: praktische zaken in en om het huis.",
+    "grammar": {
+      "title": "Samenvatting blok 16",
+      "body": "Iets laten doen: I had my hair cut, We are having the car repaired. Iets moet gebeuren: The brakes need checking. Voorzorg: Take a coat in case it gets cold. Make of do: make the bed, do the washing-up. Wat is er mis: The tap won't turn off, It keeps dripping."
+    },
+    "words": [
+      "g2235",
+      "g2236",
+      "g2237",
+      "g2238",
+      "g2239",
+      "g2240",
+      "g2241",
+      "g2242"
+    ]
+  },
+  {
+    "id": 281,
+    "title": "Uitdrukkingen — deel 1",
+    "emoji": "💬",
+    "level": "B1",
+    "description": "Uitdrukkingen met hoofd, hand en voet die je niet letterlijk moet nemen.",
+    "grammar": {
+      "title": "Idioom met lichaamsdelen",
+      "body": "Een idioom kun je niet woord voor woord vertalen: to pull someone's leg is niet aan iemands been trekken, maar iemand voor de gek houden. De vorm ligt vast; alleen het werkwoord en het bezittelijk voornaamwoord passen zich aan: He put his foot in it, I'm keeping my fingers crossed."
+    },
+    "words": [
+      "g2243",
+      "g2244",
+      "g2245",
+      "g2246",
+      "g2247",
+      "g2248",
+      "g2249",
+      "g2250"
+    ]
+  },
+  {
+    "id": 282,
+    "title": "Uitdrukkingen — deel 2",
+    "emoji": "💬",
+    "level": "B1",
+    "description": "Nog meer alledaagse uitdrukkingen die Britten graag gebruiken.",
+    "grammar": {
+      "title": "Dagelijkse uitdrukkingen gebruiken",
+      "body": "Deze uitdrukkingen hoor je vooral in gesprekken, niet in een formele brief. Het werkwoord vervoeg je gewoon: She was over the moon, He threw in the towel, You've hit the nail on the head. Vertaal ze nooit letterlijk: a piece of cake is in het Nederlands een eitje."
+    },
+    "words": [
+      "g2251",
+      "g2252",
+      "g2253",
+      "g2254",
+      "g2255",
+      "g2256",
+      "g2257",
+      "g2258"
+    ]
+  },
+  {
+    "id": 283,
+    "title": "Spreekwoorden",
+    "emoji": "📜",
+    "level": "B1",
+    "description": "Acht bekende Engelse spreekwoorden en hun Nederlandse tegenhanger.",
+    "grammar": {
+      "title": "Zo zit een spreekwoord in elkaar",
+      "body": "Spreekwoorden staan in de tegenwoordige tijd, omdat ze altijd gelden: Practice makes perfect. Vaak zit er een vergelijking in (better … than, louder than) of een gebiedende wijs (Don't judge…). Je verandert er niets aan; hoogstens zeg je alleen de eerste helft: Well, every cloud…"
+    },
+    "words": [
+      "g2259",
+      "g2260",
+      "g2261",
+      "g2262",
+      "g2263",
+      "g2264",
+      "g2265",
+      "g2266"
+    ]
+  },
+  {
+    "id": 284,
+    "title": "Vaste werkwoordcombinaties",
+    "emoji": "🔗",
+    "level": "B1",
+    "description": "Werkwoorden die met een klein woordje een heel nieuwe betekenis krijgen.",
+    "grammar": {
+      "title": "Phrasal verbs: scheidbaar of niet?",
+      "body": "Bij scheidbare phrasal verbs mag het voorwerp ertussen: turn down the offer of turn the offer down. Een voornaamwoord móét ertussen: turn it down, let him down (niet: turn down it). Onscheidbaar zijn onder andere come across en run out of: I came across it, nooit came it across."
+    },
+    "words": [
+      "g2267",
+      "g2268",
+      "g2269",
+      "g2270",
+      "g2271",
+      "g2272",
+      "g2273",
+      "g2274"
+    ]
+  },
+  {
+    "id": 285,
+    "title": "Formeel schrijven",
+    "emoji": "✍️",
+    "level": "B1",
+    "description": "Vaste formules voor officiële brieven en formulieren.",
+    "grammar": {
+      "title": "Formeel schrijven: zo klinkt het officieel",
+      "body": "In formele tekst schrijf je alles voluit (I am, do not) en kies je het deftigere woord: to inform in plaats van to tell, to receive in plaats van to get, to request in plaats van to ask for. Verzoeken zijn indirect: I would be grateful if you could confirm the date."
+    },
+    "words": [
+      "g2275",
+      "g2276",
+      "g2277",
+      "g2278",
+      "g2279",
+      "g2280",
+      "g2281",
+      "g2282"
+    ]
+  },
+  {
+    "id": 286,
+    "title": "Informeel taalgebruik",
+    "emoji": "😄",
+    "level": "B1",
+    "description": "Zo praten Britten onder elkaar: losse, alledaagse spreektaal.",
+    "grammar": {
+      "title": "Question tags: …, isn't it?",
+      "body": "Britten plakken graag een vraagje achter de zin: It's cold, isn't it? Bevestigende zin → ontkennende tag; ontkennende zin → bevestigende tag: You don't fancy a cuppa, do you? Gebruik hetzelfde hulpwerkwoord als in de zin; zonder hulpwerkwoord neem je do / does / did: You live here, don't you?"
+    },
+    "words": [
+      "g2283",
+      "g2284",
+      "g2285",
+      "g2286",
+      "g2287",
+      "g2288",
+      "g2289",
+      "g2290"
+    ]
+  },
+  {
+    "id": 287,
+    "title": "Telefoneren",
+    "emoji": "📱",
+    "level": "B1",
+    "description": "Bellen in het Engels: doorverbinden, terugbellen en ophangen.",
+    "grammar": {
+      "title": "Telefoneren: vaste zinnen",
+      "body": "Vragen naar iemand: Could I speak to Mrs Evans, please? Ben je het zelf, dan zeg je Speaking. Jezelf noemen: This is Anna (niet: I am Anna). Doorverbinden: I'll put you through. Niet bereikbaar: I'm afraid she is in a meeting. Would you like to leave a message?"
+    },
+    "words": [
+      "g2291",
+      "g2292",
+      "g2293",
+      "g2294",
+      "g2295",
+      "g2296",
+      "g2297",
+      "g2298"
+    ]
+  },
+  {
+    "id": 288,
+    "title": "Klachten & problemen",
+    "emoji": "😤",
+    "level": "B1",
+    "description": "Beleefd maar duidelijk zeggen dat iets niet goed is.",
+    "grammar": {
+      "title": "Beleefd klagen",
+      "body": "Begin zacht en word dan concreet: I'm afraid there is a problem with my order. I'm sorry to say that the heater is faulty. Vraag daarna om een oplossing: Could you replace it? I would like a refund. Blijf feitelijk en vermijd you (You made a mistake); zeg liever There seems to be a mistake."
+    },
+    "words": [
+      "g2299",
+      "g2300",
+      "g2301",
+      "g2302",
+      "g2303",
+      "g2304",
+      "g2305",
+      "g2306"
+    ]
+  },
+  {
+    "id": 289,
+    "title": "Complimenten & bedankjes",
+    "emoji": "🙏",
+    "level": "B1",
+    "description": "Iemand een compliment geven en hartelijk bedanken.",
+    "grammar": {
+      "title": "Complimenten geven en ontvangen",
+      "body": "Een compliment begint vaak met What a… of I love…: What a lovely garden! I love your new haircut. Britten wuiven het bescheiden weg, maar zeg zelf gewoon Thank you, that's very kind. Op een bedankje antwoord je met Don't mention it, My pleasure of You're welcome."
+    },
+    "words": [
+      "g2307",
+      "g2308",
+      "g2309",
+      "g2310",
+      "g2311",
+      "g2312",
+      "g2313",
+      "g2314"
+    ]
+  },
+  {
+    "id": 290,
+    "title": "Toetsles B1 — Blok 17",
+    "emoji": "📋",
+    "level": "B1",
+    "description": "Herhaling van blok 17: idioom, spreekwoorden en toon.",
+    "grammar": {
+      "title": "Samenvatting blok 17",
+      "body": "Idioom vertaal je nooit letterlijk: a piece of cake, to pull someone's leg. Phrasal verbs: turn it down, maar come across it. Question tags: It's late, isn't it? Aan de telefoon: Could I speak to…? I'll put you through. Beleefd klagen begint met I'm afraid…"
+    },
+    "words": [
+      "g2315",
+      "g2316",
+      "g2317",
+      "g2318",
+      "g2319",
+      "g2320",
+      "g2321",
+      "g2322"
+    ]
+  },
+  {
+    "id": 291,
+    "title": "Verleden tijden — herhaling",
+    "emoji": "⏳",
+    "level": "B1",
+    "description": "Alle verleden tijden op een rij, met de tijdwoorden die erbij horen.",
+    "grammar": {
+      "title": "Alle verleden tijden",
+      "body": "Past simple voor iets dat af is: I saw him yesterday. Past continuous voor de achtergrond: I was cooking when he rang. Present perfect voor ervaring of resultaat tot nu: I have seen that film, It has gradually improved. Past perfect voor wat daarvóór gebeurde: When we arrived, the film had already started. Let op: a while ago en the other day horen bij de past simple."
+    },
+    "words": [
+      "g2323",
+      "g2324",
+      "g2325",
+      "g2326",
+      "g2327",
+      "g2328",
+      "g2329",
+      "g2330"
+    ]
+  },
+  {
+    "id": 292,
+    "title": "Modale werkwoorden — herhaling",
+    "emoji": "🧠",
+    "level": "B1",
+    "description": "Moeten, mogen, kunnen en horen te: alle modale werkwoorden herhaald.",
+    "grammar": {
+      "title": "Modale werkwoorden: overzicht",
+      "body": "Verplichting: must, have to. Advies: should, ought to, had better. Toestemming: can, may, be allowed to. Niet nodig: needn't, don't have to. Waarschijnlijkheid: must (vast wel), might (misschien), can't (onmogelijk). Over het verleden: must have, should have + voltooid deelwoord: You should have told me."
+    },
+    "words": [
+      "g2331",
+      "g2332",
+      "g2333",
+      "g2334",
+      "g2335",
+      "g2336",
+      "g2337",
+      "g2338"
+    ]
+  },
+  {
+    "id": 293,
+    "title": "Would & wensen — herhaling",
+    "emoji": "💭",
+    "level": "B1",
+    "description": "Would voor beleefdheid, advies en wensen die (nog) niet waar zijn.",
+    "grammar": {
+      "title": "Would, wish en if only",
+      "body": "Would maakt een zin beleefd (Would you mind…?) of onwerkelijk (If I were you, I would wait). Een wens over nu krijgt de verleden tijd: I wish I had more time. Een wens over vroeger krijgt de past perfect: If only I had listened. Na I'd rather volgt de kale stam, na It's about time de verleden tijd."
+    },
+    "words": [
+      "g2339",
+      "g2340",
+      "g2341",
+      "g2342",
+      "g2343",
+      "g2344",
+      "g2345",
+      "g2346"
+    ]
+  },
+  {
+    "id": 294,
+    "title": "Voorwaardelijke zinnen — alle types",
+    "emoji": "🔀",
+    "level": "B1",
+    "description": "Van als het regent tot als ik het had geweten: alle if-zinnen.",
+    "grammar": {
+      "title": "Voorwaardelijke zinnen: alle types en gemengd",
+      "body": "Type 0 (altijd waar): If you heat ice, it melts. Type 1 (reëel): If it rains, we will stay in. Type 2 (onwerkelijk nu): If I had a car, I would drive. Type 3 (onwerkelijk verleden): If I had known, I would have come. Gemengd: If I had studied harder, I would have a better job now."
+    },
+    "words": [
+      "g2347",
+      "g2348",
+      "g2349",
+      "g2350",
+      "g2351",
+      "g2352",
+      "g2353",
+      "g2354"
+    ]
+  },
+  {
+    "id": 295,
+    "title": "Indirecte rede — verdieping",
+    "emoji": "🗣️",
+    "level": "B1",
+    "description": "Doorvertellen wat iemand vroeg, aanraadde of beloofde.",
+    "grammar": {
+      "title": "Indirecte rede: bevelen, verzoeken en vragen",
+      "body": "Een bevel, verzoek of advies geef je door met tell / ask / advise / instruct + persoon + to: Sit down → She told me to sit down; Don't run → He told us not to run. Ja/nee-vragen krijgen whether of if, zonder vraagvolgorde: She asked whether I was ready. Tijdwoorden schuiven mee: yesterday → the previous day, next week → the following week."
+    },
+    "words": [
+      "g2355",
+      "g2356",
+      "g2357",
+      "g2358",
+      "g2359",
+      "g2360",
+      "g2361",
+      "g2362"
+    ]
+  },
+  {
+    "id": 296,
+    "title": "Connectoren & tekststructuur",
+    "emoji": "📝",
+    "level": "B1",
+    "description": "Woorden die je tekst structuur geven: toevoegen, tegenstellen, afsluiten.",
+    "grammar": {
+      "title": "Linking words en tekststructuur",
+      "body": "Toevoegen: moreover, in addition. Tegenstelling: on the contrary, nevertheless. Gevolg: consequently, as a result. Verduidelijken: in other words. Afsluiten: on the whole, in short, last but not least. Moreover en consequently staan vaak aan het begin van de zin, met een komma erachter; elke alinea begint met zo een signaalwoord."
+    },
+    "words": [
+      "g2363",
+      "g2364",
+      "g2365",
+      "g2366",
+      "g2367",
+      "g2368",
+      "g2369",
+      "g2370"
+    ]
+  },
+  {
+    "id": 297,
+    "title": "Woordvorming & afleidingen",
+    "emoji": "🔤",
+    "level": "B1",
+    "description": "Met voor- en achtervoegsels maak je van één woord een hele familie.",
+    "grammar": {
+      "title": "Woordvorming: un-, re-, -ness, -ful, -less, -able",
+      "body": "Un- maakt het tegenovergestelde (undo, unlucky), re- betekent opnieuw (rewrite). Van een bijvoeglijk naamwoord maak je een zelfstandig naamwoord met -ness (kind → kindness, dark → darkness). -ful betekent vol van (painful), -less zonder (careless) en -able wat kan (washable, unforgettable)."
+    },
+    "words": [
+      "g2371",
+      "g2372",
+      "g2373",
+      "g2374",
+      "g2375",
+      "g2376",
+      "g2377",
+      "g2378"
+    ]
+  },
+  {
+    "id": 298,
+    "title": "Valse vrienden NL-EN",
+    "emoji": "⚠️",
+    "level": "B1",
+    "description": "Woorden die op Nederlands lijken maar iets anders betekenen.",
+    "grammar": {
+      "title": "Valse vrienden",
+      "body": "Actual betekent werkelijk (actueel = current), eventually is uiteindelijk (eventueel = possibly), sensible is verstandig (gevoelig = sensitive) en brave is moedig (braaf = well-behaved). To control is beheersen (controleren = to check). Een chef is een chef-kok (baas = boss), fabric is stof (fabriek = factory) en ordinary is gewoon (ordinair = vulgar)."
+    },
+    "words": [
+      "g2379",
+      "g2380",
+      "g2381",
+      "g2382",
+      "g2383",
+      "g2384",
+      "g2385",
+      "g2386"
+    ]
+  },
+  {
+    "id": 299,
+    "title": "Formeel register — verdieping",
+    "emoji": "👔",
+    "level": "B1",
+    "description": "Hetzelfde zeggen, maar dan deftig: formele tegenhangers van gewone woorden.",
+    "grammar": {
+      "title": "Formeel tegenover informeel",
+      "body": "Veel gewone woorden hebben een formele tegenhanger: help → assistance, buy → purchase, enough → sufficient, many → numerous, ask → enquire. Formeel: Should you have any questions, please contact us. Informeel: Any questions? Just give me a ring. Kies het register dat bij de lezer past."
+    },
+    "words": [
+      "g2387",
+      "g2388",
+      "g2389",
+      "g2390",
+      "g2391",
+      "g2392",
+      "g2393",
+      "g2394"
+    ]
+  },
+  {
+    "id": 300,
+    "title": "🎓 B1 volledig afgerond!",
+    "emoji": "🎓",
+    "level": "B1",
+    "description": "Gefeliciteerd: je hebt Engels B1 helemaal afgerond!",
+    "grammar": {
+      "title": "🎓 B1 — Congratulations!",
+      "body": "Gefeliciteerd! Je hebt 300 lessen afgerond en kent nu ruim 2400 Engelse woorden. Je kunt verhalen vertellen, je mening geven, een formele brief schrijven, telefoneren en het nieuws volgen. Dat is niveau B1: you can get by in almost any situation. Keep it up — op naar B2!"
+    },
+    "words": [
+      "g2395",
+      "g2396",
+      "g2397",
+      "g2398",
+      "g2399",
+      "g2400",
+      "g2401",
+      "g2402"
+    ]
   }
 ]

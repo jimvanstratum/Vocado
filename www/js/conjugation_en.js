@@ -21,7 +21,19 @@ const EnConj = (() => {
   };
 
   // Onpersoonlijk of geen gewoon werkwoord: niet als vervoegoefening
-  const EXCLUDE = new Set(['rain', 'snow', 'can', 'must', 'may', 'should', 'will']);
+  const EXCLUDE = new Set(['rain', 'snow', 'can', 'must', 'may', 'should', 'will',
+    // v1.66: gebeurt vanzelf of hoort bij een dier/plant ('I happen', 'I purr' zijn geen zinnige oefening)
+    'happen', 'occur', 'cost', 'bloom', 'wilt', 'bark', 'purr', 'date',
+    // geen werkwoord: 'to some extent', 'to whom it may concern'
+    'some', 'whom']);
+  // Uitdrukkingen waarbij het onderwerp een ding is ('the war broke out'): niet met I/you/we oefenen
+  const NO_PERSON = new Set(['to die out', 'to take place', 'to break out', 'to come true']);
+  // Toestand als geheel: geen present continuous ('is having a lot in common' is fout)
+  const STATIVE_PHRASE = /^to (have (a lot in common|green fingers)|look like|get on well with)$/;
+  // Toestandswerkwoorden: geen present continuous ('is knowing' is fout)
+  const STATIVE = new Set(['be', 'know', 'believe', 'belong', 'own', 'owe', 'seem', 'need', 'want', 'like', 'understand', 'misunderstand',
+    'mind', 'suppose', 'doubt', 'deserve', 'mean', 'agree', 'disagree', 'remember', 'forget', 'wish', 'trust', 'fear', 'matter',
+    'suit', 'fit', 'tend', 'reckon', 'assume', 'realise', 'recall', 'appear', 'dare', 'fancy', 'weigh', 'intend', 'regret']);
 
   const BE_PRES = ['am', 'are', 'is', 'are', 'are', 'are'];
   const BE_PAST = ['was', 'were', 'was', 'were', 'were', 'were'];
@@ -41,6 +53,10 @@ const EnConj = (() => {
     steal: ['stole'], stick: ['stuck'], swing: ['swung'], tear: ['tore'], lead: ['led'], lay: ['laid'], set: ['set'], quit: ['quit'],
     learn: ['learned', 'learnt'], dream: ['dreamed', 'dreamt'], smell: ['smelled', 'smelt'], spell: ['spelled', 'spelt'],
     burn: ['burned', 'burnt'], spill: ['spilled', 'spilt'], lean: ['leaned', 'leant'],
+    // v1.66 (A2/B1)
+    beat: ['beat'], bleed: ['bled'], deal: ['dealt'], dig: ['dug'], forbid: ['forbade'], forgive: ['forgave'], spread: ['spread'],
+    misunderstand: ['misunderstood'], overcome: ['overcame'], overtake: ['overtook'], rebuild: ['rebuilt'], rewrite: ['rewrote'],
+    undo: ['undid'], unwind: ['unwound'], withdraw: ['withdrew'],
   };
   // Voltooid deelwoord waar dat afwijkt van de verleden tijd (anders: zelfde vorm als de past simple)
   const IRREG_PP = {
@@ -49,13 +65,16 @@ const EnConj = (() => {
     choose: ['chosen'], drive: ['driven'], fly: ['flown'], forget: ['forgotten'], wear: ['worn'], fall: ['fallen'], grow: ['grown'], ride: ['ridden'],
     wake: ['woken'], draw: ['drawn'], throw: ['thrown'], hide: ['hidden'], ring: ['rung'], rise: ['risen'], become: ['become'], blow: ['blown'],
     bite: ['bitten'], freeze: ['frozen'], lie: ['lain'], shake: ['shaken'], steal: ['stolen'], tear: ['torn'], show: ['shown', 'showed'], get: ['got'],
+    beat: ['beaten'], forbid: ['forbidden'], forgive: ['forgiven'], overcome: ['overcome'], overtake: ['overtaken'], rewrite: ['rewritten'],
+    undo: ['undone'], withdraw: ['withdrawn'], prove: ['proved', 'proven'], mow: ['mown', 'mowed'],
   };
   const HAVE_PRES = ['have', 'have', 'has', 'have', 'have', 'have'];
 
   // Eindmedeklinker verdubbelen vóór -ing/-ed (Brits: ook travel → travelling)
   const DOUBLE = new Set(['run', 'sit', 'swim', 'stop', 'get', 'put', 'shop', 'cut', 'plan', 'begin', 'win', 'hit', 'let', 'chat', 'clap', 'drop',
     'hug', 'jog', 'nod', 'rub', 'skip', 'step', 'tap', 'travel', 'forget', 'prefer', 'shut', 'dig', 'beg', 'grab', 'hop', 'knit', 'wrap',
-    'slip', 'trip', 'spin', 'plug', 'stir', 'refer', 'set', 'quit', 'cancel', 'fit', 'pat', 'pet', 'rob', 'tip', 'zip', 'swap']);
+    'slip', 'trip', 'spin', 'plug', 'stir', 'refer', 'set', 'quit', 'cancel', 'fit', 'pat', 'pet', 'rob', 'tip', 'zip', 'swap',
+    'chop', 'crop', 'log', 'mop', 'nag', 'sum', 'occur', 'admit', 'forbid', 'regret', 'transfer', 'fulfil', 'quarrel', 'worship']);
 
   /** Splits 'to get up' → { verb: 'get', rest: ' up' }; null als het geen infinitief met 'to' is. */
   function split(it) {
@@ -66,7 +85,7 @@ const EnConj = (() => {
   function enIsConjugatable(it) {
     const s = split(it);
     // 'to brush your teeth': het bezittelijk voornaamwoord zou mee moeten veranderen (his/her), dus overslaan
-    return !!s && !EXCLUDE.has(s.verb) && !/ (your|my|one's)( |$)/.test(s.rest);
+    return !!s && !EXCLUDE.has(s.verb) && !NO_PERSON.has((it || '').trim().toLowerCase()) && !/ (your|my|one's)( |$)/.test(s.rest) && !(s.verb === 'be' && / born$/.test(s.rest));
   }
   function enCanUseTense(it, tense) { return enIsConjugatable(it) && (tense in EN_TENSE_LABELS); }
 
@@ -117,6 +136,7 @@ const EnConj = (() => {
     const opts = word.level === 'A2'
       ? [['presente', 0.3], ['continuous', 0.15], ['past', n >= 62 ? 0.3 : 0], ['futuro', n >= 64 ? 0.1 : 0], ['perfect', n >= 91 ? 0.15 : 0]]
       : [['presente', 0.2], ['continuous', 0.15], ['past', 0.3], ['futuro', 0.1], ['perfect', 0.25]];
+    if (STATIVE.has(split(word.it)?.verb) || STATIVE_PHRASE.test((word.it || '').trim().toLowerCase())) opts[1][1] = 0;
     const total = opts.reduce((sum, [, w]) => sum + w, 0);
     let acc = 0;
     for (const [t, w] of opts) { acc += w / total; if (r < acc) return t; }

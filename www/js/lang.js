@@ -19,7 +19,7 @@ export const LANGS = {
   // v1.64: Engels (Brits). Zelfstandige naamwoorden staan zonder lidwoord in de lijst, werkwoorden met 'to';
   // articleRe haalt 'the/a/an/to' weg zodat een antwoord met of zonder die woorden goed telt.
   en: {
-    code: 'en', name: 'Engels', adj: 'Engelse', flag: '🇬🇧', tts: 'en-GB', levels: 'A1',
+    code: 'en', name: 'Engels', adj: 'Engelse', flag: '🇬🇧', tts: 'en-GB', levels: 'A1 · A2 · B1',
     articleRe: /^(the |a |an |to )/i,
     articleHint: 'Werkwoorden staan er met "to" voor: to eat',
     keys: { progress: 'vocado_en_progress_v1', srs: 'vocado_en_srs_v1', placement: 'placementDone_en' },

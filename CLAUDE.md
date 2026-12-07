@@ -37,7 +37,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 | `www/js/exercises.js` | Alle oefentypes (rendering + interactie) |
 | `www/data/it/curriculum.json` | Array van les-objecten (Italiaans) |
 | `www/data/es/…` | Spaanse data, compleet: A1 (les 1–60, 482 woorden), A2 (les 61–120, 480), B1 (les 121–300, 1440), totaal 300 lessen / 2402 woorden, IDs `e001`–`e2402`, 30 leesteksten — gegenereerd door `scripts/generate_es_a1.py`, `generate_es_a2.py`, `generate_es_b1.py` (121–180), `generate_es_b1_blok2.py` (181–240), `generate_es_b1_blok3.py` (241–300) en `build_readings_es.py`. Elk script vervangt alleen zijn eigen lesbereik |
-| `www/data/en/…` | Engelse data (Brits): A1, les 1–60, 482 woorden, IDs `g001`–`g482`, 6 leesteksten (`generate_en_a1.py`, `build_readings_en.py`). **A2 en B1 zijn in de maak** (v1.65, nog niet in de data): `generate_en_a2.py`, `generate_en_b1_1.py` (klaar, gecontroleerd), `generate_en_b1_2.py`, `generate_en_b1_3.py` + `readings_en_<blok>.py`. Die blokken delen `scripts/en_common.py` (controles + schrijven) en krijgen **stabiele ID's op basis van les en positie** (`g` + 482 + (les−61)×8 + positie). Controleren zonder schrijven: `--check`. Samenvoegen in lesvolgorde; overlap tussen blokken eerst oplossen (latere blok wijkt). Daarna `levels` in lang.js op `A1 · A2 · B1` |
+| `www/data/en/…` | Engelse data (Brits), compleet sinds v1.66: A1 (les 1–60, 482 woorden), A2 (61–120, 480), B1 (121–300, 1440), totaal 300 lessen / 2402 woorden, IDs `g001`–`g2402`, 30 leesteksten. A1: `generate_en_a1.py`; daarna `generate_en_a2.py`, `generate_en_b1_1.py` (121–180), `generate_en_b1_2.py` (181–240), `generate_en_b1_3.py` (241–300) + `readings_en_<blok>.py`, samengevoegd door `build_readings_en.py`. De blokken na A1 delen `scripts/en_common.py` (controles + schrijven) en hebben **stabiele ID's op basis van les en positie** (`g` + 482 + (les−61)×8 + positie): vervang een woord alleen op dezelfde plek. Elk script controleert tegen alle andere blokken (zelfde woord, stam of voorbeeldzin); `--check` schrijft niets. Na regenereren: `build_readings_en.py` en `add_emoji.py` draaien |
 | `scripts/generate_audio.py` | Neemt de studiostemmen op (woorden + voorbeeldzinnen als mp3, vrouw en man) met Google Cloud Text-to-Speech; sleutel uit `GOOGLE_TTS_KEY`, zonder `--yes` alleen een telling. Uitvoer: `www/audio/<taal>/<f|m>/<hash>.mp3` + `index.json`. Nog niet gedraaid: er zijn nog geen opnames |
 | `www/data/it/vocabulary.json` | Array van woord-objecten (Italiaans) |
 | `www/data/changelog.json` | Gebruikersgerichte wijzigingen per versie, nieuwste eerst; `build.py` faalt als de bovenste versie niet gelijk is aan de versiestring |
@@ -58,7 +58,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.65**, cache buster **?v=59**
+- Huidige versie: **v1.66**, cache buster **?v=60**
 
 ### Build & deploy
 
@@ -134,7 +134,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.65)
+## Huidige staat (v1.66)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -221,7 +221,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
   - **Afsluitscène**: `sceneHTML(accuracy)` + `playScene()` op de afsluitschermen van les, herhaling en toetsles (10 feestscènes vanaf 70%, 4 aanmoedigende daaronder)
   - **Homescherm**: `renderBuddy()` vult `#home-buddy` — mascotte met dagelijks wisselend uiterlijk en een begroeting op basis van reeks, herhaling en volgende les; aantikken = willekeurig kunstje met een weetje
   - **Voortgangsbalk**: `setRunner(pct)` zet een kleine mascotte op de balk van de les
-  - **Plaatjes bij woorden**: `wordEmoji(word)` toont `word.emoji` op de flashcard (Nederlandse kant) en bij de typ-oefening; niet bij meerkeuze, want daar verraadt het plaatje het antwoord. Engels: 294 van 482 woorden (in de generator). Italiaans (252) en Spaans (225) krijgen ze van `scripts/add_emoji.py`, dat de Engelse plaatjes overneemt waar de Nederlandse vertaling overeenkomt. **Na het regenereren van een Spaanse of Italiaanse woordenlijst `add_emoji.py` opnieuw draaien**, anders zijn de plaatjes weg
+  - **Plaatjes bij woorden**: `wordEmoji(word)` toont `word.emoji` op de flashcard (Nederlandse kant) en bij de typ-oefening; niet bij meerkeuze, want daar verraadt het plaatje het antwoord. Engels: ± een derde van de woorden (in de generators). Italiaans (518) en Spaans (530) krijgen ze van `scripts/add_emoji.py`, dat de Engelse plaatjes overneemt waar de Nederlandse vertaling overeenkomt. **Na het regenereren van een Spaanse of Italiaanse woordenlijst `add_emoji.py` opnieuw draaien**, anders zijn de plaatjes weg
   - `prefers-reduced-motion`: animaties en deeltjes uit, plaatjes blijven
   - **Nieuwe beweging of accessoire toevoegen**: vorm/keyframes toevoegen én opnemen in de lijsten in mascot.js (`REACT_OK`, `SCENES_GOOD`, `DAILY_LOOKS`, …). Bewegende SVG-delen altijd via `piv()` (draaipunt-groep) en alleen `transform` animeren
 - **Dark mode**: handmatig (donker/licht/auto) + systeem-voorkeur (`prefers-color-scheme`)
@@ -275,6 +275,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.66 | Engels compleet t/m B1: A2 (les 61–120) en B1 (121–300), 1920 nieuwe woorden, 24 leesteksten; Engelse motor: 25 extra onregelmatige werkwoorden, toestandswerkwoorden zonder present continuous (`STATIVE`), uitdrukkingen met een ding als onderwerp uitgesloten (`NO_PERSON`); meer plaatjes bij Italiaans (518) en Spaans (530) via `add_emoji.py`; alle modules een hoger `?v=` |
 | v1.65 | Minder herhaling in de les (`pickSpread`, `spaceOut`); naam van de gebruiker; mascotte × 3 (50 bewegingen, 18 gezichten, 24 accessoires, teksten met naam); geluidseffecten en trillingen (`fx.js`); stemkeuze man/vrouw + keuzelijst, toestelvoorkeur hersteld, snelheid × 0.9; voorbereiding studiostem (`generate_audio.py`, nog geen opnames) |
 | v1.64 | Engels toegevoegd (A1: 60 lessen, 482 woorden, 6 leesteksten, eigen vervoegingsmotor, emoji per woord) + speelse modus met de avocado als mascotte (mascot.js: reacties, combo's, afsluitscènes, maatje op home, lopertje; instelling om uit te zetten). Plaatjes ook bij 252 Italiaanse en 225 Spaanse woorden (`add_emoji.py`). **vocado.html gerepareerd**: de bundel gaf sinds v1.48 een SyntaxError (dubbele namen Spaanse/Italiaanse motor + loadData-vervanging brak op `${code}`); build.py controleert nu botsende namen en de syntax van de bundel |
 | v1.63 | Fout zoeken: audio werkte nooit (`errorSentence` was niet gedefinieerd), NL-vertaling als hint, luidsprekerknop gestyled; zinsdictee: Controleer-knop had klasse zonder CSS; iOS-stemkeuze slaat nieuwigheidsstemmen over |
@@ -368,7 +369,6 @@ Tot B2 = circa **600–800 uur** totale studie.
 | Prioriteit | Sprint | Toelichting |
 |---|---|---|
 | Hoog | **Italiaanse vervoegingsmotor gelijktrekken** | Condizionale en congiuntivo presente ontbreken in de Italiaanse motor, terwijl de B1-lessen ze al behandelen en de Spaanse motor ze wel heeft. Klein werk met directe winst voor bestaande lessen |
-| Hoog | **Engels A2 en B1 afmaken** | Zie `www/data/en/…` hierboven: B1 blok 1 is klaar, A2 en blok 2/3 deels geschreven. Motor (present perfect, `enPickTense` per les) staat al klaar |
 | Hoog | **Studiostemmen opnemen** | Alles staat klaar (v1.65): `scripts/generate_audio.py` + afspelen in audio.js. Nodig: een Google Cloud-project met Text-to-Speech en een API-sleutel in `GOOGLE_TTS_KEY` (keuze en account van Jim). Omvang: ± 29.000 fragmenten, ± 570.000 tekens voor twee stemmen in drie talen, naar schatting 200 MB — overweeg een aparte repository voor `audio/` als de deploy daardoor te traag wordt |
 | Middel | **Speelse modus uitbreiden** | Meer plaatjes bij Italiaanse en Spaanse woorden (nu ± 10%, vooral A1); stickerboek/verzamelbare outfits; geluidjes; mascotte in de plaatsingstoets |
 | Middel | **Frans** | Staat als 'binnenkort' in het taalkeuzescherm. Architectuur is klaar; nodig: `www/data/fr/`, LANGS-entry in lang.js, eigen vervoegingsmotor, A1 = 60 lessen / 480 woorden (zelfde generator-aanpak als Spaans) |

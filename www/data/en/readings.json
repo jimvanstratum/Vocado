@@ -232,5 +232,941 @@
         "answer": 0
       }
     ]
+  },
+  {
+    "id": "r70",
+    "milestone": 70,
+    "level": "A2",
+    "title": "A journey to remember",
+    "text": "Last summer we travelled abroad for the first time. Two years ago we went to Wales, but this journey was different: we took the train to Scotland.\nI packed my rucksack the night before. Unfortunately, there was a delay of two hours. While we were waiting, a friendly tourist told us a strange but true story about a ghost in a castle. My brother didn't believe it. \"In my opinion, ghosts are not real,\" he said. I disagreed!\nAlthough the journey was long, I enjoyed it. The mountains were amazing, and the people were kind and polite. Dad was busy with his diary, so he didn't see much. Next year we will probably go again. I think it was the best holiday ever!",
+    "questions": [
+      {
+        "q": "Waarom duurde de reis langer dan gepland?",
+        "options": [
+          "De trein was vol",
+          "Er was twee uur vertraging",
+          "Ze waren hun rugzak vergeten",
+          "Ze moesten bij de grens wachten"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wie vertelde het verhaal over een spook?",
+        "options": [
+          "De broer",
+          "Papa",
+          "De conducteur",
+          "Een vriendelijke toerist"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat vond de verteller van de bergen?",
+        "options": [
+          "Geweldig",
+          "Saai",
+          "Te koud",
+          "Gevaarlijk"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r80",
+    "milestone": 80,
+    "level": "A2",
+    "title": "The school concert",
+    "text": "Our school has a band. I play the drums, my friend Aisha plays the violin and our neighbour Sam sings. He has a wonderful voice.\nLast Friday we played on a real stage for the first time. Before the concert I felt strange and had no energy. \"You should relax,\" said our music teacher. \"Breathe slowly. Nature can wait, the grass will still grow tomorrow!\" Everyone laughed, and the stress was gone.\nThe music was loud and the fans started to clap. After the last song, the head teacher gave us a prize: a painting by a local artist. Then there was a picnic with sweet cakes and a cup of tea for everyone. It was a lovely evening, wasn't it? I love playing in a band. Friendship and music: that is life!",
+    "questions": [
+      {
+        "q": "Welk instrument bespeelt de verteller?",
+        "options": [
+          "Viool",
+          "Gitaar",
+          "Drums",
+          "Piano"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Welk advies gaf de muziekleraar voor het concert?",
+        "options": [
+          "Ontspannen en langzaam ademen",
+          "Harder spelen",
+          "Meer water drinken",
+          "Naar huis gaan"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat kreeg de band als prijs?",
+        "options": [
+          "Een nieuwe viool",
+          "Een picknickmand",
+          "Zakgeld",
+          "Een schilderij van een kunstenaar uit de buurt"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "r90",
+    "milestone": 90,
+    "level": "A2",
+    "title": "The robot club",
+    "text": "Maya is a student at a school in Bristol. Her favourite subject is science. She used to watch television every evening, but now she spends her time at the robot club. Every member of the club has to follow one rule: you mustn't throw away old machines. \"If we protect the earth, the world will be a better place,\" says Maya.\nLast month the club built a robot from plastic bottles and an old radio. It can count to a hundred and it keeps the classroom clean! Maya couldn't believe it when the local newspaper wrote about them. Everyone in her community was proud.\nMaya's dream is to study at university and invent a rocket that flies to the moon. \"I hope to become a scientist when I grow up,\" she says. Well done, Maya!",
+    "questions": [
+      {
+        "q": "Wat deed Maya vroeger elke avond?",
+        "options": [
+          "Naar de radio luisteren",
+          "Televisie kijken",
+          "Huiswerk maken",
+          "Naar de robotclub gaan"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat is de regel van de club?",
+        "options": [
+          "Je moet elke week komen",
+          "Je mag niet te laat zijn",
+          "Je mag oude apparaten niet weggooien",
+          "Je moet zelf plastic meenemen"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Waar droomt Maya van?",
+        "options": [
+          "Een raket uitvinden die naar de maan vliegt",
+          "Bij de krant werken",
+          "Een eigen school beginnen",
+          "Lerares worden"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r100",
+    "milestone": 100,
+    "level": "A2",
+    "title": "A surprise for Grandma",
+    "text": "\"Have you ever organised a party?\" my sister asked. \"No, never,\" I said. \"But let's try!\" Grandma has lived in her flat on the second floor for thirty years, and tomorrow she is moving to a small house with a garden.\nWe have already written a shopping list and we have just bought fresh strawberries at the market. I haven't found the recipe for her favourite cake yet, but Mum has promised to help. First, we cut the fruit. Then we mix the ingredients and put the cake in the oven.\nWe are inviting every guest for four o'clock, and Dad is taking Grandma to the cinema first, so she won't see anything. I look forward to her face when she opens the door. \"Sounds good!\" says my sister. \"You are making great progress as a cook!\"",
+    "questions": [
+      {
+        "q": "Waarom organiseren de kinderen een feest?",
+        "options": [
+          "Oma is jarig",
+          "Oma komt terug van vakantie",
+          "Het is kerst",
+          "Oma gaat verhuizen"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat hebben ze net op de markt gekocht?",
+        "options": [
+          "Een taart",
+          "Verse aardbeien",
+          "Bloemen",
+          "Eieren en melk"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Waar is oma terwijl de kinderen alles klaarmaken?",
+        "options": [
+          "In de bioscoop met papa",
+          "In haar nieuwe tuin",
+          "Op de markt",
+          "Bij de buren"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r110",
+    "milestone": 110,
+    "level": "A2",
+    "title": "A weekend in the Lake District",
+    "text": "Dear Tom,\nWe are at a campsite in the Lake District. The journey was terrible: there was an accident on the motorway and we were in a traffic jam for two hours. Dad was upset, but it was not his fault.\nOn Saturday we wanted to hike and climb a hill, but I made a mistake: I forgot my boots! Our guide, a tall man with a grey beard, lent me a pair. They were too tight, but I didn't complain. We usually have a snack at eleven, so we stopped for a sausage and a piece of pie. Delicious!\nTomorrow we are planning to hire bikes and cycle along the lake. Don't worry, I will wear a helmet. I wish you could be here. What a pity you had to stay at home!\nSee you soon,\nEmma",
+    "questions": [
+      {
+        "q": "Waarom stond de familie in de file?",
+        "options": [
+          "Er werd aan de weg gewerkt",
+          "Het sneeuwde",
+          "Er was een ongeluk op de snelweg",
+          "De auto was kapot"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat was Emma vergeten?",
+        "options": [
+          "Haar wandelschoenen",
+          "Haar helm",
+          "Haar tussendoortje",
+          "Haar fiets"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat gaan ze morgen doen?",
+        "options": [
+          "Een berg beklimmen",
+          "Naar huis rijden",
+          "Zwemmen in het meer",
+          "Fietsen huren en langs het meer fietsen"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "r120",
+    "milestone": 120,
+    "level": "A2",
+    "title": "Bonfire Night",
+    "text": "It is the fifth of November: Bonfire Night! According to the forecast, it might rain tonight, but nobody in our street wants to stay at home. Watching the fireworks together is a very old British tradition.\nMy uncle Ben, who has worked as an engineer for twenty years, has built a big fire in the valley behind the primary school. Mum has made pancakes and hot chocolate. It is freezing, so I am wearing my new trainers and two jumpers.\nA journalist from the local magazine is here too. She wants to write an article about our village. \"Can you spell your name for me?\" she asks. I answer in my best English, and she says my pronunciation is brilliant!\nThen the sky is full of colour. No thunder, no lightning: only fireworks. I will never forget this night.",
+    "questions": [
+      {
+        "q": "Wat zegt de weersverwachting?",
+        "options": [
+          "Het wordt een warme avond",
+          "Het gaat misschien regenen",
+          "Er komt onweer",
+          "Het gaat sneeuwen"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat doet oom Ben voor werk?",
+        "options": [
+          "Hij is journalist",
+          "Hij is leraar",
+          "Hij is ingenieur",
+          "Hij is dierenarts"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Waarom is de journalist in het dorp?",
+        "options": [
+          "Ze wil een artikel over het dorp schrijven",
+          "Ze woont er",
+          "Ze komt het vuurwerk aansteken",
+          "Ze geeft Engelse les"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r130",
+    "milestone": 130,
+    "level": "B1",
+    "title": "The old sweet shop",
+    "text": "When my grandfather was a boy, he used to live in a small town in Yorkshire. There was a factory at the end of his street, and the noise would wake him up every morning. Every Saturday he got his pocket money. Then he would walk to the sweet shop with a classmate and spend it all on sweets.\n\nOne afternoon, Grandad was sitting in the playground when he suddenly heard thunder. A thunderstorm had started over the hills. The lightning was so bright that he was frightened, and it was such heavy rain that the street looked like a river. He ran to the sweet shop. Luckily, the owner had not closed yet. She gave him a cup of tea, and they waited together. Eventually the storm passed, and Grandad walked home. His mother was so relieved to see him!\n\nThe sweet shop disappeared many years ago, but Grandad still has a clear memory of that day. \"It was the best cup of tea of my childhood,\" he says.",
+    "questions": [
+      {
+        "q": "Wat deed opa vroeger elke zaterdag met zijn zakgeld?",
+        "options": [
+          "Hij spaarde het voor een fiets",
+          "Hij kocht er snoep van",
+          "Hij gaf het aan zijn moeder",
+          "Hij kocht er thee van"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Waarom rende opa naar de snoepwinkel?",
+        "options": [
+          "Hij was zijn zakgeld vergeten",
+          "Zijn klasgenoot wachtte daar op hem",
+          "De fabriek maakte te veel lawaai",
+          "Er was een onweersbui losgebarsten"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Hoe voelde zijn moeder zich toen hij thuiskwam?",
+        "options": [
+          "Opgelucht",
+          "Geïrriteerd",
+          "Teleurgesteld",
+          "In de war"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r140",
+    "milestone": 140,
+    "level": "B1",
+    "title": "A letter to Aunt Helen",
+    "text": "Dear Aunt Helen,\n\nThank you for your letter. Mum and Dad are planning our summer journey, but we can't agree on the destination! Dad would love to explore Cornwall. He has found two places: a guesthouse near the beach and a campsite on a farm. Both of them look cosy, but neither has a swimming pool. Mum would rather stay in a youth hostel in the Lake District, because it is cheaper and more spacious.\n\nIf I could choose, I would go to Scotland. I wish we had a car that never got stuck in a traffic jam! Dad says the motorway is always busy in August, so we would have to set off very early.\n\nWhat would you do if you were me? Could you give me some advice? And would you mind sending me your map of Cornwall? If I were Dad, I would book in advance, because the best rooms will not be available for long.\n\nLove,\nSophie",
+    "questions": [
+      {
+        "q": "Wat hebben het pension en de camping met elkaar gemeen?",
+        "options": [
+          "Ze liggen allebei aan het strand",
+          "Ze zijn allebei te duur",
+          "Geen van beide heeft een zwembad",
+          "Ze liggen allebei in Schotland"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Waarom wil mama liever naar de jeugdherberg?",
+        "options": [
+          "Die is goedkoper en ruimer",
+          "Die ligt dichter bij zee",
+          "Die heeft een zwembad",
+          "Daar is het minder druk op de weg"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat vraagt Sophie aan haar tante?",
+        "options": [
+          "Om mee te gaan op reis",
+          "Om een kamer voor hen te boeken",
+          "Om haar auto te mogen lenen",
+          "Om advies en om haar kaart van Cornwall"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "r150",
+    "milestone": 150,
+    "level": "B1",
+    "title": "The new job",
+    "text": "Priya has just started her first job. She works in the office of a small company in Bristol that makes maps. Her department has six employees, and the staff are friendly. \"You must be the new translator,\" said a woman on Monday morning. \"I'm Karen, the accountant. Whatever you need, just ask.\"\n\nPriya is good at working with languages, but she was anxious about her workload. To be honest, the first week was hard. The printer broke down, so the company had it repaired, and there was a deadline for a long report on Friday. However, Karen helped her whenever she had a question. \"It's a lot of work, isn't it?\" Karen said. \"On the other hand, you're learning fast.\"\n\nNow Priya enjoys going to work. Her employer lets her start early so that she can leave at four. She is grateful for Karen's patience, and her self-confidence is growing. \"It might be the best job in Bristol,\" she tells her parents.",
+    "questions": [
+      {
+        "q": "Wat is het beroep van Karen?",
+        "options": [
+          "Vertaler",
+          "Boekhouder",
+          "Loodgieter",
+          "Kaartenmaker"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat gebeurde er met de printer?",
+        "options": [
+          "Priya repareerde hem zelf",
+          "Hij werd weggegooid",
+          "Het bedrijf liet hem repareren",
+          "Karen kocht een nieuwe"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Waarom mag Priya vroeg beginnen?",
+        "options": [
+          "Zodat ze om vier uur weg kan",
+          "Omdat het rapport af moet",
+          "Omdat Karen dan ook begint",
+          "Zodat ze kan overwerken"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r160",
+    "milestone": 160,
+    "level": "B1",
+    "title": "Clean-up day in the park",
+    "text": "Last Saturday a clean-up day was organised in Greenfield Park, which is next to our school. The idea came from Mr Evans, who teaches sport. \"Too much litter is thrown away here,\" he explained. \"It is harmful to the birds, and it must be put in the bin.\"\n\nFifty people came. Each team was given gloves and bags, and the rubbish that we picked up was taken away by a lorry. Plastic bottles, which can be recycled, were put in separate bags. My friend Ben, whose dad is our GP, hurt himself: he twisted his ankle on a wet path. He was examined immediately and was told to rest. Luckily, his ankle was not swollen the next day.\n\nAfterwards there was a football tournament. Our team managed to score twice, but we couldn't beat the teachers! Everyone was given a slice of pizza and some fruit. The more people help, the cleaner our park will be. Next year we hope to compete again, and to win.",
+    "questions": [
+      {
+        "q": "Wie kwam op het idee voor de opruimdag?",
+        "options": [
+          "Meneer Evans, de sportleraar",
+          "De vader van Ben",
+          "De leerlingen zelf",
+          "De chauffeur van de vrachtwagen"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat overkwam Ben?",
+        "options": [
+          "Hij sneed in zijn duim",
+          "Hij werd duizelig",
+          "Hij raakte zijn handschoenen kwijt",
+          "Hij verzwikte zijn enkel"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Hoe liep het voetbaltoernooi af voor het team van de verteller?",
+        "options": [
+          "Ze wonnen het toernooi",
+          "Ze scoorden twee keer, maar verloren van de leraren",
+          "Ze scoorden niet",
+          "Het toernooi werd afgelast"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "r170",
+    "milestone": 170,
+    "level": "B1",
+    "title": "The wrong password",
+    "text": "Jack has been reading the same series of novels for ages. Although he has a lot of homework, he reads a chapter every night. Lately he has also been writing a blog about books, and so far he has forty followers.\n\nYesterday something strange happened. As soon as Jack got home, he tried to log in, but his password did not work. He asked his sister Ella whether she had used his laptop. She replied that she had not touched it. Then she asked him if he had changed his password. Jack had no idea. Due to a problem with the battery, the laptop had crashed twice that week.\n\nIn the end Mum found out the reason: Jack had typed his password with the wrong keyboard language! She told him to write it down and not to share it with anyone. Despite the trouble, Jack finished his blog that evening. According to the first comment, the author of the series had read it herself!",
+    "questions": [
+      {
+        "q": "Waarover schrijft Jack zijn blog?",
+        "options": [
+          "Over computers",
+          "Over zijn huiswerk",
+          "Over boeken",
+          "Over zijn zus"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat antwoordde Ella op de vraag van Jack?",
+        "options": [
+          "Dat ze zijn laptop niet had aangeraakt",
+          "Dat ze zijn wachtwoord had veranderd",
+          "Dat de batterij leeg was",
+          "Dat mama de laptop had gebruikt"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Waardoor kon Jack niet inloggen?",
+        "options": [
+          "De laptop was kapot",
+          "Hij typte met de verkeerde toetsenbordtaal",
+          "Hij was zijn wachtwoord vergeten",
+          "Iemand had zijn blog verwijderd"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "r180",
+    "milestone": 180,
+    "level": "B1",
+    "title": "A year in Edinburgh",
+    "text": "Lotte is a Dutch student who has been living in Edinburgh, the capital of Scotland, for nearly a year. At first, many things seemed strange. The city is not as flat as her home town, and the weather is by far the wettest she has ever known. In January it was absolutely freezing!\n\nNow she is used to British etiquette. She waits in the queue at the bus stop, she makes small talk about the weather, and she says \"cheers\" to the bus driver. She has also got used to the food. Her favourite meal is a Sunday roast with gravy, and she thinks scones are even tastier than Dutch biscuits.\n\nLotte's target is to improve her English step by step. \"Unless I practise every day, I won't make progress,\" she says. If she had more time, she would explore the islands in the far north. Next month she intends to visit a rural region near the English border. She is really looking forward to going.",
+    "questions": [
+      {
+        "q": "Hoe lang woont Lotte al in Edinburgh?",
+        "options": [
+          "Een paar weken",
+          "Bijna een jaar",
+          "Ruim twee jaar",
+          "Sinds januari"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat vindt Lotte van scones?",
+        "options": [
+          "Ze vindt ze te zoet",
+          "Ze eet ze alleen op zondag",
+          "Ze vindt ze even lekker als jus",
+          "Ze vindt ze lekkerder dan Nederlandse koekjes"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat zou Lotte doen als ze meer tijd had?",
+        "options": [
+          "Naar huis gaan",
+          "Elke dag Engels oefenen",
+          "De eilanden in het hoge noorden verkennen",
+          "Een streek bij de grens bezoeken"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "r190",
+    "milestone": 190,
+    "level": "B1",
+    "title": "A school trip to York",
+    "text": "Last month our class went on a trip to York. Earlier that day it had started to rain, but nobody minded. Our guide, a young archaeologist, told us that the Romans had founded the city almost two thousand years ago. Later the Vikings invaded the north of England and York became the capital of their lands.\nFirst we visited the cathedral, which people in York call the Minster. It was built in the Middle Ages and took more than two centuries to finish. The stained glass is being restored at the moment, so one tower was hidden behind plastic. Never before had I seen such a huge building.\nIn the afternoon a choir was singing a carol, although it was only November! According to legend, a ghost walks through the oldest street at night. We did not see it. On the bus home I noticed that I had left my umbrella in the cathedral. At the end of the day, it was a small price for a remarkable trip.",
+    "questions": [
+      {
+        "q": "Wie hadden de stad volgens de gids gesticht?",
+        "options": [
+          "De Vikingen",
+          "De Romeinen",
+          "De Normandiërs",
+          "De Victorianen"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Waarom was één toren niet goed te zien?",
+        "options": [
+          "Het was te mistig",
+          "De kathedraal was gesloten",
+          "Het glas-in-lood wordt gerestaureerd",
+          "De toren was ingestort"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat had de verteller in de kathedraal laten liggen?",
+        "options": [
+          "Een paraplu",
+          "Een fototoestel",
+          "Een rugzak",
+          "Een jas"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r200",
+    "milestone": 200,
+    "level": "B1",
+    "title": "Moving to Bristol",
+    "text": "When Hannah got a job in Bristol, she needed a flat quickly. An estate agent showed her a furnished flat in a lively residential area, a stone's throw from the high street. The landlord wanted a deposit of £900 and the rent was £750 a month, bills included. Hannah checked her balance and sighed: her savings were almost gone. Still, she signed the tenancy agreement the same day.\nHer brother came with a van to help her move in. One cardboard box was marked \"glass\", but he dropped it on the stairs. \"I should have carried that one myself,\" Hannah said. \"If I had used more bubble wrap, Grandma's teapot would not have broken.\"\nIt took her two weeks to unpack and a little longer to settle in. Now she loves the area: it is well-connected and everything is within walking distance. \"I wish I had moved here earlier!\" she says. \"If I had stayed in my old village, I would still be spending two hours a day on the bus.\"",
+    "questions": [
+      {
+        "q": "Hoeveel huur betaalt Hannah per maand?",
+        "options": [
+          "£900",
+          "£600",
+          "£750",
+          "£1.650"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat ging er kapot tijdens de verhuizing?",
+        "options": [
+          "De theepot van oma",
+          "Een lamp",
+          "Een spiegel",
+          "De bank"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Waarom is Hannah blij met haar nieuwe buurt?",
+        "options": [
+          "De huur is er heel laag",
+          "Alles is goed bereikbaar en op loopafstand",
+          "Haar broer woont om de hoek",
+          "Het is er heel stil"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "r210",
+    "milestone": 210,
+    "level": "B1",
+    "title": "Exam week",
+    "text": "It was the week before the mock exam, and Daniel was nervous. His head teacher had advised all the pupils to start their revision early, but Daniel had not listened. On Monday his friend Priya asked him if he had finished his history coursework. He had to confess that he had not even written a first draft.\n\"Apparently the examiner is very strict about spelling,\" Priya said. \"To some extent that is fair, but it is not necessarily a problem.\" She encouraged him to make an outline and to summarise each paragraph of his notes in one sentence.\nDaniel was doubtful. On the one hand, it sounded like a clever approach. Having said that, there were only five days left. Still, he supposed it was worth trying. That night he made a timetable and began to take notes.\nThe following day he felt calmer. A week later he sat the exam. His mind did not go blank, and he got a good grade. \"It seems your method works,\" he told Priya. \"Next term I will ask you sooner.\"",
+    "questions": [
+      {
+        "q": "Wat had de directeur de leerlingen aangeraden?",
+        "options": [
+          "Meer te slapen",
+          "Vroeg te beginnen met leren",
+          "Samen te werken",
+          "Elke dag een opstel te schrijven"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat moedigde Priya Daniel aan te doen?",
+        "options": [
+          "Alles uit het hoofd te leren",
+          "De examinator een brief te schrijven",
+          "Het examen uit te stellen",
+          "Een opzet te maken en elke alinea samen te vatten"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Hoe liep het examen af?",
+        "options": [
+          "Hij haalde een goed cijfer",
+          "Hij kreeg een black-out",
+          "Hij moest een herkansing doen",
+          "Hij kwam te laat"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r220",
+    "milestone": 220,
+    "level": "B1",
+    "title": "Two friends",
+    "text": "Maya and Chloe have been close friends since primary school. They get on well with each other, although they are quite different. Maya is outgoing and rather stubborn; Chloe is modest, down-to-earth and fairly quiet. \"I hate getting up early,\" Maya often says. \"So do I,\" answers Chloe. They have a lot in common after all.\nLast spring they had their first real row. Maya was under pressure at school and forgot Chloe's birthday. Chloe felt hurt, but she did not open up about it. Instead she began to sulk. For two weeks they hardly spoke to each other. Deep down, both of them knew it was a silly misunderstanding, but neither wanted to give in.\nIn the end Maya rang the doorbell. \"I never meant to offend you,\" she said. \"What a bad friend I have been!\" Chloe did not hold a grudge, and they made up over a cup of tea. \"You can always confide in me,\" Chloe said. Maya smiled: \"And you can rely on me, but please tell me when it is your birthday!\"",
+    "questions": [
+      {
+        "q": "Hoe wordt Chloe beschreven?",
+        "options": [
+          "Spontaan en koppig",
+          "IJdel en gierig",
+          "Bescheiden, nuchter en vrij rustig",
+          "Fel en driftig"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Waarom kregen ze ruzie?",
+        "options": [
+          "Maya vergat de verjaardag van Chloe",
+          "Chloe had een geheim verteld",
+          "Ze wilden dezelfde jurk",
+          "Maya kwam te laat op school"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wie zette de eerste stap om het goed te maken?",
+        "options": [
+          "Chloe schreef een brief",
+          "Hun ouders",
+          "Een lerares",
+          "Maya belde bij Chloe aan"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "r230",
+    "milestone": 230,
+    "level": "B1",
+    "title": "A weekend in the Lake District",
+    "text": "Last weekend my family went walking in the Lake District with our puppy, Biscuit. The Lake District is a hilly region in the north of England with deep valleys, cold streams and steep slopes. \"We had better take our walking boots and a compass,\" Dad said, \"because the weather is likely to change.\"\nWe followed a footpath through quiet woodland and then up a narrow ridge. We kept Biscuit on his dog lead, because sheep were everywhere. Near the summit we met a woman who works in conservation. She told us that the area is a habitat for red squirrels, an endangered species in England. Warmer winters and floods threaten their homes, she explained. \"A lot can be done by planting trees,\" she added.\nFrom the top we could see a wind turbine on the horizon and, far away, the sea. On the way down Biscuit began to bark at a fox, the first one I had ever seen in the wild. That evening we were tired, wet and very happy.",
+    "questions": [
+      {
+        "q": "Waarom zat Biscuit aan de riem?",
+        "options": [
+          "Hij was nog te jong",
+          "Er liepen overal schapen",
+          "Het pad was te steil",
+          "Dat was verplicht in het bos"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Wat bedreigt volgens de vrouw de rode eekhoorns?",
+        "options": [
+          "Vossen en adelaars",
+          "Toeristen",
+          "Windturbines",
+          "Warmere winters en overstromingen"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat zagen ze vanaf de top?",
+        "options": [
+          "Een windturbine en in de verte de zee",
+          "Een kasteel",
+          "Een gletsjer",
+          "Een natuurreservaat met zeehonden"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r240",
+    "milestone": 240,
+    "level": "B1",
+    "title": "A festival by the sea",
+    "text": "Every August the small town of Whitby, on the coast of Yorkshire, holds an arts festival. This year the line-up is better than ever, and the organiser is expecting a huge crowd. According to a review in the local paper, the Saturday concert is already sold out.\nThe festival opens on Friday with the premiere of a short documentary, which was made by pupils from the secondary school. It tells the story of a fisherman who paints a watercolour of the harbour every morning. After the interval, the cast will answer questions from every curious spectator.\nIn a large marquee next to the venue there are photographs by local people. My favourite is a close-up of an old woman's hands: a real work of art. Visitors can also try graphic design and make their own logo.\nWhat I like best is a good musical, so on Sunday I am going to see \"The Lighthouse\". The soundtrack is so catchy that I have been singing it all week. If you love creativity and a great atmosphere, don't miss out!",
+    "questions": [
+      {
+        "q": "Wat is er al uitverkocht?",
+        "options": [
+          "De documentaire",
+          "De musical",
+          "Het concert van zaterdag",
+          "De hele zondag"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wie hebben de documentaire gemaakt?",
+        "options": [
+          "Leerlingen van de middelbare school",
+          "Een bekende regisseur",
+          "De organisator",
+          "Een visser"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat gaat de verteller op zondag doen?",
+        "options": [
+          "Een logo ontwerpen",
+          "Naar een musical",
+          "Foto's maken",
+          "Naar het strand"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "r250",
+    "milestone": 250,
+    "level": "B1",
+    "title": "A visit to Parliament",
+    "text": "Last month our class travelled to London to visit Parliament. Our local MP, Mrs Patel, met us at the entrance and showed us round the House of Commons. She explained how the cabinet and the opposition discuss a new policy before they pass a law. \"It is said that politicians only argue,\" she laughed, \"but most of the time we simply listen.\"\nIn the afternoon we held our own election. Each candidate gave a short talk about one subject: equality, human rights or the local food bank. Then every pupil became a voter and received a ballot paper. I was not used to speaking in front of so many people, and I was so nervous that my hands were shaking! Nobody won a majority, so two groups had to form a coalition.\nOn the train home, our teacher said that every citizen has a duty to take part in a democracy. I am only fourteen, but I am already looking forward to my first real polling station.",
+    "questions": [
+      {
+        "q": "Wie leidde de klas rond?",
+        "options": [
+          "De burgemeester van Londen",
+          "Het plaatselijke parlementslid",
+          "De premier",
+          "Een rechter"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Waarom moesten twee groepen een coalitie vormen?",
+        "options": [
+          "Omdat de leraar dat wilde",
+          "Omdat er te weinig kandidaten waren",
+          "Omdat de tijd op was",
+          "Omdat niemand een meerderheid haalde"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat zei de leraar in de trein?",
+        "options": [
+          "Dat elke burger de plicht heeft om mee te doen aan de democratie",
+          "Dat politici alleen maar ruziemaken",
+          "Dat de klas volgend jaar teruggaat",
+          "Dat stemmen pas vanaf eenentwintig mag"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r260",
+    "milestone": 260,
+    "level": "B1",
+    "title": "An email that changed everything",
+    "text": "Sophie Clark had always wanted to work for Greenleaf, a company in Bristol that exports tea to more than thirty countries. When she saw a vacancy on their website, she wrote a covering letter straight away. \"Dear Sir or Madam,\" it began, \"I am writing to apply for the position of sales assistant.\" She enclosed a reference and finished with \"Yours faithfully\".\nA week later she was invited to the head office. The line manager asked about her greatest strength and her biggest weakness. \"I am good at working independently,\" Sophie said, \"but I am also a team player.\"\nThen she had to give a short presentation. Firstly, she showed a graph of the company's market share. To sum up, she pointed out that the firm could expand as long as it found a reliable supplier.\nThe next morning an email arrived: \"We would be delighted to offer you the job, provided that you can start in May. I look forward to hearing from you.\" Sophie accepted before her first tea break.",
+    "questions": [
+      {
+        "q": "Wat exporteert Greenleaf?",
+        "options": [
+          "Koffie",
+          "Kaas",
+          "Thee",
+          "Boeken"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat liet Sophie zien in haar presentatie?",
+        "options": [
+          "Een grafiek van het marktaandeel",
+          "Een film over Bristol",
+          "Haar diploma",
+          "Een nieuw product"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Onder welke voorwaarde krijgt Sophie de baan?",
+        "options": [
+          "Als ze naar Londen verhuist",
+          "Als ze in mei kan beginnen",
+          "Als ze een cursus volgt",
+          "Als ze een tweede referentie stuurt"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "r270",
+    "milestone": 270,
+    "level": "B1",
+    "title": "A night at the observatory",
+    "text": "Dr Amira Hassan is a scientist at an observatory in the north of England. During the day she works in a laboratory, but at night she studies the universe through a huge telescope. \"The more I see, the more questions I have,\" she says.\nLast winter she nearly missed an eclipse of the moon. She had slipped on the ice and was taken to A&E. \"Keep still and breathe in,\" the nurse said. The X-ray showed that nothing was broken, so she was given a bandage and a painkiller and was discharged the same evening. She reached the telescope just in time.\nAmira often visits schools. She lets pupils measure the speed of a toy spacecraft and explains what gravity is. \"A telescope is used for looking far away,\" she tells them, \"and a microscope is used for looking at tiny things, such as bacteria. Both have led to one discovery after another.\"\nHer advice to young people is simple: stay curious, do your own experiment, and always ask for evidence.",
+    "questions": [
+      {
+        "q": "Waarom ging Amira naar de spoedeisende hulp?",
+        "options": [
+          "Ze had hoge koorts",
+          "Ze was flauwgevallen",
+          "Ze had zich gebrand",
+          "Ze was uitgegleden op het ijs"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat liet de röntgenfoto zien?",
+        "options": [
+          "Dat haar pols gebroken was",
+          "Dat er niets gebroken was",
+          "Dat ze geopereerd moest worden",
+          "Dat ze een week moest blijven"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Waarvoor dient een microscoop volgens Amira?",
+        "options": [
+          "Om heel kleine dingen te bekijken",
+          "Om naar de sterren te kijken",
+          "Om de zwaartekracht te meten",
+          "Om foto's van de maan te maken"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r280",
+    "milestone": 280,
+    "level": "B1",
+    "title": "The big weekend",
+    "text": "Next Saturday is Grandad's eightieth birthday, and the whole family is planning a surprise party in his garden. There is only one problem: the garden looks terrible.\nSo on Friday everyone got to work. Dad mowed the lawn and cut the hedge, while Aunt Carol swept the path and mended the old deckchair. My brother Jack found a leak in the hosepipe. \"It keeps dripping,\" he said, \"and the shed door won't close.\" Luckily, our neighbour is a handyman, and he lent us his toolbox.\nMum had her hair cut in the morning and spent the afternoon in the kitchen. She chopped vegetables, stirred a huge pan of soup and let it simmer on a low heat. I did the washing-up, twice, and helped to decorate the garden.\nOn Saturday we threw the party. Thirty guests turned up, some of them in fancy dress. Grandad gave a short speech and blew out the candles. \"The garden has never looked so tidy,\" he said. \"You should throw a party every week!\"",
+    "questions": [
+      {
+        "q": "Waarom geeft de familie een feest?",
+        "options": [
+          "Omdat opa tachtig wordt",
+          "Omdat de tuin klaar is",
+          "Omdat Jack geslaagd is",
+          "Omdat mama jarig is"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Wat was er mis met de tuinslang?",
+        "options": [
+          "Hij was te kort",
+          "Hij was zoek",
+          "Hij lekte",
+          "Hij zat in de knoop"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat deed de verteller?",
+        "options": [
+          "Het gras maaien",
+          "De heg knippen",
+          "Soep koken",
+          "Afwassen en helpen versieren"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "r290",
+    "milestone": 290,
+    "level": "B1",
+    "title": "A phone call to the bookshop",
+    "text": "\"Good morning, Bailey's Books. Who's calling, please?\"\n\"This is Mr Green. I'm afraid I would like to complain. I ordered a book of English proverbs last week, but half of the pages are missing. This is not the first time, either.\"\n\"Oh dear, that is unacceptable. Hold the line, please; I'll put you through to the person in charge.\"\nThe line was engaged, so Mr Green had to call back later. This time the manager answered.\n\"I do apologise, Mr Green. The book was clearly faulty. We will send you a new copy today, and you will get five pounds off your next order as compensation.\"\n\"That's very kind of you. To be honest, I thought you would turn down my request.\"\n\"Not at all! We would never let down a regular customer. Better late than never, as the saying goes.\"\nMr Green laughed. \"You've hit the nail on the head. Fair enough, I'm not angry any more.\"\nHe hung up, over the moon, and made himself a cuppa in front of the telly.",
+    "questions": [
+      {
+        "q": "Wat was er mis met het boek?",
+        "options": [
+          "Het was het verkeerde boek",
+          "De helft van de bladzijden ontbrak",
+          "Het kwam te laat aan",
+          "Het was te duur"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Waarom moest meneer Green later terugbellen?",
+        "options": [
+          "De winkel was gesloten",
+          "Hij had geen bestelnummer",
+          "De lijn was bezet",
+          "De manager was op vakantie"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Wat krijgt meneer Green als compensatie?",
+        "options": [
+          "Vijf pond korting op zijn volgende bestelling",
+          "Twee gratis boeken",
+          "Zijn geld terug",
+          "Een cadeaubon van tien pond"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "r300",
+    "milestone": 300,
+    "level": "B1",
+    "title": "You did it!",
+    "text": "Congratulations! If you can read this text, you have reached the end of B1. Three hundred lessons ago, you could only say \"hello\" and \"thank you\". Now you know more than 2,400 words. It took real perseverance to complete the course, and you did it!\nThink about what you can do now. You can tell a story about the past, give your opinion and explain what you would do if you won a million pounds. You can write a formal letter, make a phone call and complain politely when something is faulty. You even know that \"actual\" does not mean \"actueel\" and that a British chef is not your boss.\nOf course, there will still be days when you cannot find the right word. Never mind! Even native speakers come across words they do not know. Fluency is not about speaking without mistakes; it is about speaking with confidence.\nSo read English books, watch British films and, if possible, talk to people. On the whole, you can get by almost anywhere now. That is your reward. Keep it up: the next level is waiting for you!",
+    "questions": [
+      {
+        "q": "Hoeveel woorden ken je nu volgens de tekst?",
+        "options": [
+          "Ongeveer 300",
+          "Precies 1000",
+          "Bijna 2000",
+          "Ruim 2400"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Wat is vloeiend spreken volgens de tekst?",
+        "options": [
+          "Spreken zonder fouten",
+          "Spreken met zelfvertrouwen",
+          "Heel snel spreken",
+          "Spreken zonder accent"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Welk advies geeft de tekst?",
+        "options": [
+          "Stop nu met oefenen",
+          "Leer elke dag tien spreekwoorden",
+          "Lees, kijk films en praat met mensen",
+          "Begin opnieuw bij les 1"
+        ],
+        "answer": 2
+      }
+    ]
   }
 ]

@@ -1,4 +1,4 @@
-import { getLang } from './lang.js?v=3';
+import { getLang } from './lang.js?v=4';
 /**
  * Settings — gebruikersinstellingen opslaan en ophalen.
  * Sprint 10: thema (auto/licht/donker), dagdoel in minuten.

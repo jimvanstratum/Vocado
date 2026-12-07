@@ -3,15 +3,15 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=21';
-import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=1';
-import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=21';
+import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=23';
+import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=2';
+import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
-import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=20';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=29';
-import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=20';
-import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=2';
-import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=3';
+import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=30';
+import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=21';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=3';
+import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
 const IS_STANDALONE = window.matchMedia('(display-mode: standalone)').matches
@@ -1293,8 +1293,12 @@ function renderVoiceSettings() {
   if (sel) {
     const chosen = (settings.ttsVoices || {})[L.code] || '';
     const tag = v => [v.gender === 'f' ? 'vrouw' : v.gender === 'm' ? 'man' : '', v.quality >= 3 ? 'hoogste kwaliteit' : v.quality === 2 ? 'betere kwaliteit' : ''].filter(Boolean).join(' · ');
-    sel.innerHTML = `<option value="">Automatisch (${L.name})</option>` +
+    const html = `<option value="">Automatisch (${L.name})</option>` +
       voices.map(v => `<option value="${v.uri.replace(/"/g, '&quot;')}"${v.uri === chosen ? ' selected' : ''}>${v.name.replace(/[<>&]/g, '')}${tag(v) ? ' · ' + tag(v) : ''}</option>`).join('');
+    // Alleen opnieuw opbouwen als er iets veranderd is: stemmen komen in golven binnen, en een lijst die
+    // verandert terwijl hij openstaat verspringt op de iPhone (v1.66)
+    if (sel._html !== html) { sel._html = html; sel.innerHTML = html; }
+    sel.value = chosen && voices.some(v => v.uri === chosen) ? chosen : '';
     sel.onchange = () => {
       const all = { ...(getSettings().ttsVoices || {}) };
       if (sel.value) all[L.code] = sel.value; else delete all[L.code];

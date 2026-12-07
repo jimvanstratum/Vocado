@@ -10,8 +10,8 @@
  *  - referentie naar de utterance vasthouden (Chrome ruimt hem anders soms op vóór het afspelen)
  */
 
-import { getLang } from './lang.js?v=3';
-import { getSettings } from './settings.js?v=20';
+import { getLang } from './lang.js?v=4';
+import { getSettings } from './settings.js?v=21';
 
 let voice = null;         // stem van de actieve taal (null = laat het toestel kiezen op utter.lang)
 let voiceLang = null;     // taalcode waarvoor `voice` is gezocht
@@ -49,12 +49,20 @@ function voiceGender(v) {
   const first = n.replace(/^(microsoft|google|apple)\s+/, '').split(/[\s(,-]/)[0];
   return FEMALE.has(first) ? 'f' : MALE.has(first) ? 'm' : null;
 }
+// iPhone vertaalt de namen van de nieuwigheidsstemmen ('Slecht nieuws', 'Bèè', 'Orgel'), dus de naam alleen is niet genoeg (v1.66).
+// De technische naam verraadt ze wel: 'com.apple.speech.synthesis.voice.BadNews', 'com.apple.eloquence.en-GB.Grandma'.
+const ODD_URI_RE = /com\.apple\.(speech\.synthesis\.voice|eloquence)\./i;
+const ODD_NL_RE = /^(slecht nieuws|goed nieuws|bèè|bellen|luchtbellen|cello's|nar|orgel|superster|fluisteren|trinoïden|boing|wiebel|opa|oma|zarvox)\b/i;
+function isOdd(v) {
+  return ODD_RE.test(v.name || '') || ODD_NL_RE.test(v.name || '') || ODD_URI_RE.test(v.voiceURI || '');
+}
 function voiceQuality(v) {
-  const n = v.name || '';
+  const n = (v.name || '') + ' ' + (v.voiceURI || '');
+  if (isOdd(v)) return 0;
   if (/premium/i.test(n)) return 3;
   if (/enhanced|verbeterd|natural|neural/i.test(n)) return 2;
   if (/siri/i.test(n)) return 2;
-  return ODD_RE.test(n) || /compact/i.test(n) ? 0 : 1;
+  return 1;
 }
 function voiceScore(v, code) {
   let sc = [-50, 0, 30, 40][voiceQuality(v)];

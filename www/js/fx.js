@@ -11,7 +11,7 @@
  * Patronen worden op iPhone dus een reeks losse tikken. Op toestellen zonder één van beide gebeurt er niets.
  */
 
-import { getSettings } from './settings.js?v=20';
+import { getSettings } from './settings.js?v=21';
 
 // Alles in één afgesloten blok (de productie-build plakt alle modules in één bestand; zie build.py).
 const Fx = (() => {
