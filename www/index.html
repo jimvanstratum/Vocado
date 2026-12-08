@@ -1215,14 +1215,6 @@
     .sp-status { text-align: center; font-size: 14px; color: var(--muted); min-height: 20px; }
     .sp-heard { text-align: center; font-size: 16px; font-weight: 700; color: var(--text); min-height: 24px; margin: 6px 0 10px; }
     @media (prefers-reduced-motion: reduce) { .sp-mic.listening { animation: none; } }
-    /* Nazeggen zonder microfoon (v1.74) */
-    .say-row { display: flex; gap: 10px; margin-top: 8px; }
-    .say-btn { flex: 1; padding: 14px 8px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface2); color: var(--text); font-family: inherit; font-size: 22px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.15s; }
-    .say-btn span { font-size: 14px; font-weight: 800; }
-    .say-btn:active { transform: scale(0.96); }
-    .say-btn.say-good { background: var(--accent); border-color: var(--accent); color: #000; }
-    [data-theme="light"] .say-btn.say-good { color: #fff; }
-    @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .say-btn.say-good { color: #fff; } }
     .name-ask-label { display: block; font-size: 15px; font-weight: 800; margin-bottom: 8px; text-align: center; }
     .name-input { width: 100%; padding: 14px 16px; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; color: var(--text); font-family: inherit; font-size: 17px; font-weight: 700; outline: none; transition: border-color 0.2s; }
     .name-input:focus { border-color: var(--accent); }
@@ -1514,16 +1506,8 @@
         </div>
       </div>
       <div class="settings-row">
-        <div class="settings-row-label">Nazeggen</div>
-        <div class="settings-row-sub">In elke les zeg je een woord en een zin hardop na. Je luistert daarna nog een keer en bepaalt zelf of het goed ging. Zonder microfoon.</div>
-        <div class="settings-btn-group">
-          <button class="settings-seg-btn sayaloud-btn" data-on="1">🗣️<br><span style="font-size:10px;font-weight:400">Aan</span></button>
-          <button class="settings-seg-btn sayaloud-btn" data-on="0">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
-        </div>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-label">Spreken met microfoon <span class="proef-badge">proef</span></div>
-        <div class="settings-row-sub" id="speaking-sub">De app luistert of het klopt.</div>
+        <div class="settings-row-label">Spreekoefeningen <span class="proef-badge">proef</span></div>
+        <div class="settings-row-sub" id="speaking-sub">Zeg woorden en zinnen hardop; de app luistert of het klopt.</div>
         <div class="settings-btn-group" id="speaking-group">
           <button class="settings-seg-btn speaking-btn" data-on="1">🎤<br><span style="font-size:10px;font-weight:400">Aan</span></button>
           <button class="settings-seg-btn speaking-btn" data-on="0">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
@@ -1608,7 +1592,7 @@
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.74 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.75 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1810,7 +1794,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=68';
+  import './js/app.js?v=69';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {

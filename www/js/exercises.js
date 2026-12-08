@@ -3,7 +3,6 @@
  * Types: flashcard, multiple-choice, listen-choose, listen-type, type, word-order, sentence-choice,
  * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro,
  * speak-word, speak-sentence, speak-translate (v1.69)
- * say-word, say-sentence (v1.74): nazeggen zonder microfoon
  */
 
 import { speak, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=28';
@@ -13,7 +12,6 @@ import { recordAnswer } from './progress.js?v=21';
 import { introMascot, wordEmoji } from './mascot.js?v=8';
 import { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors } from './conjugation_en.js?v=3';
 import { getLang } from './lang.js?v=4';
-import { getSettings } from './settings.js?v=26';
 import { ES_PRONOUNS, ES_TENSE_LABELS, esIsConjugatable, esCanUseTense, esConjugateAccepted, esPickTense } from './conjugation_es.js?v=4';
 
 // ─── Auto-advance timer (annuleerbaar via goBack) ─────────────────────────────
@@ -783,81 +781,7 @@ export function renderSpeak(exercise, container, onComplete) {
   };
 
   mic.addEventListener('click', start);
-  skip.addEventListener('click', () => { if (done) return; done = true; speechOffForSession(); sayOffForNow(); fallback(); });
-}
-
-
-// ─── Nazeggen zonder microfoon (v1.74) ───────────────────────────────────────
-let _sayOffUntil = 0;   // 'Ik kan nu niet praten': een uur lang geen nazeg-oefeningen (de app blijft soms dagen open)
-function sayOffForNow() { _sayOffUntil = Date.now() + 60 * 60 * 1000; }
-/** Nazeggen aanbieden? Er moet een stem zijn om na te zeggen; uit te zetten in Instellingen (`sayAloud`). */
-function sayEnabled() { return isTTSAvailable() && getSettings().sayAloud !== false && Date.now() >= _sayOffUntil; }
-
-/**
- * Nazeggen zonder microfoon (v1.74): say-word en say-sentence.
- * Luister, zeg het hardop, luister nog een keer en beoordeel zelf. Gebruikt alleen het afspelen van de stem,
- * dus het werkt ook in de app op het beginscherm van een iPhone, waar spraakherkenning niet bestaat.
- * Zelfbeoordeling: telt niet mee voor het herhaalschema en geeft geen reactie van de mascotte (net als flashcards).
- * Geen stem, uitgezet of 'Ik kan nu niet praten' → gewone typ- of woordvolgorde-oefening.
- */
-export function renderSay(exercise, container, onComplete) {
-  const { word, type } = exercise;
-  const isSentence = type === 'say-sentence';
-  const target = isSentence ? word.ex : word.it;
-  const fallback = () => {
-    if (isSentence && sentenceToTokens(word.ex).length >= 3) renderWordOrder(exercise, container, onComplete);
-    else renderTypeExercise(exercise, container, onComplete);
-  };
-  if (!sayEnabled() || !target) { fallback(); return; }
-
-  container.innerHTML = `
-    <div class="ex-label">${isSentence ? 'Zeg deze zin hardop' : 'Zeg het woord na'}</div>
-    <div class="sp-card">
-      <div class="sp-target${isSentence ? ' sp-sentence' : ''}">${target}</div>
-      ${!isSentence && word.ph ? `<div class="sp-ph">[${word.ph}]</div>` : ''}
-      <div class="sp-nl">${isSentence ? (word.exNl || '') : word.nl}</div>
-      <button class="sp-listen-btn" id="say-tts">🔊 Luister</button>
-    </div>
-    <div class="sp-status" id="say-status">Luister en zeg het hardop na</div>
-    <button class="ex-next-btn" id="say-said">🗣️ Ik heb het gezegd</button>
-    <div class="say-row" id="say-row" style="display:none">
-      <button class="say-btn" id="say-again">🔁<span>Nog een keer</span></button>
-      <button class="say-btn say-good" id="say-good">👍<span>Ging goed</span></button>
-    </div>
-    <button class="type-skip-btn" id="say-skip">Ik kan nu niet praten →</button>
-  `;
-  const status = container.querySelector('#say-status');
-  const said = container.querySelector('#say-said');
-  const row = container.querySelector('#say-row');
-  const skip = container.querySelector('#say-skip');
-  let done = false, played = false;
-  const slow = () => Math.max(0.4, getTTSRate() * 0.75);
-  const play = rate => { played = true; speak(target, rate); };
-
-  container.querySelector('#say-tts').addEventListener('click', () => play());
-  // eerste keer vanzelf, maar niet als er al iets is afgespeeld of de oefening uit beeld is (les verlaten)
-  setTimeout(() => { if (!done && !played && container.contains(said) && said.offsetParent !== null) play(); }, 400);
-
-  // stap 2: nog een keer het voorbeeld, daarna zelf beoordelen
-  said.addEventListener('click', () => {
-    if (done) return;
-    said.style.display = 'none'; skip.style.display = 'none'; row.style.display = 'flex';
-    status.textContent = 'Luister nog een keer. Klonk het hetzelfde?';
-    play();
-  });
-  // terug naar stap 1, het voorbeeld nu langzamer
-  container.querySelector('#say-again').addEventListener('click', () => {
-    if (done) return;
-    row.style.display = 'none'; said.style.display = 'block'; skip.style.display = 'block';
-    status.textContent = 'Luister goed (nu langzamer) en zeg het nog een keer';
-    play(slow());
-  });
-  container.querySelector('#say-good').addEventListener('click', () => {
-    if (done) return; done = true;
-    stopSpeech();
-    onComplete({ result: 'correct', word, xp: isSentence ? 3 : 2 });
-  });
-  skip.addEventListener('click', () => { if (done) return; done = true; sayOffForNow(); stopSpeech(); fallback(); });
+  skip.addEventListener('click', () => { if (done) return; done = true; speechOffForSession(); fallback(); });
 }
 
 
@@ -1018,10 +942,6 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   if (speechEnabled()) {
     pickSpread(newWords, 1).forEach(word => queue.push({ type: 'speak-word', word, isNew: false }));
     pickSpread(newWords.filter(w => w.ex && sentenceToTokens(w.ex).length <= 9), 1).forEach(word => queue.push({ type: 'speak-sentence', word, isNew: false }));
-  } else if (sayEnabled()) {
-    // Nazeggen zonder microfoon (v1.74): werkt overal waar een stem is, ook in de iPhone-app
-    pickSpread(newWords, 1).forEach(word => queue.push({ type: 'say-word', word, isNew: false }));
-    pickSpread(newWords.filter(w => w.ex && sentenceToTokens(w.ex).length >= 3 && sentenceToTokens(w.ex).length <= 9), 1).forEach(word => queue.push({ type: 'say-sentence', word, isNew: false }));
   }
 
   // Koppelen: 1 groepsoefening per les met 4 willekeurige woorden uit de les
@@ -1077,7 +997,7 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   return [...flashcards, ...rest];
 }
 
-const SENTENCE_TYPES = new Set(['word-order', 'sentence-choice', 'fill-in-blank-mc', 'fill-in-blank-type', 'find-error', 'sentence-dictation', 'speak-sentence', 'say-sentence']);
+const SENTENCE_TYPES = new Set(['word-order', 'sentence-choice', 'fill-in-blank-mc', 'fill-in-blank-type', 'find-error', 'sentence-dictation', 'speak-sentence']);
 
 /**
  * Zet een geschudde rij uit elkaar: nooit twee oefeningen over hetzelfde woord direct na elkaar, en tussen
