@@ -206,27 +206,37 @@ function getLessonTitle()   { return $id('lesson-title'); }
 function getLevelBadge()    { return $id('lesson-level-badge'); }
 
 // ─── ROUTER ──────────────────────────────────────────────────────────────────
+/**
+ * Sprint 12/16: bewaar waar de gebruiker in de les was (voortgang + oefenrij), zodat hij later verder kan.
+ * v1.71: ook bij het sluiten of herladen van de pagina (bijwerken!). Voorheen ging dat verloren en kwam je
+ * na een update terug in een les waarvan alle woorden al 'gezien' waren: een lege les die meteen klaar was.
+ */
+function savePartialNow() {
+  if (!(currentLesson && !isMilestoneMode && !isReviewMode && exerciseIndex > 0
+      && exerciseQueue.length > 0 && exerciseIndex < exerciseQueue.length)) return;
+  if (!document.querySelector('#screen-lesson.active')) return;
+  // Groepsoefeningen (koppelen, sorteren) zijn niet te bewaren en vallen weg: tel alleen wat overblijft
+  const keep = item => item.type === 'intro' || item.type === 'grammar' || !!item.word;
+  const index = exerciseQueue.slice(0, exerciseIndex).filter(keep).length;
+  const pct = Math.round(exerciseIndex / exerciseQueue.length * 100);
+  const serializedQ = exerciseQueue.filter(keep).map(item =>
+    (item.type === 'intro' || item.type === 'grammar')
+      ? { type: item.type, lessonId: currentLesson.id }
+      : { type: item.type, wordId: item.word.id });
+  savePartialLesson(currentLesson.id, pct, index, serializedQ);
+}
+window.addEventListener('pagehide', savePartialNow);
+
 export function navigate(screen, data = {}) {
   stopSpeech();
   stopListening();
+
+  savePartialNow();
 
   // v1.51: uitgestelde app-update toepassen zodra de gebruiker een les/toets verlaat
   if (window._vocadoUpdatePending && !['lesson', 'review', 'placement'].includes(screen)) {
     window.applyPendingUpdate?.();
     return;
-  }
-
-  // Sprint 12/16: sla gedeeltelijke lesvoortgang + queue op bij verlaten van een actieve les
-  if (currentLesson && !isMilestoneMode && exerciseIndex > 0
-      && exerciseQueue.length > 0 && exerciseIndex < exerciseQueue.length) {
-    const pct = Math.round(exerciseIndex / exerciseQueue.length * 100);
-    const serializedQ = exerciseQueue.map(item => {
-      if (item.type === 'intro' || item.type === 'grammar')
-        return { type: item.type, lessonId: currentLesson.id };
-      if (!item.word) return null;
-      return { type: item.type, wordId: item.word.id };
-    }).filter(Boolean);
-    savePartialLesson(currentLesson.id, pct, exerciseIndex, serializedQ);
   }
 
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -743,6 +753,9 @@ function resumeLesson(lessonId, partial) {
     return { type: item.type, word };
   }).filter(Boolean);
 
+  // v1.71: een bewaarde rij waar bijna niets meer in zit is onbruikbaar: begin de les dan gewoon opnieuw
+  if (exerciseQueue.filter(e => e.word).length < 3) { beginLesson(lessonId, !isLessonCompleted(lessonId)); return; }
+
   // Herstel index (klamp tot geldige grens)
   exerciseIndex = Math.min(partial.index, exerciseQueue.length - 1);
 
@@ -764,6 +777,9 @@ function beginLesson(lessonId, forceAll = false) {
   sessionXP = 0; sessionCorrect = 0; sessionTotal = 0; sessionErrors = []; exerciseHistory = [];
 
   const lessonWords = currentLesson.words.map(getWordById).filter(Boolean);
+  // v1.71: een les die nog niet is afgerond krijgt altijd alle woorden. Anders levert een eerder afgebroken
+  // poging (woorden al 'gezien', maar nog niet aan herhaling toe) een lege les op die meteen 'klaar' is.
+  if (!isLessonCompleted(lessonId)) forceAll = true;
   // forceAll=true (opnieuw doen): negeer SRS, alle woorden als nieuw behandelen
   const newWords    = forceAll ? lessonWords : lessonWords.filter(w => !isWordSeen(w.id));
   const reviewWords = forceAll ? []          : lessonWords.filter(w => isWordSeen(w.id) && isWordDue(w.id));

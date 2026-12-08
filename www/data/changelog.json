@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.71",
+    "date": "2026-12-08",
+    "title": "Verder waar je was na het bijwerken",
+    "items": [
+      "Werd de app bijgewerkt of gesloten terwijl je midden in een les zat, dan opende die les daarna als een lege les die meteen 'klaar' was. Nu onthoudt Vocado waar je was en kun je verdergaan of opnieuw beginnen.",
+      "Een les die je nog niet hebt afgerond, krijgt altijd alle woorden en oefeningen."
+    ]
+  },
+  {
     "version": "1.70",
     "date": "2026-12-08",
     "title": "Kies hoe druk de avocado is",

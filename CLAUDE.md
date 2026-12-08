@@ -59,7 +59,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.70**, cache buster **?v=64**
+- Huidige versie: **v1.71**, cache buster **?v=65**
 
 ### Build & deploy
 
@@ -135,7 +135,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.70)
+## Huidige staat (v1.71)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -278,6 +278,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.71 | Les na bijwerken/sluiten: `savePartialNow()` bewaart de les ook bij `pagehide` en vóór een uitgestelde update; een niet-afgeronde les krijgt altijd alle woorden (`forceAll`). Voorheen: woorden al 'gezien' → lege rij → afsluitscherm met 0/0 en de les telde als afgerond |
 | v1.70 | Speelse modus in drie standen (Gewoon / Maximaal / Uit, `playfulLevel`); trillen blijft maar zonder instellingen: de standen, het tempo en de proefknoppen van v1.67/v1.68 werkten op de iPhone niet goed en zijn verwijderd, ook uit de changelog |
 | v1.69 | Spreekoefeningen (`speech.js`, `renderSpeak`: speak-word, speak-sentence, speak-translate; instelling `speaking`) + welkomstscherm met de naamvraag als eerste scherm (`screen-welcome`) |
 | v1.68 | iPhone-trillingen hersteld: v1.67 zette dezelfde schakelaar elke 18 ms om en dat gaf geen enkele tik; nu 8 schakelaars om de beurt, 60 ms uit elkaar, tempo instelbaar (`hapticsGap` 35/60/100) |
