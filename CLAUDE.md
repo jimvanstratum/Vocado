@@ -59,7 +59,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.73**, cache buster **?v=67**
+- Huidige versie: **v1.74**, cache buster **?v=68**
 
 ### Build & deploy
 
@@ -135,7 +135,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.73)
+## Huidige staat (v1.74)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -181,6 +181,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | `category-sort` | Categorie sorteren: 6 woorden (2 categorieën × 3) aan de juiste categorie toewijzen (v1.42) |
 | `conjugation` | Vervoegen: infinitief + persoon + tijd, kies (MC) of typ de vorm; bij fout het volledige schema (v1.45) |
 | `reading` | Leestekst: tekst van het blok met 3 meerkeuze-begripsvragen (NL), alleen in de toetsles (v1.45) |
+| `say-word` / `say-sentence` | Nazeggen zonder microfoon (v1.74, `renderSay`): luisteren, hardop zeggen, 'Ik heb het gezegd' → voorbeeld nog een keer → zelf kiezen tussen 'Ging goed' en 'Nog een keer' (dan langzamer, snelheid × 0,75). Gebruikt alleen het afspelen van de stem en werkt dus ook in de iPhone-app. Zelfbeoordeling: geen SRS, geen `recordAnswer` (net als flashcards), XP 2 (woord) / 3 (zin). Per les 1 + 1 (zin 3–9 woorden), alleen als er een stem is (`sayEnabled()`), niet in de herhaling, en niet als de spreekoefeningen met microfoon aan staan (dan komen die ervoor in de plaats). 'Ik kan nu niet praten' → een uur lang terugval op typen of woordvolgorde (`_sayOffUntil`; ook gezet door dezelfde knop in de microfoonoefening). Instelling `sayAloud` (standaard aan; **geen default in settings.js**, de code leest `!== false`, zodat settings.js en alles wat het importeert geen nieuw `?v=` nodig had) |
 | `speak-word` / `speak-sentence` / `speak-translate` | Spreken (v1.69, `renderSpeak`): woord nazeggen, voorbeeldzin hardop zeggen, of (alleen in de herhaling) het woord zeggen bij de Nederlandse vertaling. Drie pogingen; `spokenMatches` vergelijkt alle alternatieven van de herkenning mild (lidwoord mag ontbreken, Levenshtein). Mislukt nazeggen telt niet als fout en raakt het herhaalschema niet; mislukt `speak-translate` wel. Geen microfoon/toestemming of 'Ik kan nu niet praten' → rest van de sessie terugval op typen (woord) of woordvolgorde (zin). Per les 1 speak-word + 1 speak-sentence (zin ≤ 9 woorden). **Proef, standaard uit (v1.73)**: alleen na een geslaagde microfoontest in Instellingen (`speakingOn`). In de iPhone/iPad-app op het beginscherm werkt het niet (stem niet opgepikt, daarna geblokkeerd scherm) en wordt de herkenning nooit aangeroepen; in Safari op iPhone en op Android is het niet op een toestel getest |
 | `grammar` | Grammaticakaart met uitleg (tussen oefeningen) |
 | `intro` | Les-introductiekaart (eerste kaart van elke les) |
@@ -278,6 +279,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.74 | Nazeggen zonder microfoon (`renderSay`: say-word, say-sentence; instelling `sayAloud`). De spraakherkenning in de iPhone-app is niet te repareren: Apple biedt die daar niet (WebKit-bug 225298). De herkenning blijft als proef 'Spreken met microfoon' voor Safari/Android |
 | v1.73 | **Menubalk bovenaan hersteld** (losse `</div>` uit v1.70 in het instellingenscherm; `build.py` controleert nu de nesting van index.html en dat de menubalk binnen `#app` staat). Spreekoefeningen teruggezet naar **proef, standaard uit** (`speakingOn`, pas aan na een geslaagde microfoontest in Instellingen) en **geblokkeerd in de iPhone/iPad-app op het beginscherm** (`iosStandalone()` in speech.js): daar hoorde de herkenning niets en blokkeerde daarna het scherm. Uit de changelog gehaald tot het op een toestel bewezen werkt |
 | v1.72 | Spreekoefening kon blijven hangen op 'Ik luister…': waakhonden in `speech.js` (4 s niet gestart → 'failed', 9 s + 1,5 s → afsluiten), tweede tik op de microfoon stopt, twee keer niets gehoord → terugval |
 | v1.71 | Les na bijwerken/sluiten: `savePartialNow()` bewaart de les ook bij `pagehide` en vóór een uitgestelde update; een niet-afgeronde les krijgt altijd alle woorden (`forceAll`). Voorheen: woorden al 'gezien' → lege rij → afsluitscherm met 0/0 en de les telde als afgerond |
@@ -340,7 +342,7 @@ Gebruik dit als maatlat bij het plannen van content en features.
 | **Lezen** | 30 leesteksten in de toetslessen (v1.45) + voorbeeldzinnen | Meer teksten per les, dialogen |
 | **Luisteren** | TTS per woord/zin | Dialogen (doel: 100–200 stuks) |
 | **Schrijven** | Type-oefening (los woord) | Zinnen typen, e-mails, meningen |
-| **Spreken** | Spreekoefeningen met spraakherkenning (v1.69) | Uitspraakfeedback, rollenspellen |
+| **Spreken** | Nazeggen met zelfbeoordeling (v1.74); spraakherkenning als proef (v1.69) | Uitspraakfeedback, rollenspellen |
 
 ### Studietijd per niveau (Council of Europe)
 

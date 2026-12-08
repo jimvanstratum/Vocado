@@ -9,7 +9,7 @@ import { speechWhyNot, listen, stopListening } from './speech.js?v=6';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=38';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderSay, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=39';
 import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=26';
 import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=8';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
@@ -952,6 +952,7 @@ function renderExercise() {
   else if (exercise.type === 'conjugation')         renderConjugation(exercise, container, onDone);
   else if (exercise.type === 'reading')             renderReading(exercise, container, onDone);
   else if (exercise.type.startsWith('speak-'))      renderSpeak(exercise, container, onDone);
+  else if (exercise.type.startsWith('say-'))        renderSay(exercise, container, onDone);
   else if (exercise.type === 'grammar')             renderGrammarCard(exercise.grammarNote, container, onDone);
 }
 
@@ -1262,6 +1263,7 @@ function renderSettings() {
     newBtn.addEventListener('click', () => { saveSettings({ [key]: val }); if (val) demo(); renderSettings(); });
   });
   onOff('.sounds-btn', 'sounds', () => playSound('correct', true));
+  onOff('.sayaloud-btn', 'sayAloud', () => {});   // v1.74: nazeggen zonder microfoon, standaard aan
   // v1.73: spreekoefeningen zijn een proef en staan standaard uit. 'Aan' doet eerst een microfoontest:
   // alleen als de herkenning op dit toestel echt iets verstaat, komen de oefeningen in de lessen.
   const spWhy = speechWhyNot(), spOn = !spWhy && settings.speakingOn === true;
@@ -1272,7 +1274,7 @@ function renderSettings() {
     ? 'Werkt niet in de app op het beginscherm van een iPhone of iPad: daar kan de app je stem niet horen. Je krijgt geen spreekoefeningen.'
     : spWhy
       ? 'Deze browser kan geen spraak herkennen. Je krijgt geen spreekoefeningen.'
-      : 'Zeg woorden en zinnen hardop; de app luistert of het klopt. Werkt niet op elk toestel, daarom test de app eerst je microfoon. Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google; Vocado bewaart niets.';
+      : 'In plaats van zelf vergelijken luistert de app of het klopt. Werkt niet op elk toestel, daarom test de app eerst je microfoon. Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google; Vocado bewaart niets.';
   document.querySelectorAll('.speaking-btn').forEach(btn => {
     const on = btn.dataset.on === '1';
     btn.classList.toggle('active', on === spOn);
