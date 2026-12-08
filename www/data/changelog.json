@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.69",
+    "date": "2026-12-08",
+    "title": "Spreken oefenen en een eigen welkomstscherm",
+    "items": [
+      "Nieuw: spreekoefeningen. Zeg een woord na, zeg een zin hardop, of zeg bij de herhaling zelf het woord dat bij de Nederlandse vertaling hoort. De app luistert of het klopt en je krijgt drie pogingen.",
+      "Kun je even niet praten? Tik op 'Ik kan nu niet praten' en je krijgt de rest van de sessie gewone oefeningen. Helemaal uitzetten kan bij Instellingen › Geluid en trillingen › Spreekoefeningen.",
+      "Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google. Vocado neemt niets op en bewaart niets.",
+      "Nieuwe gebruikers zien eerst een eigen welkomstscherm waar Vocado naar je naam vraagt, en kiezen daarna pas een taal."
+    ]
+  },
+  {
     "version": "1.68",
     "date": "2026-12-07",
     "title": "Trillingen op de iPhone hersteld",

@@ -12,6 +12,7 @@ const SETTINGS_DEFAULTS = {
   placementDone:  false, // plaatsingstoets al afgerond?
   theme:          'auto', // 'auto' | 'light' | 'dark'
   playful:        true,   // v1.64: speelse modus (mascotte, animaties, plaatjes); uit te zetten in Instellingen
+  speaking:       true,   // v1.69: spreekoefeningen (spraakherkenning van het toestel)
   sounds:         true,   // v1.65: geluidseffecten (goed/fout, reeks, les afgerond)
   haptics:        true,   // v1.65: trillingen bij antwoorden
   hapticsLevel:   'strong', // v1.67: 'strong' | 'light'

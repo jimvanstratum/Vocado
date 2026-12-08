@@ -11,7 +11,7 @@
  * Patronen worden op iPhone dus een reeks losse tikken; een stevige trilling is een snelle reeks (zie iosTimes). Op toestellen zonder één van beide gebeurt er niets.
  */
 
-import { getSettings } from './settings.js?v=23';
+import { getSettings } from './settings.js?v=24';
 
 // Alles in één afgesloten blok (de productie-build plakt alle modules in één bestand; zie build.py).
 const Fx = (() => {

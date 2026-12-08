@@ -32,6 +32,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 | `www/js/lang.js` | Taalconfiguratie `LANGS` (naam, vlag, TTS-code, lidwoorden, opslagsleutels) + actieve taal |
 | `www/js/conjugation_es.js` | Spaanse vervoegingsmotor (presente, perfecto, imperfecto, futuro, indefinido, condicional, subjuntivo presente, pluscuamperfecto, imperfecto de subjuntivo `subj_imperf`); `esPickTense(word)` kiest de tijd per niveau/les |
 | `www/js/conjugation_en.js` | Engelse vervoegingsmotor (present simple, present continuous, past simple, will, present perfect); `enPickTense` volgt de lessen: A1 alleen present simple (vanaf les 36), A2 past simple vanaf les 62, will vanaf 64, present perfect vanaf 91, B1 alles. He/she vaker dan toeval (`enPickPerson`), eigen foute vormen voor meerkeuze (`enDistractors`) |
+| `www/js/speech.js` | Spraakherkenning voor de spreekoefeningen (v1.69): `speechSupported()`, `speechEnabled()` (ondersteund + instelling `speaking` + niet uitgezet voor deze sessie), `listen(taal, {onInterim, onFinal, onError})`, `speechOffForSession()`. Gebruikt `SpeechRecognition`/`webkitSpeechRecognition`; Firefox heeft die niet |
 | `www/js/fx.js` | Geluidseffecten (Web Audio, ter plekke opgewekt) en trillingen (`navigator.vibrate`; op iPhone de tik van een schakelaar). Instellingen `sounds` en `haptics`, los van de speelse modus. Luistert naar `vocado-answer`, `vocado-flip`, `vocado-trick`; `feedback('complete')` na een les |
 | `www/js/mascot.js` | Speelse modus (v1.64): de avocado als inline SVG uit de logo-vormen, gezichten, accessoires, reacties, deeltjes, afsluitscènes, maatje op home, lopertje op de voortgangsbalk. CSS-animaties staan in index.html (blok 'SPEELSE MODUS') |
 | `www/js/exercises.js` | Alle oefentypes (rendering + interactie) |
@@ -58,7 +59,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.68**, cache buster **?v=62**
+- Huidige versie: **v1.69**, cache buster **?v=63**
 
 ### Build & deploy
 
@@ -134,7 +135,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.68)
+## Huidige staat (v1.69)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -180,6 +181,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | `category-sort` | Categorie sorteren: 6 woorden (2 categorieën × 3) aan de juiste categorie toewijzen (v1.42) |
 | `conjugation` | Vervoegen: infinitief + persoon + tijd, kies (MC) of typ de vorm; bij fout het volledige schema (v1.45) |
 | `reading` | Leestekst: tekst van het blok met 3 meerkeuze-begripsvragen (NL), alleen in de toetsles (v1.45) |
+| `speak-word` / `speak-sentence` / `speak-translate` | Spreken (v1.69, `renderSpeak`): woord nazeggen, voorbeeldzin hardop zeggen, of (alleen in de herhaling) het woord zeggen bij de Nederlandse vertaling. Drie pogingen; `spokenMatches` vergelijkt alle alternatieven van de herkenning mild (lidwoord mag ontbreken, Levenshtein). Mislukt nazeggen telt niet als fout en raakt het herhaalschema niet; mislukt `speak-translate` wel. Geen microfoon/toestemming of 'Ik kan nu niet praten' → rest van de sessie terugval op typen (woord) of woordvolgorde (zin). Per les 1 speak-word + 1 speak-sentence (zin ≤ 9 woorden). **Niet op een telefoon getest**; in de geïnstalleerde iPhone-app kan `webkitSpeechRecognition` geweigerd worden (dan volgt de terugval) |
 | `grammar` | Grammaticakaart met uitleg (tussen oefeningen) |
 | `intro` | Les-introductiekaart (eerste kaart van elke les) |
 
@@ -210,6 +212,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 - **Achievements**: badge-systeem met vergrendelde/behaalde badges
 - **Settings**: thema, TTS-snelheid, dagdoel, data-reset
 - **Placement**: plaatsingstoets (15 vragen, 5 groepen van A1-lessen)
+- **Welcome** (v1.69): eerste scherm voor nieuwe gebruikers (geen naam en `nameAsked` niet gezet): mascotte, 'Hoe mogen we je noemen?', daarna de taalkeuze. De naamvraag staat niet meer op het taalkeuzescherm
 - **Lang**: taalkeuze bij eerste start (Italiaans, Spaans, Engels; Frans 'binnenkort'); wisselen via de vlagknop op het homescherm of Instellingen › Taal
 
 ### Overige features
@@ -275,6 +278,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.69 | Spreekoefeningen (`speech.js`, `renderSpeak`: speak-word, speak-sentence, speak-translate; instelling `speaking`) + welkomstscherm met de naamvraag als eerste scherm (`screen-welcome`) |
 | v1.68 | iPhone-trillingen hersteld: v1.67 zette dezelfde schakelaar elke 18 ms om en dat gaf geen enkele tik; nu 8 schakelaars om de beurt, 60 ms uit elkaar, tempo instelbaar (`hapticsGap` 35/60/100) |
 | v1.67 | Trillingen opnieuw opgezet (`fx.js`): eigen ritme per moment, standen Stevig/Licht/Uit (`hapticsLevel`), proefknoppen in Instellingen, geen trilling meer bij flashcards |
 | v1.66 | Engels compleet t/m B1: A2 (les 61–120) en B1 (121–300), 1920 nieuwe woorden, 24 leesteksten; Engelse motor: 25 extra onregelmatige werkwoorden, toestandswerkwoorden zonder present continuous (`STATIVE`), uitdrukkingen met een ding als onderwerp uitgesloten (`NO_PERSON`); meer plaatjes bij Italiaans (518) en Spaans (530) via `add_emoji.py`; alle modules een hoger `?v=` |
@@ -332,7 +336,7 @@ Gebruik dit als maatlat bij het plannen van content en features.
 | **Lezen** | 30 leesteksten in de toetslessen (v1.45) + voorbeeldzinnen | Meer teksten per les, dialogen |
 | **Luisteren** | TTS per woord/zin | Dialogen (doel: 100–200 stuks) |
 | **Schrijven** | Type-oefening (los woord) | Zinnen typen, e-mails, meningen |
-| **Spreken** | — | Uitspraakfeedback, rollenspellen |
+| **Spreken** | Spreekoefeningen met spraakherkenning (v1.69) | Uitspraakfeedback, rollenspellen |
 
 ### Studietijd per niveau (Council of Europe)
 

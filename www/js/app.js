@@ -3,14 +3,15 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=25';
-import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=4';
+import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=26';
+import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=5';
+import { speechSupported, stopListening } from './speech.js?v=1';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=32';
-import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=23';
-import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=5';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=33';
+import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=24';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=6';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
@@ -207,6 +208,7 @@ function getLevelBadge()    { return $id('lesson-level-badge'); }
 // ─── ROUTER ──────────────────────────────────────────────────────────────────
 export function navigate(screen, data = {}) {
   stopSpeech();
+  stopListening();
 
   // v1.51: uitgestelde app-update toepassen zodra de gebruiker een les/toets verlaat
   if (window._vocadoUpdatePending && !['lesson', 'review', 'placement'].includes(screen)) {
@@ -235,9 +237,9 @@ export function navigate(screen, data = {}) {
 
   // Bottom nav: settings, placement en lang zijn "overlay-schermen" zonder nav highlight
   const navScreen = (['review','lesson'].includes(screen))           ? 'home'
-                  : (['settings','placement','lang'].includes(screen)) ? ''
+                  : (['settings','placement','lang','welcome'].includes(screen)) ? ''
                   : screen;  // 'home', 'stats', 'achievements', 'dictionary'
-  const showNav = !['lesson', 'review', 'settings', 'placement', 'lang'].includes(screen);
+  const showNav = !['lesson', 'review', 'settings', 'placement', 'lang', 'welcome'].includes(screen);
   document.body.classList.toggle('show-nav', showNav);
   document.querySelectorAll('.nav-btn[data-screen]').forEach(b =>
     b.classList.toggle('active', navScreen !== '' && b.dataset.screen === navScreen)
@@ -258,6 +260,8 @@ export function navigate(screen, data = {}) {
   if (screen === 'stats')        renderStats();
   if (screen === 'achievements') renderAchievements();
   if (screen === 'settings')     renderSettings();
+  if (screen === 'welcome')      renderWelcome();
+  if (screen === 'lang')         renderLangScreen();
   if (screen === 'placement')    renderPlacement();
   if (screen === 'dictionary')   renderDictionary();
 }
@@ -931,6 +935,7 @@ function renderExercise() {
   else if (exercise.type === 'category-sort')       renderCategorySort(exercise, container, onDone);
   else if (exercise.type === 'conjugation')         renderConjugation(exercise, container, onDone);
   else if (exercise.type === 'reading')             renderReading(exercise, container, onDone);
+  else if (exercise.type.startsWith('speak-'))      renderSpeak(exercise, container, onDone);
   else if (exercise.type === 'grammar')             renderGrammarCard(exercise.grammarNote, container, onDone);
 }
 
@@ -1240,6 +1245,12 @@ function renderSettings() {
     newBtn.addEventListener('click', () => { saveSettings({ [key]: val }); if (val) demo(); renderSettings(); });
   });
   onOff('.sounds-btn', 'sounds', () => playSound('correct', true));
+  // v1.69: spreekoefeningen
+  onOff('.speaking-btn', 'speaking', () => {});
+  const sps = $id('speaking-sub');
+  if (sps) sps.textContent = speechSupported()
+    ? 'Zeg woorden en zinnen hardop; de app luistert of het klopt. Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google. Vocado neemt niets op en bewaart niets.'
+    : 'Deze browser kan geen spraak herkennen, dus spreekoefeningen worden overgeslagen. Het werkt in Safari op de iPhone en in Chrome.';
   // v1.67: trillingen in drie standen + proefknoppen (de proef trilt altijd, ook als trillen uit staat, en speelt het geluid erbij)
   const hLevel = settings.haptics === false ? 'off' : (settings.hapticsLevel === 'light' ? 'light' : 'strong');
   document.querySelectorAll('.haptics-btn').forEach(btn => {
@@ -1689,10 +1700,27 @@ async function switchLang(code) {
   applyLangUI();
   navigate(isPlacementDone() ? 'home' : 'placement');
 }
+// ── v1.69: welkomstscherm — het eerste scherm voor nieuwe gebruikers, met alleen de vraag naar de naam ──
+function renderWelcome() {
+  const mas = $id('welcome-mas');
+  if (mas) mas.innerHTML = isPlayful() ? mascotSVG({ mood: 'happy', acc: ['flower'], anim: 'wave', size: 150 }) : ($id('lang-logo')?.innerHTML || '');
+  const input = $id('welcome-name'), go = $id('welcome-go'), skip = $id('welcome-skip');
+  if (!input || !go) return;
+  input.value = getName();
+  const sync = () => { go.disabled = !input.value.trim(); };
+  const next = (save) => {
+    if (save && input.value.trim()) setName(input.value); else saveSettings({ nameAsked: true });
+    input.blur();
+    navigate('lang');
+  };
+  input.oninput = sync;
+  input.onkeydown = e => { if (e.key === 'Enter' && input.value.trim()) next(true); };
+  go.onclick = () => next(true);
+  if (skip) skip.onclick = () => next(false);
+  sync();
+}
+
 function chooseLang(code) {
-  // v1.65: de naam die bij de taalkeuze is ingevuld (mag leeg blijven)
-  const typed = $id('lang-name-input')?.value || '';
-  if (typed.trim()) setName(typed); else saveSettings({ nameAsked: true });
   switchLang(code);
 }
 
@@ -1713,8 +1741,8 @@ function applyLangUI() {
 function renderLangScreen() {
   const grid = $id('lang-grid');
   if (!grid) return;
-  const nameIn = $id('lang-name-input');
-  if (nameIn && !nameIn.value) nameIn.value = getName();
+  const tag = $id('lang-tagline');
+  if (tag) tag.textContent = getName() ? `Hoi ${getName()}! Welke taal wil je leren?` : 'Kies een taal om te beginnen';
   grid.innerHTML = Object.values(LANGS).map(L => `
     <button class="lang-card lang-available" data-lang="${L.code}">
       <span class="lang-flag">${L.flag}</span>
@@ -2000,7 +2028,7 @@ async function init() {
   // Bestaande Italiaanse gebruikers (van vóór v1.48) hebben nooit een taal gekozen: neem Italiaans aan
   if (!hasChosenLang() && isPlacementDone()) setActiveLangCode('it');
 
-  if (!hasChosenLang())        navigate('lang');
+  if (!hasChosenLang())        navigate(!getName() && !getSettings().nameAsked ? 'welcome' : 'lang');
   else if (!isPlacementDone()) navigate('placement');
   else                         navigate('home');
 }

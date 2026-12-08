@@ -1,13 +1,15 @@
 /**
  * Exercises — Sprint 10
  * Types: flashcard, multiple-choice, listen-choose, listen-type, type, word-order, sentence-choice,
- * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro
+ * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro,
+ * speak-word, speak-sentence, speak-translate (v1.69)
  */
 
-import { speak, isTTSAvailable, getTTSRate } from './audio.js?v=25';
+import { speak, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=26';
+import { speechEnabled, speechOffForSession, listen, stopListening } from './speech.js?v=1';
 import { updateWordState, qualityFromResult } from './srs.js?v=22';
 import { recordAnswer } from './progress.js?v=21';
-import { introMascot, wordEmoji } from './mascot.js?v=5';
+import { introMascot, wordEmoji } from './mascot.js?v=6';
 import { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors } from './conjugation_en.js?v=3';
 import { getLang } from './lang.js?v=4';
 import { ES_PRONOUNS, ES_TENSE_LABELS, esIsConjugatable, esCanUseTense, esConjugateAccepted, esPickTense } from './conjugation_es.js?v=4';
@@ -627,6 +629,155 @@ export function renderSentenceDictation(exercise, container, onComplete) {
 }
 
 
+// ─── Spreken (v1.69) ──────────────────────────────────────────────────────────
+
+/** Gesproken tekst vergelijkbaar maken: kleine letters, geen accenten, leestekens of streepjes. */
+function normSpoken(str) {
+  return normalize(str || '').replace(/[¿¡"“”«»()]/g, '').replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Past wat de herkenning verstond bij het doel? De herkenning geeft meerdere mogelijkheden; de beste telt.
+ * Bij een los woord mag het lidwoord (of 'to') ontbreken en mag er iets omheen gezegd zijn.
+ * @returns {'correct'|'wrong'}
+ */
+function spokenMatches(alternatives, target, isSentence) {
+  const want = normSpoken(target);
+  const bare = normSpoken(stripArticle(target));
+  for (const alt of alternatives) {
+    const got = normSpoken(alt);
+    if (!got) continue;
+    if (isSentence) {
+      if (checkSentenceAnswer(got, want) !== 'wrong') return 'correct';
+      continue;
+    }
+    for (const w of [want, bare]) {
+      if (!w) continue;
+      const tol = w.length >= 5 ? Math.max(1, Math.floor(w.length / 5)) : 0;   // korte woorden exact: 'pane' is niet 'cane'
+      if (levenshtein(got, w) <= tol) return 'correct';
+      // iets ervoor of erna gezegd ('eh, il cane'): het doel moet als hele woorden voorkomen
+      if (w.length >= 3 && (' ' + got + ' ').includes(' ' + w + ' ')) return 'correct';
+    }
+  }
+  return 'wrong';
+}
+
+/**
+ * Spreekoefening in drie vormen:
+ *  - speak-word:      je ziet en hoort het woord en zegt het na;
+ *  - speak-sentence:  je ziet de voorbeeldzin en zegt hem hardop;
+ *  - speak-translate: je ziet alleen het Nederlands en zegt het woord in de doeltaal.
+ * Drie pogingen. Lukt het niet, dan telt dat bij nazeggen niet als fout (de herkenning kan ernaast zitten);
+ * bij speak-translate wel, want daar moest je het woord zelf weten.
+ * Zonder werkende microfoon: gewone typ- of woordvolgorde-oefening.
+ */
+export function renderSpeak(exercise, container, onComplete) {
+  const { word, type } = exercise;
+  const L = getLang();
+  const isSentence = type === 'speak-sentence';
+  const isTranslate = type === 'speak-translate';
+  const target = isSentence ? word.ex : word.it;
+
+  const fallback = () => {
+    stopListening();
+    if (isSentence) renderWordOrder(exercise, container, onComplete);
+    else renderTypeExercise(exercise, container, onComplete);
+  };
+  if (!speechEnabled() || !target) { fallback(); return; }
+
+  const hasTTS = isTTSAvailable();
+  const label = isSentence ? 'Zeg deze zin hardop' : isTranslate ? `Zeg het in het ${L.name}` : 'Zeg het woord na';
+  container.innerHTML = `
+    <div class="ex-label">${label}</div>
+    <div class="sp-card">
+      ${isTranslate ? wordEmoji(word, 'sm') : ''}
+      ${isTranslate
+        ? `<div class="sp-target">${word.nl}</div>`
+        : `<div class="sp-target${isSentence ? ' sp-sentence' : ''}">${target}</div>
+           ${!isSentence && word.ph ? `<div class="sp-ph">[${word.ph}]</div>` : ''}
+           <div class="sp-nl">${isSentence ? (word.exNl || '') : word.nl}</div>`}
+      ${hasTTS && !isTranslate ? `<button class="sp-listen-btn" id="sp-tts">🔊 Luister</button>` : ''}
+    </div>
+    <button class="sp-mic" id="sp-mic" aria-label="Tik en spreek"><span class="sp-mic-icon">🎤</span></button>
+    <div class="sp-status" id="sp-status">Tik op de microfoon en spreek</div>
+    <div class="sp-heard" id="sp-heard"></div>
+    <button class="type-skip-btn" id="sp-skip">Ik kan nu niet praten →</button>
+    <div class="type-feedback" id="sp-feedback"></div>
+    <button class="ex-next-btn" id="ex-next" style="display:none">Volgende →</button>
+  `;
+
+  const mic = container.querySelector('#sp-mic');
+  const status = container.querySelector('#sp-status');
+  const heard = container.querySelector('#sp-heard');
+  const fb = container.querySelector('#sp-feedback');
+  const skip = container.querySelector('#sp-skip');
+  const esc = t => (t || '').replace(/[<>&]/g, '');
+  let attempts = 0, done = false, listening = false;
+
+  if (hasTTS && !isTranslate) {
+    container.querySelector('#sp-tts').addEventListener('click', () => { if (!listening) speak(target); });
+    if (!isSentence) setTimeout(() => { if (!listening && !done) speak(target); }, 400);
+  }
+
+  const finish = (result, html, xp, countAnswer) => {
+    done = true; listening = false;
+    stopListening();
+    mic.classList.remove('listening'); mic.disabled = true; mic.classList.add('sp-done');
+    skip.style.display = 'none';
+    status.textContent = '';
+    fb.className = `type-feedback ${result} show`;
+    fb.innerHTML = html;
+    if (countAnswer) {
+      updateWordState(word.id, qualityFromResult(result));
+      recordAnswer(result === 'correct');
+    }
+    if (hasTTS && result !== 'correct') setTimeout(() => speak(target), 500);
+    setupNextBtn(container.querySelector('#ex-next'), () => onComplete({ result, word, xp }), result === 'correct');
+  };
+
+  const start = () => {
+    if (done || listening) return;
+    stopSpeech();   // anders hoort de microfoon de eigen stem van de app
+    listening = true;
+    mic.classList.add('listening');
+    status.textContent = 'Ik luister…';
+    heard.textContent = '';
+    listen(L.tts, {
+      onInterim: t => { heard.textContent = `“${t}”`; },
+      onFinal: alts => {
+        listening = false; mic.classList.remove('listening');
+        if (done) return;
+        attempts++;
+        heard.textContent = alts[0] ? `“${alts[0]}”` : '';
+        if (spokenMatches(alts, target, isSentence) === 'correct') {
+          finish('correct', `✓ Goed gezegd! <em>"${esc(target)}"</em>${isTranslate ? '' : ''}`, isSentence ? 6 : isTranslate ? 5 : 4, true);
+        } else if (attempts >= 3) {
+          if (isTranslate) finish('wrong', `✗ Het was: <strong>${esc(target)}</strong>`, 1, true);
+          else finish('close', `≈ Ik verstond iets anders. Luister nog eens: <strong>"${esc(target)}"</strong>`, 1, false);
+        } else {
+          status.textContent = `Dat verstond ik anders. Probeer het nog eens (${attempts} van 3)`;
+          if (hasTTS && !isTranslate) setTimeout(() => { if (!listening && !done) speak(target); }, 300);
+        }
+      },
+      onError: code => {
+        listening = false; mic.classList.remove('listening');
+        if (done) return;
+        if (code === 'no-speech') { status.textContent = 'Ik hoorde niets. Tik en probeer het nog eens'; return; }
+        // geen toestemming, geen verbinding of niet beschikbaar: deze sessie verder zonder spreken
+        speechOffForSession();
+        status.textContent = code === 'denied'
+          ? 'De microfoon is niet beschikbaar. Je krijgt een andere oefening.'
+          : 'Spraakherkenning lukt nu niet. Je krijgt een andere oefening.';
+        setTimeout(() => { if (!done) { done = true; fallback(); } }, 1400);
+      },
+    });
+  };
+
+  mic.addEventListener('click', start);
+  skip.addEventListener('click', () => { if (done) return; done = true; speechOffForSession(); fallback(); });
+}
+
+
 /**
  * Categorie sorteren — wijs 6 woorden (2 categorieën × 3) toe aan de juiste categorie.
  */
@@ -780,6 +931,12 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   // Zinsdictee: max 2 per les, alleen als TTS beschikbaar
   if (ttsOk) pickSpread(newWords.filter(w => w.ex), 2).forEach(word => queue.push({ type: 'sentence-dictation', word, isNew: false }));
 
+  // Spreken (v1.69): per les één woord nazeggen en één zin hardop zeggen, als het toestel spraak kan herkennen
+  if (speechEnabled()) {
+    pickSpread(newWords, 1).forEach(word => queue.push({ type: 'speak-word', word, isNew: false }));
+    pickSpread(newWords.filter(w => w.ex && sentenceToTokens(w.ex).length <= 9), 1).forEach(word => queue.push({ type: 'speak-sentence', word, isNew: false }));
+  }
+
   // Koppelen: 1 groepsoefening per les met 4 willekeurige woorden uit de les
   if (newWords.length >= 4) {
     const matchWords = shuffleEx([...newWords]).slice(0, 4);
@@ -809,6 +966,10 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
       types.push('find-error');
     }
     if (canConjugate(word)) types.push('conjugation');
+    if (speechEnabled()) {   // v1.69: in de herhaling ook zelf het woord zeggen (zonder het te zien)
+      types.push('speak-translate');
+      if (word.ex && sentenceToTokens(word.ex).length <= 9) types.push('speak-sentence');
+    }
     const type = types[Math.floor(Math.random() * types.length)];
     queue.push({ type, word, isNew: false });
   });
@@ -829,7 +990,7 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   return [...flashcards, ...rest];
 }
 
-const SENTENCE_TYPES = new Set(['word-order', 'sentence-choice', 'fill-in-blank-mc', 'fill-in-blank-type', 'find-error', 'sentence-dictation']);
+const SENTENCE_TYPES = new Set(['word-order', 'sentence-choice', 'fill-in-blank-mc', 'fill-in-blank-type', 'find-error', 'sentence-dictation', 'speak-sentence']);
 
 /**
  * Zet een geschudde rij uit elkaar: nooit twee oefeningen over hetzelfde woord direct na elkaar, en tussen
