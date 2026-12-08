@@ -990,6 +990,103 @@ function onDone(result) {
   setTimeout(renderExercise, isMetaCard ? 0 : 250);
 }
 
+/**
+ * Microfoontest (proef, na v1.75): kan dit toestel de app laten opnemen? Staat los van de spraakherkenning
+ * (speech.js) en roept die nooit aan. Vier seconden opnemen, geluidssterkte meten, terug laten horen.
+ * Elke stap heeft een tijdklok en de microfoon wordt altijd weer losgelaten, ook bij een fout.
+ * Doel: weten of de app op het beginscherm van de iPhone van Jim de microfoon krijgt, vóór we iets bouwen.
+ */
+function runMicTest() {
+  const out = $id('mic-out'), btn = $id('mic-btn'), player = $id('mic-player');
+  if (!out || !btn || btn.dataset.busy) return;
+  btn.dataset.busy = '1';
+  const lines = [];
+  const say = t => { lines.push(t); out.textContent = lines.join('\n'); out.style.display = ''; };
+  let stream = null, ctx = null, levelIv = null, closed = false;
+  const timers = [];
+  const cleanup = () => {
+    if (closed) return; closed = true;
+    timers.forEach(clearTimeout); clearInterval(levelIv);
+    try { stream?.getTracks().forEach(t => t.stop()); } catch (e) { /* al gestopt */ }
+    try { ctx?.close(); } catch (e) { /* al dicht */ }
+    delete btn.dataset.busy; btn.textContent = 'Test de microfoon';
+  };
+  if (player) { player.pause(); player.style.display = 'none'; }
+  const standalone = navigator.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches;
+  const hasGUM = !!navigator.mediaDevices?.getUserMedia, hasRec = typeof MediaRecorder !== 'undefined';
+  say(`app op beginscherm: ${standalone ? 'ja' : 'nee'}`);
+  say(`microfoon opvragen kan: ${hasGUM ? 'ja' : 'NEE'} · opnemen kan: ${hasRec ? 'ja' : 'NEE'}`);
+  if (!hasGUM) { say('✗ Dit toestel geeft de app geen toegang tot de microfoon.'); cleanup(); return; }
+  // de geluidsmeter moet tijdens de tik worden aangemaakt, anders weigert iOS hem
+  const AC = window.AudioContext || window.webkitAudioContext;
+  try { ctx = AC ? new AC() : null; } catch (e) { ctx = null; }
+  btn.textContent = 'Bezig…';
+  say('1. Toestemming vragen…');
+  let settled = false;
+  timers.push(setTimeout(() => {
+    if (settled) return; settled = true;
+    say('✗ Na 20 seconden geen antwoord op de vraag om toestemming.'); cleanup();
+  }, 20000));
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(s => {
+    if (settled) { s.getTracks().forEach(t => t.stop()); return; }   // te laat: meteen weer loslaten
+    settled = true; stream = s;
+    const tr = s.getAudioTracks()[0];
+    say(`✓ Microfoon open: ${tr?.label || 'zonder naam'}${tr?.muted ? ' (gedempt)' : ''}`);
+    let peak = 0;
+    if (ctx) {
+      try {
+        ctx.resume?.();
+        const analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
+        ctx.createMediaStreamSource(s).connect(analyser);
+        const buf = new Uint8Array(analyser.fftSize);
+        levelIv = setInterval(() => {
+          analyser.getByteTimeDomainData(buf);
+          for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128));
+        }, 100);
+      } catch (e) { say(`(geluidsmeter lukt niet: ${e.name})`); }
+    }
+    let rec = null; const chunks = [];
+    if (hasRec) {
+      try {
+        rec = new MediaRecorder(s);
+        rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onerror = e => say(`✗ Fout tijdens opnemen: ${e.error?.name || 'onbekend'}`);
+        rec.start();
+      } catch (e) { say(`✗ Opnemen start niet: ${e.name}`); rec = null; }
+    }
+    say('2. Zeg nu iets, vier seconden lang…');
+    let finished = false;
+    const finish = () => {
+      if (finished) return; finished = true;
+      const level = Math.round(peak / 128 * 100);
+      const size = chunks.reduce((n, c) => n + c.size, 0);
+      say(`geluidssterkte: ${ctx ? level + '%' : 'niet gemeten'} · opname: ${size ? Math.round(size / 1024) + ' kB ' + (rec?.mimeType || '') : 'leeg'}`);
+      if (size && player) {
+        try {
+          player.src = URL.createObjectURL(new Blob(chunks, { type: rec?.mimeType || chunks[0].type || 'audio/mp4' }));
+          player.style.display = '';
+          say('3. Tik hieronder op afspelen. Hoor je jezelf terug?');
+        } catch (e) { say(`✗ Afspelen lukt niet: ${e.name}`); }
+      }
+      say(!size ? '✗ Uitslag: er is niets opgenomen.'
+        : ctx && level < 3 ? '✗ Uitslag: er is opgenomen, maar het was stil. De microfoon geeft geen geluid door.'
+        : '✓ Uitslag: er is geluid opgenomen. Sluit de app nu helemaal af, open hem opnieuw en doe de test nog één keer.');
+      cleanup();
+    };
+    timers.push(setTimeout(() => {
+      if (rec && rec.state !== 'inactive') {
+        rec.onstop = finish;
+        try { rec.stop(); } catch (e) { /* al gestopt */ }
+        setTimeout(finish, 2000);   // komt er geen 'gestopt', dan zelf afronden
+      } else finish();
+    }, 4000));
+  }).catch(e => {
+    if (settled) return; settled = true;
+    say(`✗ Geen microfoon: ${e.name}${e.message ? ' (' + String(e.message).slice(0, 80) + ')' : ''}`);
+    cleanup();
+  });
+}
+
 // Ga één oefening terug — antwoord blijft bewaard (vergrendelde weergave)
 function goBack() {
   stopListening();        // een lopende spreekoefening mag niet doorlopen op een kaart die uit beeld is
@@ -1830,6 +1927,7 @@ async function init() {
     out.textContent = lines.join('\n');
     out.style.display = out.style.display === 'none' ? '' : 'none';
   });
+  $id('mic-btn')?.addEventListener('click', runMicTest);
   $id('lang-modal-close')?.addEventListener('click', closeLangModal);
   $id('lang-modal')?.addEventListener('click', e => { if (e.target.id === 'lang-modal') closeLangModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLangModal(); });

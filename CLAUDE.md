@@ -59,7 +59,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.75**, cache buster **?v=69**
+- Huidige versie: **v1.75**, cache buster **?v=70** (de microfoontest is zonder nieuw versienummer en zonder changelog-regel uitgebracht: proef)
 
 ### Build & deploy
 
@@ -278,6 +278,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.75 + proef | **Microfoontest** onder Instellingen › Over Vocado (`runMicTest` in app.js): `getUserMedia` + `MediaRecorder`, vier seconden, geluidssterkte via `AnalyserNode`, terughoren via `<audio>`. Roept de spraakherkenning nooit aan. Doel: weten of de iPhone-app op het beginscherm kan opnemen, vóór er een eigen herkenning (bijv. Whisper in de browser) wordt gebouwd. Uitslag van Jim nog niet binnen. Weghalen zodra de vraag beantwoord is |
 | v1.75 | Nazeggen zonder microfoon (v1.74: `say-word`/`say-sentence`, luisteren, hardop zeggen, zelf beoordelen) **weer verwijderd**: Jim vond het een stomme lesvorm. Niet opnieuw voorstellen. `resumeLesson` zet bewaarde `say-*`-items om naar typen/woordvolgorde. De spraakherkenning in de iPhone-app is niet te repareren: Apple biedt die daar niet (WebKit-bug 225298) |
 | v1.73 | **Menubalk bovenaan hersteld** (losse `</div>` uit v1.70 in het instellingenscherm; `build.py` controleert nu de nesting van index.html en dat de menubalk binnen `#app` staat). Spreekoefeningen teruggezet naar **proef, standaard uit** (`speakingOn`, pas aan na een geslaagde microfoontest in Instellingen) en **geblokkeerd in de iPhone/iPad-app op het beginscherm** (`iosStandalone()` in speech.js): daar hoorde de herkenning niets en blokkeerde daarna het scherm. Uit de changelog gehaald tot het op een toestel bewezen werkt |
 | v1.72 | Spreekoefening kon blijven hangen op 'Ik luister…': waakhonden in `speech.js` (4 s niet gestart → 'failed', 9 s + 1,5 s → afsluiten), tweede tik op de microfoon stopt, twee keer niets gehoord → terugval |

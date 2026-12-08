@@ -1589,6 +1589,13 @@
         <button class="settings-seg-btn" id="diag-btn" style="width:100%;margin-top:0">Toon meetwaarden</button>
         <pre class="diag-out" id="diag-out" style="display:none"></pre>
       </div>
+      <div class="settings-row">
+        <div class="settings-row-label">🎤 Microfoontest <span class="proef-badge">proef</span></div>
+        <div class="settings-row-sub">Neemt vier seconden op en laat het je terughoren. Alleen om te zien of dit toestel de app laat opnemen; er wordt niets bewaard of verstuurd.</div>
+        <button class="settings-seg-btn" id="mic-btn" style="width:100%;margin-top:0">Test de microfoon</button>
+        <pre class="diag-out" id="mic-out" style="display:none"></pre>
+        <audio id="mic-player" controls playsinline style="display:none;width:100%;margin-top:10px"></audio>
+      </div>
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
@@ -1794,7 +1801,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=69';
+  import './js/app.js?v=70';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {
