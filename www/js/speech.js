@@ -10,7 +10,7 @@
  * geïnstalleerde app), dan schakelen de spreekoefeningen voor de rest van de sessie over op een gewone oefening.
  */
 
-import { getSettings } from './settings.js?v=24';
+import { getSettings } from './settings.js?v=25';
 
 // Alles in één afgesloten blok (de productie-build plakt alle modules in één bestand; zie build.py).
 const Speech = (() => {

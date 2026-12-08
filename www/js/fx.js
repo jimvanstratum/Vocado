@@ -1,6 +1,6 @@
 /**
  * Fx — geluidseffecten en trillingen (v1.65). Los van de speelse modus en los van elkaar aan/uit te zetten
- * (Instellingen › Geluid en trillingen: `sounds`, `haptics`).
+ * (`sounds` in Instellingen; trillen staat altijd aan en heeft sinds v1.70 geen knop meer).
  *
  * Geluid: korte tonen via Web Audio, ter plekke opgewekt (geen bestanden, dus ook offline). Eén gedeelde
  * AudioContext, die bij de eerste aanraking wordt ontgrendeld (iOS speelt anders niets af). De stille-knop
@@ -8,16 +8,16 @@
  *
  * Trillen: `navigator.vibrate` (Android). iPhone kent die functie niet; daar gebruiken we de tik van een
  * schakelaar (`<input type="checkbox" switch>`, Safari 17.4+): een label aanklikken geeft één korte tik.
- * Patronen worden op iPhone dus een reeks losse tikken; een stevige trilling is een snelle reeks (zie iosTimes). Op toestellen zonder één van beide gebeurt er niets.
+ * Patronen worden op iPhone dus een reeks losse tikken (zie iosTimes). Op toestellen zonder één van beide gebeurt er niets.
  */
 
-import { getSettings } from './settings.js?v=24';
+import { getSettings } from './settings.js?v=25';
 
 // Alles in één afgesloten blok (de productie-build plakt alle modules in één bestand; zie build.py).
 const Fx = (() => {
   let ctx = null;
   const soundsOn  = () => getSettings().sounds !== false;
-  const hapticsOn = () => getSettings().haptics !== false;
+  const hapticsOn = () => true;   // v1.70: geen knop meer in Instellingen; een oude 'uit'-keuze zou anders niet meer terug te zetten zijn
 
   function audio() {
     if (ctx) return ctx;
@@ -87,9 +87,6 @@ const Fx = (() => {
     complete: [50, 80, 50, 80, 50, 80, 220],
     again:    [50, 130, 50],
   };
-  const strong = () => getSettings().hapticsLevel !== 'light';
-  // v1.68: een rij van schakelaars die om de beurt worden omgezet. Eén schakelaar die binnen zijn eigen animatie
-  // wordt teruggezet geeft op de iPhone géén tik (v1.67: 18 ms na elkaar op dezelfde schakelaar = niets te voelen).
   let _switches = null, _next = 0, _timers = [];
   function iosTick() {
     // Schakelaar-tik (Safari 17.4+). Op andere browsers is dit een onzichtbaar vinkje zonder effect.
@@ -116,21 +113,16 @@ const Fx = (() => {
   function hapticsSupported() { return canVibrate() || isIOS(); }
 
   /**
-   * iPhone kent maar één soort tik en geen sterkte. Een zwaardere of langere trilling maken we daarom van een
-   * reeks tikken: 45 ms → 2 tikken, 95 ms → 2, 220 ms → 5. Bij 'licht' is elke fase één tik.
-   * De afstand tussen de tikken (`hapticsGap`, standaard 60 ms) is instelbaar: te snel en de iPhone slikt ze in.
+   * iPhone kent maar één soort tik en geen sterkte: elke 'aan'-fase van het patroon wordt één tik.
+   * v1.67/v1.68 probeerden met snelle reeksen tikken een zwaardere trilling te maken (met standen en een tempo
+   * in Instellingen); op het toestel werkte dat niet goed, dus dat is in v1.70 weer weggehaald. Wat blijft is
+   * het ritme: 1 tik bij goed, 2 bij fout, een rijtje bij een reeks.
    * @returns {number[]} tijdstippen (ms na nu) waarop een tik moet komen
    */
-  const iosGap = () => { const g = Number(getSettings().hapticsGap); return g >= 20 && g <= 200 ? g : 60; };
-  function iosTimes(pat, isStrong, gap = iosGap()) {
+  const IOS_MIN_GAP = 110;   // sneller na elkaar en de iPhone slikt tikken in
+  function iosTimes(pat) {
     const times = []; let at = 0;
-    pat.forEach((ms, i) => {
-      if (i % 2 === 0) {
-        const n = isStrong ? Math.max(2, Math.min(5, Math.round(ms / 45))) : 1;
-        for (let k = 0; k < n; k++) times.push(at + k * gap);
-        at += n * gap;
-      } else at += Math.max(ms, Math.round(gap * 1.6));   // de pauze moet duidelijk langer zijn dan de afstand in een bons
-    });
+    pat.forEach((ms, i) => { if (i % 2 === 0) { times.push(at); at += ms; } else at += Math.max(ms, IOS_MIN_GAP - (pat[i - 1] || 0)); });
     return times;
   }
 
@@ -139,15 +131,10 @@ const Fx = (() => {
     if (!force && !hapticsOn()) return;
     const pat = PATTERNS[name];
     if (!pat) return;
-    const isStrong = strong();
-    if (canVibrate()) {
-      // licht: de 'aan'-fasen op 60%, pauzes gelijk (het ritme blijft herkenbaar)
-      try { navigator.vibrate(isStrong ? pat : pat.map((ms, i) => (i % 2 === 0 ? Math.max(20, Math.round(ms * 0.6)) : ms))); } catch (e) {}
-      return;
-    }
+    if (canVibrate()) { try { navigator.vibrate(pat); } catch (e) {} return; }
     if (!isIOS()) return;
     _timers.forEach(clearTimeout); _timers = [];   // een nieuwe trilling breekt de vorige af
-    iosTimes(pat, isStrong).forEach(t => { if (t === 0) iosTick(); else _timers.push(setTimeout(iosTick, t)); });
+    iosTimes(pat).forEach(t => { if (t === 0) iosTick(); else _timers.push(setTimeout(iosTick, t)); });
   }
 
   /** Geluid en trilling samen. */

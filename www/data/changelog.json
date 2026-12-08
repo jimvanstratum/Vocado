@@ -1,32 +1,21 @@
 [
   {
+    "version": "1.70",
+    "date": "2026-12-08",
+    "title": "Kies hoe druk de avocado is",
+    "items": [
+      "De speelse modus heeft nu drie standen: Gewoon (de avocado reageert af en toe, zoals nu), Maximaal (een reactie bij elk antwoord) en Uit. Kiezen kan bij Instellingen › Weergave."
+    ]
+  },
+  {
     "version": "1.69",
     "date": "2026-12-08",
     "title": "Spreken oefenen en een eigen welkomstscherm",
     "items": [
       "Nieuw: spreekoefeningen. Zeg een woord na, zeg een zin hardop, of zeg bij de herhaling zelf het woord dat bij de Nederlandse vertaling hoort. De app luistert of het klopt en je krijgt drie pogingen.",
-      "Kun je even niet praten? Tik op 'Ik kan nu niet praten' en je krijgt de rest van de sessie gewone oefeningen. Helemaal uitzetten kan bij Instellingen › Geluid en trillingen › Spreekoefeningen.",
+      "Kun je even niet praten? Tik op 'Ik kan nu niet praten' en je krijgt de rest van de sessie gewone oefeningen. Helemaal uitzetten kan bij Instellingen › Geluid en spreken › Spreekoefeningen.",
       "Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google. Vocado neemt niets op en bewaart niets.",
       "Nieuwe gebruikers zien eerst een eigen welkomstscherm waar Vocado naar je naam vraagt, en kiezen daarna pas een taal."
-    ]
-  },
-  {
-    "version": "1.68",
-    "date": "2026-12-07",
-    "title": "Trillingen op de iPhone hersteld",
-    "items": [
-      "In de vorige versie voelde je op de iPhone niets meer: de tikken volgden elkaar te snel op en de iPhone slikte ze in. Ze komen nu rustiger na elkaar.",
-      "Nieuw op de iPhone: bij Instellingen › Geluid en trillingen kies je het tempo van de tikken (Snel, Middel of Rustig) en voel je meteen welk tempo op jouw toestel het best werkt."
-    ]
-  },
-  {
-    "version": "1.67",
-    "date": "2026-12-07",
-    "title": "Trillingen die je echt voelt",
-    "items": [
-      "De trillingen zijn opnieuw opgezet. Elk moment heeft een eigen ritme: één stevige tik bij goed, twee zware bonzen bij fout, een roffeltje bij een reeks en een slotbons na een les.",
-      "Geen trilling meer bij kleine dingen zoals het omdraaien van een kaartje, zodat de trillingen die er wel zijn iets betekenen.",
-      "Kies bij Instellingen › Geluid en trillingen tussen Stevig, Licht en Uit, en voel met de proefknoppen meteen het verschil."
     ]
   },
   {
@@ -50,7 +39,7 @@
       "Vocado vraagt hoe je heet en gebruikt je naam in de begroeting, de complimenten en na een les. Wijzigen kan bij Instellingen.",
       "Drie keer zoveel van de avocado: 50 bewegingen, 18 gezichten, 24 accessoires en honderden nieuwe grappige zinnetjes.",
       "De avocado reageert niet meer op elk antwoord, maar af en toe. Een reeks van vijf of tien goede antwoorden viert hij wel altijd.",
-      "Nieuw: geluidseffecten en trillingen bij je antwoorden, bij een reeks en na een les. Je zet ze los van elkaar aan of uit bij Instellingen › Geluid en trillingen.",
+      "Nieuw: geluidseffecten bij je antwoorden, bij een reeks en na een les. Aan of uit zetten kan bij Instellingen.",
       "Stem kiezen: bij Instellingen › Spraak kies je een vrouwen- of mannenstem, of zelf een stem uit de lijst van je toestel, met een knop om te luisteren. De app gebruikt weer de voorkeursstem van je toestel en spreekt iets rustiger."
     ]
   },

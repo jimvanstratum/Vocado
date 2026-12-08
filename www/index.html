@@ -1445,11 +1445,13 @@
       </div>
       <div class="settings-row">
         <div class="settings-row-label">Speelse modus</div>
-        <div class="settings-row-sub">Vocado de avocado doet mee: animaties, plaatjes bij woorden en een feestje na elke les. Leuk voor kinderen. Zet het uit als je het liever rustig houdt.</div>
+        <div class="settings-row-sub">Vocado de avocado doet mee: animaties, plaatjes bij woorden en een feestje na elke les. Bij Gewoon reageert hij af en toe, bij Maximaal op elk antwoord. Zet het uit als je het liever rustig houdt.</div>
         <div class="settings-btn-group">
-          <button class="settings-seg-btn playful-btn" data-playful="1">🥑<br><span style="font-size:10px;font-weight:400">Aan</span></button>
-          <button class="settings-seg-btn playful-btn" data-playful="0">😌<br><span style="font-size:10px;font-weight:400">Uit</span></button>
+          <button class="settings-seg-btn playful-btn" data-playful="normal">🥑<br><span style="font-size:10px;font-weight:400">Gewoon</span></button>
+          <button class="settings-seg-btn playful-btn" data-playful="max">🎉<br><span style="font-size:10px;font-weight:400">Maximaal</span></button>
+          <button class="settings-seg-btn playful-btn" data-playful="off">😌<br><span style="font-size:10px;font-weight:400">Uit</span></button>
         </div>
+      </div>
       </div>
     </div>
 
@@ -1494,7 +1496,7 @@
     </div>
 
     <div class="settings-section">
-      <div class="settings-section-title">Geluid en trillingen</div>
+      <div class="settings-section-title">Geluid en spreken</div>
       <div class="settings-row">
         <div class="settings-row-label">Geluidseffecten</div>
         <div class="settings-row-sub">Een toontje bij een goed of fout antwoord, bij een reeks en na een les. Los van de uitspraak.</div>
@@ -1509,30 +1511,6 @@
         <div class="settings-btn-group">
           <button class="settings-seg-btn speaking-btn" data-on="1">🎤<br><span style="font-size:10px;font-weight:400">Aan</span></button>
           <button class="settings-seg-btn speaking-btn" data-on="0">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
-        </div>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-label">Trillingen</div>
-        <div class="settings-row-sub" id="haptics-sub">Een trilling bij een goed of fout antwoord, bij een reeks en na een les.</div>
-        <div class="settings-btn-group">
-          <button class="settings-seg-btn haptics-btn" data-level="strong">📳<br><span style="font-size:10px;font-weight:400">Stevig</span></button>
-          <button class="settings-seg-btn haptics-btn" data-level="light">〰️<br><span style="font-size:10px;font-weight:400">Licht</span></button>
-          <button class="settings-seg-btn haptics-btn" data-level="off">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
-        </div>
-        <div id="haptics-gap-row" style="display:none">
-          <div class="settings-row-sub" style="margin-top:12px">Tempo van de tikken (iPhone). Voel je weinig, probeer dan een ander tempo:</div>
-          <div class="settings-btn-group">
-            <button class="settings-seg-btn haptics-gap-btn" data-gap="35">🐇<br><span style="font-size:10px;font-weight:400">Snel</span></button>
-            <button class="settings-seg-btn haptics-gap-btn" data-gap="60">🚶<br><span style="font-size:10px;font-weight:400">Middel</span></button>
-            <button class="settings-seg-btn haptics-gap-btn" data-gap="100">🐢<br><span style="font-size:10px;font-weight:400">Rustig</span></button>
-          </div>
-        </div>
-        <div class="settings-row-sub" style="margin-top:12px">Voel het verschil:</div>
-        <div class="settings-btn-group">
-          <button class="settings-seg-btn haptic-test-btn" data-fx="correct">✅<br><span style="font-size:10px;font-weight:400">Goed</span></button>
-          <button class="settings-seg-btn haptic-test-btn" data-fx="wrong">❌<br><span style="font-size:10px;font-weight:400">Fout</span></button>
-          <button class="settings-seg-btn haptic-test-btn" data-fx="combo5">🔥<br><span style="font-size:10px;font-weight:400">Reeks</span></button>
-          <button class="settings-seg-btn haptic-test-btn" data-fx="complete">🏁<br><span style="font-size:10px;font-weight:400">Les klaar</span></button>
         </div>
       </div>
     </div>
@@ -1613,7 +1591,7 @@
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.69 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.70 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1815,7 +1793,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=63';
+  import './js/app.js?v=64';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {

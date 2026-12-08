@@ -11,12 +11,11 @@ const SETTINGS_DEFAULTS = {
   ttsRate:        1.0,   // TTS spreeksnelheid (0.7 = langzaam, 1.0 = normaal, 1.3 = snel)
   placementDone:  false, // plaatsingstoets al afgerond?
   theme:          'auto', // 'auto' | 'light' | 'dark'
+  playfulLevel:   'normal', // v1.70: 'normal' (af en toe een reactie) | 'max' (bij elk antwoord)
   playful:        true,   // v1.64: speelse modus (mascotte, animaties, plaatjes); uit te zetten in Instellingen
   speaking:       true,   // v1.69: spreekoefeningen (spraakherkenning van het toestel)
   sounds:         true,   // v1.65: geluidseffecten (goed/fout, reeks, les afgerond)
-  haptics:        true,   // v1.65: trillingen bij antwoorden
-  hapticsLevel:   'strong', // v1.67: 'strong' | 'light'
-  hapticsGap:     60,       // v1.68: ms tussen twee tikken op iPhone (35 | 60 | 100)
+  haptics:        true,   // v1.65: trillingen bij antwoorden (v1.70: geen knop meer in Instellingen, staat altijd aan)
   name:           '',     // v1.65: voornaam van de gebruiker (komt terug in begroeting en feedback)
   ttsGender:      'auto', // v1.65: voorkeur stem 'auto' | 'f' | 'm'
   ttsVoices:      {},     // v1.65: zelf gekozen toestelstem per taal { it: voiceURI, … }

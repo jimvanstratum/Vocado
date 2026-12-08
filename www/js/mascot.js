@@ -11,7 +11,7 @@
  * de aanroepers tonen de gewone weergave.
  */
 
-import { getSettings, saveSettings, getName } from './settings.js?v=24';
+import { getSettings, saveSettings, getName } from './settings.js?v=25';
 
 // Alles zit in één afgesloten blok: de productie-build (build.py) plakt alle modules in één bestand,
 // en daar mogen hulpnamen als P, C of split niet botsen met die van andere modules.
@@ -194,8 +194,12 @@ const Mascot = (() => {
 
   // ── Aan/uit ──────────────────────────────────────────────────────────────────
   function isPlayful() { return getSettings().playful !== false; }
+  /** v1.70: 'max' = de mascotte reageert op elk antwoord; anders af en toe. */
+  function isPlayfulMax() { return isPlayful() && getSettings().playfulLevel === 'max'; }
+  /** @param {boolean|'normal'|'max'|'off'} on */
   function setPlayful(on) {
-    saveSettings({ playful: !!on });
+    if (on === 'max' || on === 'normal') saveSettings({ playful: true, playfulLevel: on });
+    else saveSettings({ playful: !!on && on !== 'off' });
     applyPlayfulClass();
   }
   function applyPlayfulClass() {
@@ -350,6 +354,7 @@ const Mascot = (() => {
   /**
    * Laat de mascotte kort reageren op een antwoord. Wordt aangestuurd door het event 'vocado-answer'.
    * Niet na elk antwoord (dat wordt snel te druk): na een reactie blijft hij 2 tot 4 antwoorden stil.
+   * In de stand 'Maximaal' (v1.70, `playfulLevel: 'max'`) reageert hij wél op elk antwoord.
    * Een mijlpaal in de reeks (3, 5, 10, … op rij) is de uitzondering: die wordt altijd gevierd.
    * @param {boolean} correct
    * @param {boolean} [force]  altijd tonen (voor tests en voorbeelden)
@@ -358,7 +363,7 @@ const Mascot = (() => {
     if (!isPlayful()) return;
     _streak = correct ? _streak + 1 : 0;
     const combo = correct ? comboAt(_streak) : null;
-    if (!combo && !force) {
+    if (!combo && !force && !isPlayfulMax()) {
       if (_quiet > 0) { _quiet--; return; }
       if (correct && COMBO_LOOKS[_streak + 1]) return;   // het volgende goede antwoord is een mijlpaal: niet twee keer achter elkaar
     }
@@ -568,13 +573,14 @@ const Mascot = (() => {
     });
   }
 
-  return { MOODS, ACCESSORIES, mascotSVG, isPlayful, setPlayful, applyPlayfulClass, particles, resetCombo, react, sceneHTML, playScene, setRunner, renderBuddy, introMascot, wordEmoji, initPlayful };
+  return { MOODS, ACCESSORIES, mascotSVG, isPlayful, isPlayfulMax, setPlayful, applyPlayfulClass, particles, resetCombo, react, sceneHTML, playScene, setRunner, renderBuddy, introMascot, wordEmoji, initPlayful };
 })();
 
 export const MOODS = Mascot.MOODS;
 export const ACCESSORIES = Mascot.ACCESSORIES;
 export const mascotSVG = Mascot.mascotSVG;
 export const isPlayful = Mascot.isPlayful;
+export const isPlayfulMax = Mascot.isPlayfulMax;
 export const setPlayful = Mascot.setPlayful;
 export const applyPlayfulClass = Mascot.applyPlayfulClass;
 export const particles = Mascot.particles;

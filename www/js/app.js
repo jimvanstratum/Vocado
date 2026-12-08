@@ -3,15 +3,15 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=26';
-import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=5';
-import { speechSupported, stopListening } from './speech.js?v=1';
+import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=27';
+import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=6';
+import { speechSupported, stopListening } from './speech.js?v=2';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=33';
-import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=24';
-import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=6';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=34';
+import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=25';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=7';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
@@ -1251,43 +1251,11 @@ function renderSettings() {
   if (sps) sps.textContent = speechSupported()
     ? 'Zeg woorden en zinnen hardop; de app luistert of het klopt. Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google. Vocado neemt niets op en bewaart niets.'
     : 'Deze browser kan geen spraak herkennen, dus spreekoefeningen worden overgeslagen. Het werkt in Safari op de iPhone en in Chrome.';
-  // v1.67: trillingen in drie standen + proefknoppen (de proef trilt altijd, ook als trillen uit staat, en speelt het geluid erbij)
-  const hLevel = settings.haptics === false ? 'off' : (settings.hapticsLevel === 'light' ? 'light' : 'strong');
-  document.querySelectorAll('.haptics-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.level === hLevel);
-    btn.onclick = () => {
-      const lv = btn.dataset.level;
-      saveSettings(lv === 'off' ? { haptics: false } : { haptics: true, hapticsLevel: lv });
-      if (lv !== 'off') haptic('correct', true);
-      renderSettings();
-    };
-  });
-  // v1.68: tempo van de tikken, alleen op iPhone (Android trilt echt en heeft dit niet nodig)
-  const gapRow = $id('haptics-gap-row');
-  if (gapRow) gapRow.style.display = (typeof navigator.vibrate !== 'function' && hapticsSupported() && hLevel === 'strong') ? 'block' : 'none';
-  const gapNow = [35, 60, 100].includes(Number(settings.hapticsGap)) ? Number(settings.hapticsGap) : 60;
-  document.querySelectorAll('.haptics-gap-btn').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.gap) === gapNow);
-    btn.onclick = () => { saveSettings({ hapticsGap: Number(btn.dataset.gap) }); haptic('wrong', true); renderSettings(); };
-  });
-  document.querySelectorAll('.haptic-test-btn').forEach(btn => {
-    btn.onclick = () => { haptic(btn.dataset.fx, true); playSound(btn.dataset.fx); };
-  });
-  const hs = $id('haptics-sub');
-  if (hs) hs.textContent = hapticsSupported()
-    ? 'Een trilling bij een goed of fout antwoord, bij een reeks en na een les. Werkt op Android en op iPhone vanaf iOS 18.'
-    : 'Dit toestel kan niet trillen vanuit de browser. Op een telefoon werkt het wel.';
-
-  // v1.64: speelse modus aan/uit
+  // v1.64: speelse modus; v1.70: drie standen (gewoon, maximaal, uit)
+  const pLevel = !isPlayful() ? 'off' : (settings.playfulLevel === 'max' ? 'max' : 'normal');
   document.querySelectorAll('.playful-btn').forEach(btn => {
-    const val = btn.dataset.playful === '1';
-    btn.classList.toggle('active', val === isPlayful());
-    const newBtn = btn.cloneNode(true);
-    btn.parentNode.replaceChild(newBtn, btn);
-    newBtn.addEventListener('click', () => {
-      setPlayful(val);
-      renderSettings();
-    });
+    btn.classList.toggle('active', btn.dataset.playful === pLevel);
+    btn.onclick = () => { setPlayful(btn.dataset.playful); renderSettings(); };
   });
 
   // Sprint 10: Thema-knoppen activeren
