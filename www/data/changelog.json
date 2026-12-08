@@ -1,10 +1,11 @@
 [
   {
-    "version": "1.72",
+    "version": "1.73",
     "date": "2026-12-08",
-    "title": "Spreekoefening loopt niet meer vast",
+    "title": "Menubalk weer onderaan en een vastlopend scherm verholpen",
     "items": [
-      "De spreekoefening kon blijven hangen op 'Ik luister…'. Hoort de app je niet, dan stopt hij nu vanzelf en krijg je een gewone oefening. Nog een tik op de microfoon stopt het luisteren ook."
+      "De menubalk stond door een fout bovenaan het scherm, over de kop heen. Hij staat weer onderaan.",
+      "Op de iPhone kon het scherm tijdens een les vastlopen bij een nieuwe oefening. Die oefening is daar weggehaald."
     ]
   },
   {
@@ -27,11 +28,8 @@
   {
     "version": "1.69",
     "date": "2026-12-08",
-    "title": "Spreken oefenen en een eigen welkomstscherm",
+    "title": "Een eigen welkomstscherm",
     "items": [
-      "Nieuw: spreekoefeningen. Zeg een woord na, zeg een zin hardop, of zeg bij de herhaling zelf het woord dat bij de Nederlandse vertaling hoort. De app luistert of het klopt en je krijgt drie pogingen.",
-      "Kun je even niet praten? Tik op 'Ik kan nu niet praten' en je krijgt de rest van de sessie gewone oefeningen. Helemaal uitzetten kan bij Instellingen › Geluid en spreken › Spreekoefeningen.",
-      "Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google. Vocado neemt niets op en bewaart niets.",
       "Nieuwe gebruikers zien eerst een eigen welkomstscherm waar Vocado naar je naam vraagt, en kiezen daarna pas een taal."
     ]
   },

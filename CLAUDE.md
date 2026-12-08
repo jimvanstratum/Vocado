@@ -44,7 +44,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 | `www/data/changelog.json` | Gebruikersgerichte wijzigingen per versie, nieuwste eerst; `build.py` faalt als de bovenste versie niet gelijk is aan de versiestring |
 | `www/data/it/readings.json` | 30 leesteksten (één per blok van 10 lessen), gegenereerd door `scripts/build_readings.py` |
 | `www/sw.js` | Service Worker |
-| `build.py` | Bouwscript: concat → vocado.html; bundelt alle talen inline (`DATA_BY_LANG`); faalt bij dubbele `it`-waarden, dubbele IDs, lessen met onbekend woord-ID, ontbrekende changelog-entry, botsende namen in de bundel of een syntaxfout in de bundel (`node --check`, v1.64) |
+| `build.py` | Bouwscript: concat → vocado.html; bundelt alle talen inline (`DATA_BY_LANG`); faalt bij scheef geneste HTML in index.html of een menubalk buiten `#app` (v1.73), dubbele `it`-waarden, dubbele IDs, lessen met onbekend woord-ID, ontbrekende changelog-entry, botsende namen in de bundel of een syntaxfout in de bundel (`node --check`, v1.64) |
 | `scripts/add_emoji.py` | Neemt het veld `emoji` van de Engelse woorden over naar Italiaans en Spaans (zelfde vertaling + zelfde les/categorie, of exact gelijke eenduidige vertaling); opnieuw draaien na regenereren |
 | `scripts/generate_a2.py` | Script dat A2-lessen 91–120 heeft gegenereerd (al uitgevoerd) |
 | `scripts/generate_b1*.py` | Scripts die B1-lessen 121–300 hebben gegenereerd (al uitgevoerd) |
@@ -59,7 +59,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.72**, cache buster **?v=66**
+- Huidige versie: **v1.73**, cache buster **?v=67**
 
 ### Build & deploy
 
@@ -135,7 +135,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.72)
+## Huidige staat (v1.73)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -181,7 +181,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | `category-sort` | Categorie sorteren: 6 woorden (2 categorieën × 3) aan de juiste categorie toewijzen (v1.42) |
 | `conjugation` | Vervoegen: infinitief + persoon + tijd, kies (MC) of typ de vorm; bij fout het volledige schema (v1.45) |
 | `reading` | Leestekst: tekst van het blok met 3 meerkeuze-begripsvragen (NL), alleen in de toetsles (v1.45) |
-| `speak-word` / `speak-sentence` / `speak-translate` | Spreken (v1.69, `renderSpeak`): woord nazeggen, voorbeeldzin hardop zeggen, of (alleen in de herhaling) het woord zeggen bij de Nederlandse vertaling. Drie pogingen; `spokenMatches` vergelijkt alle alternatieven van de herkenning mild (lidwoord mag ontbreken, Levenshtein). Mislukt nazeggen telt niet als fout en raakt het herhaalschema niet; mislukt `speak-translate` wel. Geen microfoon/toestemming of 'Ik kan nu niet praten' → rest van de sessie terugval op typen (woord) of woordvolgorde (zin). Per les 1 speak-word + 1 speak-sentence (zin ≤ 9 woorden). **Niet op een telefoon getest**; in de geïnstalleerde iPhone-app kan `webkitSpeechRecognition` geweigerd worden (dan volgt de terugval) |
+| `speak-word` / `speak-sentence` / `speak-translate` | Spreken (v1.69, `renderSpeak`): woord nazeggen, voorbeeldzin hardop zeggen, of (alleen in de herhaling) het woord zeggen bij de Nederlandse vertaling. Drie pogingen; `spokenMatches` vergelijkt alle alternatieven van de herkenning mild (lidwoord mag ontbreken, Levenshtein). Mislukt nazeggen telt niet als fout en raakt het herhaalschema niet; mislukt `speak-translate` wel. Geen microfoon/toestemming of 'Ik kan nu niet praten' → rest van de sessie terugval op typen (woord) of woordvolgorde (zin). Per les 1 speak-word + 1 speak-sentence (zin ≤ 9 woorden). **Proef, standaard uit (v1.73)**: alleen na een geslaagde microfoontest in Instellingen (`speakingOn`). In de iPhone/iPad-app op het beginscherm werkt het niet (stem niet opgepikt, daarna geblokkeerd scherm) en wordt de herkenning nooit aangeroepen; in Safari op iPhone en op Android is het niet op een toestel getest |
 | `grammar` | Grammaticakaart met uitleg (tussen oefeningen) |
 | `intro` | Les-introductiekaart (eerste kaart van elke les) |
 
@@ -278,6 +278,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.73 | **Menubalk bovenaan hersteld** (losse `</div>` uit v1.70 in het instellingenscherm; `build.py` controleert nu de nesting van index.html en dat de menubalk binnen `#app` staat). Spreekoefeningen teruggezet naar **proef, standaard uit** (`speakingOn`, pas aan na een geslaagde microfoontest in Instellingen) en **geblokkeerd in de iPhone/iPad-app op het beginscherm** (`iosStandalone()` in speech.js): daar hoorde de herkenning niets en blokkeerde daarna het scherm. Uit de changelog gehaald tot het op een toestel bewezen werkt |
 | v1.72 | Spreekoefening kon blijven hangen op 'Ik luister…': waakhonden in `speech.js` (4 s niet gestart → 'failed', 9 s + 1,5 s → afsluiten), tweede tik op de microfoon stopt, twee keer niets gehoord → terugval |
 | v1.71 | Les na bijwerken/sluiten: `savePartialNow()` bewaart de les ook bij `pagehide` en vóór een uitgestelde update; een niet-afgeronde les krijgt altijd alle woorden (`forceAll`). Voorheen: woorden al 'gezien' → lege rij → afsluitscherm met 0/0 en de les telde als afgerond |
 | v1.70 | Speelse modus in drie standen (Gewoon / Maximaal / Uit, `playfulLevel`); trillen blijft maar zonder instellingen: de standen, het tempo en de proefknoppen van v1.67/v1.68 werkten op de iPhone niet goed en zijn verwijderd, ook uit de changelog |
@@ -387,6 +388,19 @@ Tot B2 = circa **600–800 uur** totale studie.
 ---
 
 ## Spelregels voor Claude
+
+**Review en test moeten echt gevalideerd zijn** (opdracht van Jim, 8 dec 2026). Vóór je zegt dat iets werkt of klaar is:
+- **Zeg alleen 'zeker' over wat je zelf hebt zien werken.** Benoem per bewering hoe die is gecontroleerd: op een echt toestel door Jim, in de browser met de echte functie, in de browser met een nagebootste functie (mock), of alleen door de code te lezen. Een mock bewijst dat onze code de juiste aanroepen doet, niet dat het toestel meewerkt
+- **Test het pad dat de gebruiker loopt**, niet alleen de losse functie: de oefening in een echte les, vóór en na het antwoord, de volgende oefening erna, terug naar home, en hetzelfde na herladen (bewaarde les, oude instellingen)
+- **Test de mislukking even grondig als het succes**: geen toestemming, geen antwoord, time-out, functie ontbreekt. Na elke terugval moet het scherm nog te bedienen zijn
+- **Zoek actief naar het gat** na een fix: probeer de fout langs een andere weg toch te bereiken (directe aanroep, oude opgeslagen gegevens, instelling die nog aan staat) en test de gebundelde `vocado.html` mee
+- **Niet te reproduceren = niet opgelost.** Zeg dan dat de oorzaak onbekend is, haal het risico weg (functie uit op dat toestel) in plaats van te gokken, en laat Jim het bevestigen voordat het als opgelost geldt
+- **Review door een tweede paar ogen** bij wijzigingen aan lesverloop, opslag of toestelfuncties: laat een subagent de diff nalopen zonder jouw conclusie mee te geven, en controleer zijn bevindingen zelf voordat je ze overneemt
+- **Kijk naar het scherm, niet alleen naar de uitkomst van een script.** Na elke wijziging in `www/index.html` (markup of CSS): op telefoonformaat (375×812) een screenshot van home maken en bekijken, en per hoofdscherm (home, voortgang, badges, woorden, instellingen, les) nagaan dat de menubalk onderaan staat (`nav.getBoundingClientRect().bottom === innerHeight`) en binnen `#app` zit. In v1.70 sloot één losse `</div>` de app-container te vroeg en stond het menu bovenaan; de tests van die versie klikten alleen knoppen aan via JavaScript en zagen dat niet. `build.py` controleert sindsdien de nesting, maar dat vervangt het kijken niet
+- **HTML bewerken met een script**: nooit knippen op een zoekterm als `'      </div>'` (die komt ook voor ín een dieper ingesprongen regel). Vervang hele, exact uitgeschreven blokken en controleer daarna de build-melding 'index.html kloppend genest'
+- Gebruikt een wijziging iets wat alleen op een telefoon bestaat, zeg dat dan vóór het bouwen en spreek met Jim af hoe het getest wordt
+
+0. **Niets aankondigen wat niet op een echt toestel is bewezen** (wens van Jim, 8 dec 2026, na trillingen en spreekoefeningen die op de iPhone niet werkten): functies die van het toestel afhangen (trillen, microfoon, spraak, iOS-gedrag) eerst als proef achter een instelling uitbrengen, **zonder regel in `changelog.json`**, en pas na bevestiging van Jim op zijn iPhone standaard aanzetten en in de changelog noemen. Niet versie na versie blijven bijsturen op de gok
 
 1. **Controleer altijd dit bestand** voordat je een feature voorstelt of implementeert
 2. **Stel nooit features voor die al bestaan** (zie geïmplementeerde features hierboven)

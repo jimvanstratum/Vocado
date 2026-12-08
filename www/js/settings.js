@@ -13,7 +13,7 @@ const SETTINGS_DEFAULTS = {
   theme:          'auto', // 'auto' | 'light' | 'dark'
   playfulLevel:   'normal', // v1.70: 'normal' (af en toe een reactie) | 'max' (bij elk antwoord)
   playful:        true,   // v1.64: speelse modus (mascotte, animaties, plaatjes); uit te zetten in Instellingen
-  speaking:       true,   // v1.69: spreekoefeningen (spraakherkenning van het toestel)
+  speakingOn:     false,  // v1.73: spreekoefeningen; pas aan na een geslaagde microfoontest in Instellingen (proef)
   sounds:         true,   // v1.65: geluidseffecten (goed/fout, reeks, les afgerond)
   haptics:        true,   // v1.65: trillingen bij antwoorden (v1.70: geen knop meer in Instellingen, staat altijd aan)
   name:           '',     // v1.65: voornaam van de gebruiker (komt terug in begroeting en feedback)

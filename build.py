@@ -89,6 +89,41 @@ if not changelog or changelog[0].get('version') != _ui_version:
 print(f'    ✓ changelog bijgewerkt voor v{_ui_version}')
 
 
+# Structuurcheck (v1.73): index.html moet kloppend genest zijn. Eén losse </div> in het instellingenscherm sloot
+# in v1.70 de hele app-container te vroeg: de menubalk viel eruit en stond bovenaan het scherm. Geen enkele
+# JavaScript-test merkt dat, dus de build controleert het.
+from html.parser import HTMLParser
+class _Structure(HTMLParser):
+    VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+    SVG_LEAF = {'path', 'circle', 'ellipse', 'rect', 'line', 'polygon', 'polyline', 'stop', 'use'}
+    def __init__(self):
+        super().__init__(); self.stack = []; self.errors = []; self.parents = {}
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VOID or tag in self.SVG_LEAF: return
+        d = dict(attrs)
+        self.stack.append((tag, d.get('id', ''), self.getpos()[0]))
+        chain = [i for _, i, _ in self.stack[:-1] if i]
+        if d.get('id'): self.parents[d['id']] = chain
+        if tag == 'nav': self.parents['nav'] = chain
+    def handle_endtag(self, tag):
+        if tag in self.VOID or tag in self.SVG_LEAF: return
+        if not self.stack:
+            self.errors.append(f'regel {self.getpos()[0]}: </{tag}> zonder open element'); return
+        open_tag, open_id, line = self.stack.pop()
+        if open_tag != tag:
+            self.errors.append(f'regel {self.getpos()[0]}: </{tag}> sluit <{open_tag}{"#" + open_id if open_id else ""}> van regel {line}')
+_st = _Structure(); _st.feed(read(os.path.join(WWW, 'index.html'))); _st.close()
+if _st.stack:
+    _st.errors.append('niet gesloten: ' + ', '.join(f'<{t}> regel {l}' for t, _, l in _st.stack[:5]))
+# De menubalk en alle schermen horen binnen #app (flex-kolom); de schermen binnen #screens
+for _id, _need in [('nav', 'app')] + [(k, 'screens') for k in _st.parents if k.startswith('screen-')]:
+    if _need not in _st.parents.get(_id, []):
+        _st.errors.append(f'{_id} staat niet binnen #{_need}')
+if _st.errors:
+    sys.exit('❌  index.html is niet kloppend genest:\n    ' + '\n    '.join(_st.errors[:8]))
+print(f'    ✓ index.html kloppend genest ({len(_st.parents)} elementen met id, menubalk binnen #app)')
+
+
 # ── 2. JS modules bundelen ─────────────────────────────────────────────────────
 
 print('📦  JavaScript bundelen...')

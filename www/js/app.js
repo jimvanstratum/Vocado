@@ -3,15 +3,15 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=27';
-import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=6';
-import { speechSupported, stopListening } from './speech.js?v=3';
+import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=28';
+import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=7';
+import { speechWhyNot, listen, stopListening } from './speech.js?v=6';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=35';
-import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=25';
-import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=7';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=38';
+import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=26';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=8';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
@@ -990,6 +990,7 @@ function onDone(result) {
 
 // Ga één oefening terug — antwoord blijft bewaard (vergrendelde weergave)
 function goBack() {
+  stopListening();        // een lopende spreekoefening mag niet doorlopen op een kaart die uit beeld is
   cancelAdvanceTimer();   // stop pending auto-advance zodat de timer niet achteraf afvuurt
   if (exerciseIndex === 0) return;
   exerciseIndex--;
@@ -1261,12 +1262,43 @@ function renderSettings() {
     newBtn.addEventListener('click', () => { saveSettings({ [key]: val }); if (val) demo(); renderSettings(); });
   });
   onOff('.sounds-btn', 'sounds', () => playSound('correct', true));
-  // v1.69: spreekoefeningen
-  onOff('.speaking-btn', 'speaking', () => {});
-  const sps = $id('speaking-sub');
-  if (sps) sps.textContent = speechSupported()
-    ? 'Zeg woorden en zinnen hardop; de app luistert of het klopt. Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google. Vocado neemt niets op en bewaart niets.'
-    : 'Deze browser kan geen spraak herkennen, dus spreekoefeningen worden overgeslagen. Het werkt in Safari op de iPhone en in Chrome.';
+  // v1.73: spreekoefeningen zijn een proef en staan standaard uit. 'Aan' doet eerst een microfoontest:
+  // alleen als de herkenning op dit toestel echt iets verstaat, komen de oefeningen in de lessen.
+  const spWhy = speechWhyNot(), spOn = !spWhy && settings.speakingOn === true;
+  const spGroup = $id('speaking-group'), spTest = $id('speaking-test'), sps = $id('speaking-sub');
+  if (spGroup) spGroup.style.display = spWhy ? 'none' : 'flex';
+  if (spTest) spTest.textContent = '';
+  if (sps) sps.textContent = spWhy === 'ios-app'
+    ? 'Werkt niet in de app op het beginscherm van een iPhone of iPad: daar kan de app je stem niet horen. Je krijgt geen spreekoefeningen.'
+    : spWhy
+      ? 'Deze browser kan geen spraak herkennen. Je krijgt geen spreekoefeningen.'
+      : 'Zeg woorden en zinnen hardop; de app luistert of het klopt. Werkt niet op elk toestel, daarom test de app eerst je microfoon. Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google; Vocado bewaart niets.';
+  document.querySelectorAll('.speaking-btn').forEach(btn => {
+    const on = btn.dataset.on === '1';
+    btn.classList.toggle('active', on === spOn);
+    btn.onclick = () => {
+      if (!on) { stopListening(); saveSettings({ speakingOn: false }); renderSettings(); return; }
+      if (getSettings().speakingOn === true) return;
+      stopSpeech();
+      if (spTest) spTest.textContent = `🎤 Zeg nu iets in het ${getLang().name}, bijvoorbeeld “${(VOCAB[0] || {}).it || 'ciao'}”…`;
+      listen(getLang().tts, {
+        startTimeout: 20000,   // eerste keer: de browser vraagt eerst toestemming voor de microfoon
+        onInterim: t => { if (spTest) spTest.textContent = `🎤 “${t}”`; },
+        onFinal: alts => {
+          saveSettings({ speakingOn: true });
+          renderSettings();
+          const el = $id('speaking-test');
+          if (el) el.textContent = `✓ Ik verstond “${alts[0] || ''}”. Spreekoefeningen staan aan.`;
+        },
+        onError: code => {
+          const el = $id('speaking-test');
+          if (el) el.textContent = code === 'denied'
+            ? '✗ De microfoon is niet beschikbaar of geweigerd. Spreekoefeningen blijven uit.'
+            : '✗ Ik hoorde niets. Op dit toestel lukt het (nu) niet; spreekoefeningen blijven uit.';
+        },
+      });
+    };
+  });
   // v1.64: speelse modus; v1.70: drie standen (gewoon, maximaal, uit)
   const pLevel = !isPlayful() ? 'off' : (settings.playfulLevel === 'max' ? 'max' : 'normal');
   document.querySelectorAll('.playful-btn').forEach(btn => {
