@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.72",
+    "date": "2026-12-08",
+    "title": "Spreekoefening loopt niet meer vast",
+    "items": [
+      "De spreekoefening kon blijven hangen op 'Ik luister…'. Hoort de app je niet, dan stopt hij nu vanzelf en krijg je een gewone oefening. Nog een tik op de microfoon stopt het luisteren ook."
+    ]
+  },
+  {
     "version": "1.71",
     "date": "2026-12-08",
     "title": "Verder waar je was na het bijwerken",

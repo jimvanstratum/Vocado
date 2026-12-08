@@ -6,7 +6,7 @@
  */
 
 import { speak, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=27';
-import { speechEnabled, speechOffForSession, listen, stopListening } from './speech.js?v=2';
+import { speechEnabled, speechOffForSession, listen, stopListening } from './speech.js?v=3';
 import { updateWordState, qualityFromResult } from './srs.js?v=22';
 import { recordAnswer } from './progress.js?v=21';
 import { introMascot, wordEmoji } from './mascot.js?v=7';
@@ -712,7 +712,7 @@ export function renderSpeak(exercise, container, onComplete) {
   const fb = container.querySelector('#sp-feedback');
   const skip = container.querySelector('#sp-skip');
   const esc = t => (t || '').replace(/[<>&]/g, '');
-  let attempts = 0, done = false, listening = false;
+  let attempts = 0, done = false, listening = false, silent = 0;
 
   if (hasTTS && !isTranslate) {
     container.querySelector('#sp-tts').addEventListener('click', () => { if (!listening) speak(target); });
@@ -736,7 +736,12 @@ export function renderSpeak(exercise, container, onComplete) {
   };
 
   const start = () => {
-    if (done || listening) return;
+    if (done) return;
+    if (listening) {   // v1.72: nog een tik op de microfoon stopt het luisteren (nooit vast blijven zitten)
+      stopListening(); listening = false; mic.classList.remove('listening');
+      status.textContent = 'Gestopt. Tik op de microfoon en spreek';
+      return;
+    }
     stopSpeech();   // anders hoort de microfoon de eigen stem van de app
     listening = true;
     mic.classList.add('listening');
@@ -747,7 +752,7 @@ export function renderSpeak(exercise, container, onComplete) {
       onFinal: alts => {
         listening = false; mic.classList.remove('listening');
         if (done) return;
-        attempts++;
+        attempts++; silent = 0;
         heard.textContent = alts[0] ? `“${alts[0]}”` : '';
         if (spokenMatches(alts, target, isSentence) === 'correct') {
           finish('correct', `✓ Goed gezegd! <em>"${esc(target)}"</em>${isTranslate ? '' : ''}`, isSentence ? 6 : isTranslate ? 5 : 4, true);
@@ -762,11 +767,13 @@ export function renderSpeak(exercise, container, onComplete) {
       onError: code => {
         listening = false; mic.classList.remove('listening');
         if (done) return;
-        if (code === 'no-speech') { status.textContent = 'Ik hoorde niets. Tik en probeer het nog eens'; return; }
+        // twee keer achter elkaar niets gehoord: de microfoon werkt hier kennelijk niet → andere oefening
+        if (code === 'no-speech' && ++silent < 2) { status.textContent = 'Ik hoorde niets. Tik en probeer het nog eens'; return; }
         // geen toestemming, geen verbinding of niet beschikbaar: deze sessie verder zonder spreken
         speechOffForSession();
         status.textContent = code === 'denied'
           ? 'De microfoon is niet beschikbaar. Je krijgt een andere oefening.'
+          : code === 'no-speech' ? 'Ik hoor je niet. Je krijgt een andere oefening.'
           : 'Spraakherkenning lukt nu niet. Je krijgt een andere oefening.';
         setTimeout(() => { if (!done) { done = true; fallback(); } }, 1400);
       },

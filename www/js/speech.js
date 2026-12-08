@@ -29,7 +29,7 @@ const Speech = (() => {
   function stopListening() {
     const a = _active; _active = null;
     if (!a) return;
-    clearTimeout(a.timer);
+    clearTimeout(a.timer); clearTimeout(a.timer2); clearTimeout(a.timer3);
     try { a.rec.onresult = a.rec.onerror = a.rec.onend = null; a.rec.abort(); } catch (e) { /* al gestopt */ }
   }
 
@@ -50,11 +50,11 @@ const Speech = (() => {
     rec.interimResults = true;
     rec.maxAlternatives = 5;
 
-    const me = { rec, timer: null };
-    let alts = [], done = false;
+    const me = { rec, timer: null, timer2: null, timer3: null };
+    let alts = [], done = false, started = false;
     const finish = (fn) => {
       if (done) return; done = true;
-      clearTimeout(me.timer);
+      clearTimeout(me.timer); clearTimeout(me.timer2); clearTimeout(me.timer3);
       if (_active === me) _active = null;
       try { rec.onresult = rec.onerror = rec.onend = null; rec.stop(); } catch (e) { /* al gestopt */ }
       fn();
@@ -82,7 +82,16 @@ const Speech = (() => {
     };
     // iPhone meldt niet altijd een 'definitief' resultaat: bij het einde nemen we wat er is
     rec.onend = () => finish(() => (alts.length ? cb.onFinal(alts) : cb.onError('no-speech')));
-    me.timer = setTimeout(() => { try { rec.stop(); } catch (e) {} }, 9000);
+    rec.onstart = rec.onaudiostart = () => { started = true; };
+    // v1.72: waakhonden. Op de iPhone komt er soms nooit een resultaat en ook geen 'einde'; zonder deze
+    // tijdklokken bleef de oefening eeuwig op 'Ik luister…' staan.
+    //  - na 4 s nog niet eens begonnen: de herkenning doet het niet → 'failed' (de oefening valt terug op typen)
+    //  - na 9 s: vragen om te stoppen; komt er 1,5 s later nog steeds niets, dan zelf afsluiten
+    me.timer3 = setTimeout(() => { if (!started && !alts.length) finish(() => cb.onError('failed')); }, 4000);
+    me.timer = setTimeout(() => {
+      try { rec.stop(); } catch (e) {}
+      me.timer2 = setTimeout(() => finish(() => (alts.length ? cb.onFinal(alts) : cb.onError('no-speech'))), 1500);
+    }, 9000);
 
     _active = me;
     try { rec.start(); } catch (e) { finish(() => cb.onError('failed')); }
