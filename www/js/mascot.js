@@ -514,7 +514,7 @@ const Mascot = (() => {
   function renderBuddy(ctx = {}) {
     const host = document.getElementById('home-buddy');
     if (!host) return;
-    if (!isPlayful()) { host.innerHTML = ''; host.style.display = 'none'; return; }
+    const playful = isPlayful();   // v1.76: het maatje staat altijd op home; met de speelse modus uit staat hij stil
     host.style.display = '';
     const day = Math.floor(Date.now() / 86400000);
     const look = DAILY_LOOKS[day % DAILY_LOOKS.length];
@@ -531,6 +531,10 @@ const Mascot = (() => {
     if (ctx.nextTitle) lines.push(`${hello} ${any([`Zin in "${ctx.nextTitle}"?`, `Vandaag op het menu: "${ctx.nextTitle}".`, `Zullen we "${ctx.nextTitle}" doen?`])}`);
     lines.push(`${hello} Klaar voor een beetje ${ctx.langName || 'taal'}?`);
     const first = lines[0];
+    if (!playful) {
+      host.innerHTML = `<div class="buddy-mas buddy-still">${mascotSVG({ anim: 'still', size: 84 })}</div><div class="buddy-bubble" id="buddy-bubble">${first}</div>`;
+      return;
+    }
     host.innerHTML = `<button class="buddy-mas" id="buddy-mas" aria-label="Laat Vocado een kunstje doen">${mascotSVG({ acc: look, anim: reducedMotion() ? 'still' : 'idle', size: 84 })}</button>` +
                      `<div class="buddy-bubble" id="buddy-bubble">${first}</div>`;
     const btn = host.querySelector('#buddy-mas'), bubble = host.querySelector('#buddy-bubble');

@@ -2,16 +2,16 @@
  * Exercises — Sprint 10
  * Types: flashcard, multiple-choice, listen-choose, listen-type, type, word-order, sentence-choice,
  * fill-in-blank-mc/-type, matching, find-error, sentence-dictation, category-sort, conjugation, reading, grammar, intro,
- * speak-word, speak-sentence, speak-translate (v1.69)
+ * dictate-word, dictate-sentence, dictate-translate (v1.76): zeggen via het microfoontje van het toetsenbord
  */
 
 import { speak, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=28';
-import { speechEnabled, speechOffForSession, listen, stopListening } from './speech.js?v=6';
 import { updateWordState, qualityFromResult } from './srs.js?v=22';
 import { recordAnswer } from './progress.js?v=21';
-import { introMascot, wordEmoji } from './mascot.js?v=8';
+import { introMascot, wordEmoji } from './mascot.js?v=9';
 import { EN_PRONOUNS, EN_TENSE_LABELS, enIsConjugatable, enCanUseTense, enConjugateAccepted, enPickTense, enPickPerson, enDistractors } from './conjugation_en.js?v=3';
 import { getLang } from './lang.js?v=4';
+import { getSettings } from './settings.js?v=26';
 import { ES_PRONOUNS, ES_TENSE_LABELS, esIsConjugatable, esCanUseTense, esConjugateAccepted, esPickTense } from './conjugation_es.js?v=4';
 
 // ─── Auto-advance timer (annuleerbaar via goBack) ─────────────────────────────
@@ -583,6 +583,7 @@ export function renderSentenceDictation(exercise, container, onComplete) {
       <input class="type-input" id="sd-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ de ${getLang().adj} zin...">
     </div>
     <button class="ex-next-btn sd-check-btn" id="sd-check">Controleer</button>
+    <button class="type-skip-btn" id="sd-skip">Weet ik niet →</button>
     <div class="type-feedback" id="sd-feedback"></div>
     <button class="ex-next-btn" id="ex-next" style="display:none">Volgende →</button>
   `;
@@ -595,26 +596,30 @@ export function renderSentenceDictation(exercise, container, onComplete) {
   const checkBtn = container.querySelector('#sd-check');
   const feedback = container.querySelector('#sd-feedback');
 
-  const check = () => {
-    if (answered || !input.value.trim()) return;
+  const skipBtn = container.querySelector('#sd-skip');
+  // v1.76: de Nederlandse vertaling hoort bij de uitslag, anders weet je na afloop nog niet wat de zin betekende
+  const nlLine = word.exNl ? `<div class="sd-nl">Betekenis: ${word.exNl}</div>` : '';
+  const check = (skipped = false) => {
+    if (answered || (!skipped && !input.value.trim())) return;
     answered = true;
     input.disabled = true;
     checkBtn.disabled = true;
     checkBtn.style.display = 'none';   // 'Volgende' neemt de plek over
+    skipBtn.style.display = 'none';
 
-    const result = checkSentenceAnswer(input.value.trim(), word.ex);
+    const result = skipped ? 'wrong' : checkSentenceAnswer(input.value.trim(), word.ex);
     const isCorrect = result === 'correct';
     const isClose = result === 'close';
 
     input.classList.add(isCorrect ? 'input-correct' : isClose ? 'input-close' : 'input-wrong');
     feedback.className = `type-feedback ${result} show`;
     if (isCorrect) {
-      feedback.innerHTML = `✓ Correct! <em>"${word.ex}"</em>`;
+      feedback.innerHTML = `✓ Correct! <em>"${word.ex}"</em>${nlLine}`;
     } else if (isClose) {
-      feedback.innerHTML = `≈ Bijna! De juiste zin is: <strong>"${word.ex}"</strong>`;
+      feedback.innerHTML = `≈ Bijna! De juiste zin is: <strong>"${word.ex}"</strong>${nlLine}`;
       setTimeout(() => speak(word.ex), 500);
     } else {
-      feedback.innerHTML = `✗ De juiste zin is: <strong>"${word.ex}"</strong>`;
+      feedback.innerHTML = `${skipped ? '' : '✗ '}De juiste zin is: <strong>"${word.ex}"</strong>${nlLine}`;
       setTimeout(() => speak(word.ex), 600);
     }
 
@@ -623,13 +628,14 @@ export function renderSentenceDictation(exercise, container, onComplete) {
     setupNextBtn(container.querySelector('#ex-next'), () => onComplete({ result, word, xp: isCorrect ? 5 : isClose ? 2 : 1 }), isCorrect);
   };
 
-  checkBtn.addEventListener('click', check);
+  checkBtn.addEventListener('click', () => check());
+  skipBtn.addEventListener('click', () => check(true));
   input.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
   setTimeout(() => input.focus(), 100);
 }
 
 
-// ─── Spreken (v1.69) ──────────────────────────────────────────────────────────
+// ─── Zeggen via het toetsenbord (v1.76) ──────────────────────────────────────────────────────────
 
 /** Gesproken tekst vergelijkbaar maken: kleine letters, geen accenten, leestekens of streepjes. */
 function normSpoken(str) {
@@ -637,53 +643,57 @@ function normSpoken(str) {
 }
 
 /**
- * Past wat de herkenning verstond bij het doel? De herkenning geeft meerdere mogelijkheden; de beste telt.
- * Bij een los woord mag het lidwoord (of 'to') ontbreken en mag er iets omheen gezegd zijn.
- * @returns {'correct'|'wrong'}
+ * Past wat er is gedicteerd (of getypt) bij het doel?
+ * Streng, want een goed antwoord telt mee voor het herhaalschema:
+ *  - los woord: precies het woord, met het juiste lidwoord of zonder lidwoord ('il cane' of 'cane'; niet 'la cane');
+ *  - zin: dezelfde woorden in dezelfde volgorde.
+ * Hoofdletters, accenten en leestekens tellen niet. `lenient` (alleen na een tik op controleren, bij nazeggen)
+ * staat één verschrijving toe in woorden vanaf zes letters, omdat het dicteren er een letter naast kan zitten.
+ * @returns {boolean}
  */
-function spokenMatches(alternatives, target, isSentence) {
+function dictatedMatches(said, target, isSentence, lenient = false) {
+  const got = normSpoken(said);
+  if (!got) return false;
   const want = normSpoken(target);
-  const bare = normSpoken(stripArticle(target));
-  for (const alt of alternatives) {
-    const got = normSpoken(alt);
-    if (!got) continue;
-    if (isSentence) {
-      if (checkSentenceAnswer(got, want) !== 'wrong') return 'correct';
-      continue;
-    }
-    for (const w of [want, bare]) {
-      if (!w) continue;
-      const tol = w.length >= 5 ? Math.max(1, Math.floor(w.length / 5)) : 0;   // korte woorden exact: 'pane' is niet 'cane'
-      if (levenshtein(got, w) <= tol) return 'correct';
-      // iets ervoor of erna gezegd ('eh, il cane'): het doel moet als hele woorden voorkomen
-      if (w.length >= 3 && (' ' + got + ' ').includes(' ' + w + ' ')) return 'correct';
-    }
+  if (got === want) return true;
+  if (isSentence) {
+    if (!lenient) return false;
+    const g = got.split(' '), w = want.split(' ');
+    return g.length === w.length && w.every((x, k) => x === g[k] || (x.length >= 6 && levenshtein(x, g[k]) <= 1));
   }
-  return 'wrong';
+  const bare = normSpoken(stripArticle(target));
+  if (bare && got === bare) return true;
+  return lenient && [want, bare].some(w => w && w.length >= 6 && levenshtein(got, w) <= 1);
 }
 
+let _dictOffUntil = 0;   // 'Ik kan nu niet praten': een uur lang geen dicteer-oefeningen
+/** Dicteer-oefeningen aanbieden? Proef: alleen als ze in Instellingen zijn aangezet (`dictateOn`). */
+function dictateEnabled() { return getSettings().dictateOn === true && Date.now() >= _dictOffUntil; }
+
 /**
- * Spreekoefening in drie vormen:
- *  - speak-word:      je ziet en hoort het woord en zegt het na;
- *  - speak-sentence:  je ziet de voorbeeldzin en zegt hem hardop;
- *  - speak-translate: je ziet alleen het Nederlands en zegt het woord in de doeltaal.
- * Drie pogingen. Lukt het niet, dan telt dat bij nazeggen niet als fout (de herkenning kan ernaast zitten);
- * bij speak-translate wel, want daar moest je het woord zelf weten.
- * Zonder werkende microfoon: gewone typ- of woordvolgorde-oefening.
+ * Zeggen via het toetsenbord (v1.76), in drie vormen:
+ *  - dictate-word:      je ziet en hoort het woord en zegt het na;
+ *  - dictate-sentence:  je ziet de voorbeeldzin en zegt hem hardop;
+ *  - dictate-translate: je ziet alleen het Nederlands en zegt het woord in de doeltaal (alleen in de herhaling).
+ * De app luistert zelf niet: de gebruiker tikt op het microfoontje van het toetsenbord en het toestel typt wat
+ * het verstaat. Dat werkt ook in de app op het beginscherm van een iPhone, waar spraakherkenning voor webapps
+ * niet bestaat. Typen mag altijd. Het toetsenbord moet wel op de taal van de les staan; het veld krijgt die
+ * taal mee (`lang`), maar een webapp kan het toetsenbord niet zelf omzetten.
+ * Drie pogingen; nakijken met `dictatedMatches`. Lukt nazeggen niet, dan telt dat niet als fout (het dicteren kan ernaast zitten);
+ * bij dictate-translate wel, want daar moest je het woord zelf weten.
  */
-export function renderSpeak(exercise, container, onComplete) {
+export function renderDictate(exercise, container, onComplete) {
   const { word, type } = exercise;
   const L = getLang();
-  const isSentence = type === 'speak-sentence';
-  const isTranslate = type === 'speak-translate';
+  const isSentence = type === 'dictate-sentence';
+  const isTranslate = type === 'dictate-translate';
   const target = isSentence ? word.ex : word.it;
 
   const fallback = () => {
-    stopListening();
-    if (isSentence) renderWordOrder(exercise, container, onComplete);
+    if (isSentence && sentenceToTokens(word.ex).length >= 3) renderWordOrder(exercise, container, onComplete);
     else renderTypeExercise(exercise, container, onComplete);
   };
-  if (!speechEnabled() || !target) { fallback(); return; }
+  if (!dictateEnabled() || !target) { fallback(); return; }
 
   const hasTTS = isTTSAvailable();
   const label = isSentence ? 'Zeg deze zin hardop' : isTranslate ? `Zeg het in het ${L.name}` : 'Zeg het woord na';
@@ -696,33 +706,36 @@ export function renderSpeak(exercise, container, onComplete) {
         : `<div class="sp-target${isSentence ? ' sp-sentence' : ''}">${target}</div>
            ${!isSentence && word.ph ? `<div class="sp-ph">[${word.ph}]</div>` : ''}
            <div class="sp-nl">${isSentence ? (word.exNl || '') : word.nl}</div>`}
-      ${hasTTS && !isTranslate ? `<button class="sp-listen-btn" id="sp-tts">🔊 Luister</button>` : ''}
+      ${hasTTS && !isTranslate ? `<button class="sp-listen-btn" id="dc-tts">🔊 Luister</button>` : ''}
     </div>
-    <button class="sp-mic" id="sp-mic" aria-label="Tik en spreek"><span class="sp-mic-icon">🎤</span></button>
-    <div class="sp-status" id="sp-status">Tik op de microfoon en spreek</div>
-    <div class="sp-heard" id="sp-heard"></div>
-    <button class="type-skip-btn" id="sp-skip">Ik kan nu niet praten →</button>
-    <div class="type-feedback" id="sp-feedback"></div>
+    <div class="sp-status" id="dc-status">Zet je toetsenbord op ${L.name}, tik op 🎤 en zeg het. Typen mag ook.</div>
+    <div class="type-input-wrap">
+      <input class="type-input" id="dc-input" type="text" lang="${L.tts}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="🎤 Zeg of typ het…">
+      <button class="type-submit-btn" id="dc-check" aria-label="Controleer">✓</button>
+    </div>
+    <button class="type-skip-btn" id="dc-skip">Ik kan nu niet praten →</button>
+    <div class="type-feedback" id="dc-feedback"></div>
     <button class="ex-next-btn" id="ex-next" style="display:none">Volgende →</button>
   `;
 
-  const mic = container.querySelector('#sp-mic');
-  const status = container.querySelector('#sp-status');
-  const heard = container.querySelector('#sp-heard');
-  const fb = container.querySelector('#sp-feedback');
-  const skip = container.querySelector('#sp-skip');
+  const input = container.querySelector('#dc-input');
+  const checkBtn = container.querySelector('#dc-check');
+  const status = container.querySelector('#dc-status');
+  const fb = container.querySelector('#dc-feedback');
+  const skip = container.querySelector('#dc-skip');
   const esc = t => (t || '').replace(/[<>&]/g, '');
-  let attempts = 0, done = false, listening = false, silent = 0;
+  let attempts = 0, done = false, autoTimer = null;
 
   if (hasTTS && !isTranslate) {
-    container.querySelector('#sp-tts').addEventListener('click', () => { if (!listening) speak(target); });
-    if (!isSentence) setTimeout(() => { if (!listening && !done) speak(target); }, 400);
+    container.querySelector('#dc-tts').addEventListener('click', () => speak(target));
+    if (!isSentence) setTimeout(() => { if (!done && container.contains(input) && input.offsetParent !== null) speak(target); }, 400);
   }
 
   const finish = (result, html, xp, countAnswer) => {
-    done = true; listening = false;
-    stopListening();
-    mic.classList.remove('listening'); mic.disabled = true; mic.classList.add('sp-done');
+    done = true;
+    clearTimeout(autoTimer);
+    input.disabled = true; checkBtn.disabled = true;
+    input.classList.add(result === 'correct' ? 'input-correct' : result === 'close' ? 'input-close' : 'input-wrong');
     skip.style.display = 'none';
     status.textContent = '';
     fb.className = `type-feedback ${result} show`;
@@ -735,53 +748,41 @@ export function renderSpeak(exercise, container, onComplete) {
     setupNextBtn(container.querySelector('#ex-next'), () => onComplete({ result, word, xp }), result === 'correct');
   };
 
-  const start = () => {
+  /** @param {boolean} asked  true = de gebruiker tikte op controleren; false = vanzelf nakijken na het dicteren */
+  const judge = (asked) => {
     if (done) return;
-    if (listening) {   // v1.72: nog een tik op de microfoon stopt het luisteren (nooit vast blijven zitten)
-      stopListening(); listening = false; mic.classList.remove('listening');
-      status.textContent = 'Gestopt. Tik op de microfoon en spreek';
+    // de oefening is intussen uit beeld (terug, les verlaten): niets meer nakijken of tellen
+    if (!container.contains(input) || input.offsetParent === null) { clearTimeout(autoTimer); return; }
+    const said = input.value.trim();
+    if (!said) return;
+    // vanzelf nakijken keurt alleen een exact antwoord goed; een letter ernaast mag alleen bij nazeggen, na een tik op ✓
+    if (dictatedMatches(said, target, isSentence, asked && !isTranslate)) {
+      finish('correct', `✓ Goed gezegd! <em>"${esc(target)}"</em>`, isSentence ? 6 : isTranslate ? 5 : 4, true);
       return;
     }
-    stopSpeech();   // anders hoort de microfoon de eigen stem van de app
-    listening = true;
-    mic.classList.add('listening');
-    status.textContent = 'Ik luister…';
-    heard.textContent = '';
-    listen(L.tts, {
-      onInterim: t => { heard.textContent = `“${t}”`; },
-      onFinal: alts => {
-        listening = false; mic.classList.remove('listening');
-        if (done) return;
-        attempts++; silent = 0;
-        heard.textContent = alts[0] ? `“${alts[0]}”` : '';
-        if (spokenMatches(alts, target, isSentence) === 'correct') {
-          finish('correct', `✓ Goed gezegd! <em>"${esc(target)}"</em>${isTranslate ? '' : ''}`, isSentence ? 6 : isTranslate ? 5 : 4, true);
-        } else if (attempts >= 3) {
-          if (isTranslate) finish('wrong', `✗ Het was: <strong>${esc(target)}</strong>`, 1, true);
-          else finish('close', `≈ Ik verstond iets anders. Luister nog eens: <strong>"${esc(target)}"</strong>`, 1, false);
-        } else {
-          status.textContent = `Dat verstond ik anders. Probeer het nog eens (${attempts} van 3)`;
-          if (hasTTS && !isTranslate) setTimeout(() => { if (!listening && !done) speak(target); }, 300);
-        }
-      },
-      onError: code => {
-        listening = false; mic.classList.remove('listening');
-        if (done) return;
-        // twee keer achter elkaar niets gehoord: de microfoon werkt hier kennelijk niet → andere oefening
-        if (code === 'no-speech' && ++silent < 2) { status.textContent = 'Ik hoorde niets. Tik en probeer het nog eens'; return; }
-        // geen toestemming, geen verbinding of niet beschikbaar: deze sessie verder zonder spreken
-        speechOffForSession();
-        status.textContent = code === 'denied'
-          ? 'De microfoon is niet beschikbaar. Je krijgt een andere oefening.'
-          : code === 'no-speech' ? 'Ik hoor je niet. Je krijgt een andere oefening.'
-          : 'Spraakherkenning lukt nu niet. Je krijgt een andere oefening.';
-        setTimeout(() => { if (!done && container.contains(mic)) { done = true; fallback(); } }, 1400);   // alleen als deze oefening nog in beeld is
-      },
-    });
+    if (!asked) return;   // vanzelf nakijken keurt alleen goed; afkeuren doet alleen de knop
+    attempts++;
+    if (attempts >= 3) {
+      if (isTranslate) finish('wrong', `✗ Het was: <strong>${esc(target)}</strong>`, 1, true);
+      else finish('close', `≈ Er kwam iets anders door. Luister nog eens: <strong>"${esc(target)}"</strong>`, 1, false);
+      return;
+    }
+    status.textContent = `Er kwam “${said.slice(0, 40)}” door. Probeer het nog eens (${attempts} van 3)`;
+    input.value = '';
+    input.focus();
+    if (hasTTS && !isTranslate) setTimeout(() => { if (!done && container.contains(input)) speak(target); }, 300);
   };
 
-  mic.addEventListener('click', start);
-  skip.addEventListener('click', () => { if (done) return; done = true; speechOffForSession(); fallback(); });
+  // het toestel typt het gedicteerde woord; klopt het, dan hoef je niet meer op de knop te tikken
+  input.addEventListener('input', () => { clearTimeout(autoTimer); autoTimer = setTimeout(() => judge(false), 800); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') judge(true); });
+  checkBtn.addEventListener('click', () => judge(true));
+  skip.addEventListener('click', () => {
+    if (done) return; done = true; clearTimeout(autoTimer);
+    _dictOffUntil = Date.now() + 60 * 60 * 1000;
+    fallback();
+  });
+  setTimeout(() => input.focus(), 100);
 }
 
 
@@ -938,10 +939,10 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   // Zinsdictee: max 2 per les, alleen als TTS beschikbaar
   if (ttsOk) pickSpread(newWords.filter(w => w.ex), 2).forEach(word => queue.push({ type: 'sentence-dictation', word, isNew: false }));
 
-  // Spreken (v1.69): per les één woord nazeggen en één zin hardop zeggen, als het toestel spraak kan herkennen
-  if (speechEnabled()) {
-    pickSpread(newWords, 1).forEach(word => queue.push({ type: 'speak-word', word, isNew: false }));
-    pickSpread(newWords.filter(w => w.ex && sentenceToTokens(w.ex).length <= 9), 1).forEach(word => queue.push({ type: 'speak-sentence', word, isNew: false }));
+  // Zeggen via het toetsenbord (v1.76, proef): per les één woord nazeggen en één zin hardop zeggen
+  if (dictateEnabled()) {
+    pickSpread(newWords, 1).forEach(word => queue.push({ type: 'dictate-word', word, isNew: false }));
+    pickSpread(newWords.filter(w => w.ex && sentenceToTokens(w.ex).length >= 3 && sentenceToTokens(w.ex).length <= 9), 1).forEach(word => queue.push({ type: 'dictate-sentence', word, isNew: false }));
   }
 
   // Koppelen: 1 groepsoefening per les met 4 willekeurige woorden uit de les
@@ -973,9 +974,9 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
       types.push('find-error');
     }
     if (canConjugate(word)) types.push('conjugation');
-    if (speechEnabled()) {   // v1.69: in de herhaling ook zelf het woord zeggen (zonder het te zien)
-      types.push('speak-translate');
-      if (word.ex && sentenceToTokens(word.ex).length <= 9) types.push('speak-sentence');
+    if (dictateEnabled()) {   // in de herhaling ook zelf het woord zeggen (zonder het te zien)
+      types.push('dictate-translate');
+      if (word.ex && sentenceToTokens(word.ex).length >= 3 && sentenceToTokens(word.ex).length <= 9) types.push('dictate-sentence');
     }
     const type = types[Math.floor(Math.random() * types.length)];
     queue.push({ type, word, isNew: false });
@@ -997,7 +998,7 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   return [...flashcards, ...rest];
 }
 
-const SENTENCE_TYPES = new Set(['word-order', 'sentence-choice', 'fill-in-blank-mc', 'fill-in-blank-type', 'find-error', 'sentence-dictation', 'speak-sentence']);
+const SENTENCE_TYPES = new Set(['word-order', 'sentence-choice', 'fill-in-blank-mc', 'fill-in-blank-type', 'find-error', 'sentence-dictation', 'dictate-sentence']);
 
 /**
  * Zet een geschudde rij uit elkaar: nooit twee oefeningen over hetzelfde woord direct na elkaar, en tussen

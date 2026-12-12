@@ -129,7 +129,7 @@ print(f'    ✓ index.html kloppend genest ({len(_st.parents)} elementen met id,
 print('📦  JavaScript bundelen...')
 
 # Volgorde is belangrijk: afhankelijkheden eerst
-MODULE_ORDER = ['lang.js', 'idmap.js', 'srs.js', 'progress.js', 'settings.js', 'audio.js', 'fx.js', 'speech.js', 'mascot.js', 'conjugation_es.js', 'conjugation_en.js', 'exercises.js', 'app.js']
+MODULE_ORDER = ['lang.js', 'idmap.js', 'srs.js', 'progress.js', 'settings.js', 'audio.js', 'fx.js', 'mascot.js', 'conjugation_es.js', 'conjugation_en.js', 'exercises.js', 'app.js']
 parts = []
 
 for fname in MODULE_ORDER:

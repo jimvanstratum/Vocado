@@ -32,7 +32,6 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 | `www/js/lang.js` | Taalconfiguratie `LANGS` (naam, vlag, TTS-code, lidwoorden, opslagsleutels) + actieve taal |
 | `www/js/conjugation_es.js` | Spaanse vervoegingsmotor (presente, perfecto, imperfecto, futuro, indefinido, condicional, subjuntivo presente, pluscuamperfecto, imperfecto de subjuntivo `subj_imperf`); `esPickTense(word)` kiest de tijd per niveau/les |
 | `www/js/conjugation_en.js` | Engelse vervoegingsmotor (present simple, present continuous, past simple, will, present perfect); `enPickTense` volgt de lessen: A1 alleen present simple (vanaf les 36), A2 past simple vanaf les 62, will vanaf 64, present perfect vanaf 91, B1 alles. He/she vaker dan toeval (`enPickPerson`), eigen foute vormen voor meerkeuze (`enDistractors`) |
-| `www/js/speech.js` | Spraakherkenning voor de spreekoefeningen (v1.69): `speechSupported()`, `speechEnabled()` (ondersteund + instelling `speaking` + niet uitgezet voor deze sessie), `listen(taal, {onInterim, onFinal, onError})`, `speechOffForSession()`. Gebruikt `SpeechRecognition`/`webkitSpeechRecognition`; Firefox heeft die niet |
 | `www/js/fx.js` | Geluidseffecten (Web Audio, ter plekke opgewekt) en trillingen (`navigator.vibrate`; op iPhone de tik van een schakelaar). Instellingen `sounds` en `haptics`, los van de speelse modus. Luistert naar `vocado-answer`, `vocado-flip`, `vocado-trick`; `feedback('complete')` na een les |
 | `www/js/mascot.js` | Speelse modus (v1.64): de avocado als inline SVG uit de logo-vormen, gezichten, accessoires, reacties, deeltjes, afsluitscènes, maatje op home, lopertje op de voortgangsbalk. CSS-animaties staan in index.html (blok 'SPEELSE MODUS') |
 | `www/js/exercises.js` | Alle oefentypes (rendering + interactie) |
@@ -59,7 +58,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.75**, cache buster **?v=70** (de microfoontest is zonder nieuw versienummer en zonder changelog-regel uitgebracht: proef)
+- Huidige versie: **v1.76**, cache buster **?v=71**
 
 ### Build & deploy
 
@@ -135,7 +134,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.75)
+## Huidige staat (v1.76)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -181,7 +180,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | `category-sort` | Categorie sorteren: 6 woorden (2 categorieën × 3) aan de juiste categorie toewijzen (v1.42) |
 | `conjugation` | Vervoegen: infinitief + persoon + tijd, kies (MC) of typ de vorm; bij fout het volledige schema (v1.45) |
 | `reading` | Leestekst: tekst van het blok met 3 meerkeuze-begripsvragen (NL), alleen in de toetsles (v1.45) |
-| `speak-word` / `speak-sentence` / `speak-translate` | Spreken (v1.69, `renderSpeak`): woord nazeggen, voorbeeldzin hardop zeggen, of (alleen in de herhaling) het woord zeggen bij de Nederlandse vertaling. Drie pogingen; `spokenMatches` vergelijkt alle alternatieven van de herkenning mild (lidwoord mag ontbreken, Levenshtein). Mislukt nazeggen telt niet als fout en raakt het herhaalschema niet; mislukt `speak-translate` wel. Geen microfoon/toestemming of 'Ik kan nu niet praten' → rest van de sessie terugval op typen (woord) of woordvolgorde (zin). Per les 1 speak-word + 1 speak-sentence (zin ≤ 9 woorden). **Proef, standaard uit (v1.73)**: alleen na een geslaagde microfoontest in Instellingen (`speakingOn`). In de iPhone/iPad-app op het beginscherm werkt het niet (stem niet opgepikt, daarna geblokkeerd scherm) en wordt de herkenning nooit aangeroepen; in Safari op iPhone en op Android is het niet op een toestel getest |
+| `dictate-word` / `dictate-sentence` / `dictate-translate` | Zeggen via het toetsenbord (v1.76, `renderDictate`): woord nazeggen, voorbeeldzin hardop zeggen (3–9 woorden), of (alleen in de herhaling) het woord zeggen bij de Nederlandse vertaling. De app luistert zelf niet: de gebruiker tikt op het microfoontje van het toetsenbord en het toestel typt wat het verstaat; typen mag ook. Het veld heeft `lang` = taal van de les, maar een webapp kan het toetsenbord niet zelf omzetten en het dicteren niet starten. Klopt de tekst, dan keurt de oefening vanzelf goed (0,8 s na de laatste invoer); afkeuren gebeurt alleen via ✓ of Enter. Drie pogingen; `dictatedMatches` vergelijkt streng (exact het woord met het juiste lidwoord of zonder, zin woord voor woord; alleen bij nazeggen na een tik op ✓ één letter ernaast in woorden vanaf zes letters). Mislukt nazeggen telt niet als fout en raakt het herhaalschema niet; mislukt `dictate-translate` wel. 'Ik kan nu niet praten' → een uur lang terugval op typen of woordvolgorde (`_dictOffUntil`). Per les 1 + 1. **Proef, standaard uit**: instelling `dictateOn` (Instellingen › Geluid en spreken; geen default in settings.js, de code leest `=== true`). Niet in de changelog tot Jim het op zijn iPhone heeft bevestigd |
 | `grammar` | Grammaticakaart met uitleg (tussen oefeningen) |
 | `intro` | Les-introductiekaart (eerste kaart van elke les) |
 
@@ -278,7 +277,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
-| v1.75 + proef | **Microfoontest** onder Instellingen › Over Vocado (`runMicTest` in app.js): `getUserMedia` + `MediaRecorder`, vier seconden, geluidssterkte via `AnalyserNode`, terughoren via `<audio>`. Roept de spraakherkenning nooit aan. Doel: weten of de iPhone-app op het beginscherm kan opnemen, vóór er een eigen herkenning (bijv. Whisper in de browser) wordt gebouwd. Uitslag van Jim nog niet binnen. Weghalen zodra de vraag beantwoord is |
+| v1.76 | **Alle spraakherkenning verwijderd** (`speech.js`, `renderSpeak`, microfoontest; het dode `speakingOn` in settings.js is blijven staan om geen nieuw `?v=` voor alle modules nodig te hebben) en vervangen door **zeggen via het toetsenbord** (`renderDictate`, proef, standaard uit). Uitslag microfoontest op de iPhone van Jim: opnemen in de app op het beginscherm werkt (ook na herstart, wel elke keer opnieuw toestemming); Jim wilde geen eigen herkenning (model op de telefoon of dienst op internet). **Home**: logo bovenaan weg, tekst 'Vocado' + taal en reeks linksboven (naam staat al in de begroeting), de mascotte staat er altijd, ook met de speelse modus uit (dan `still`, zonder accessoire en zonder kunstje). **Zinsdictee**: knop 'Weet ik niet' en de Nederlandse vertaling in de uitslag. **Tabblad-icoon**: `<link rel="icon">` toegevoegd; zonder nam de browser het icoon van BladWijzer (zelfde adres jimvanstratum.github.io) over. Met de proef aan krijgen tekstvelden in oefeningen `lang` van de les (`renderExercise`). `resumeLesson` zet bewaarde `speak-*`/`say-*`-items om naar typen/woordvolgorde |
 | v1.75 | Nazeggen zonder microfoon (v1.74: `say-word`/`say-sentence`, luisteren, hardop zeggen, zelf beoordelen) **weer verwijderd**: Jim vond het een stomme lesvorm. Niet opnieuw voorstellen. `resumeLesson` zet bewaarde `say-*`-items om naar typen/woordvolgorde. De spraakherkenning in de iPhone-app is niet te repareren: Apple biedt die daar niet (WebKit-bug 225298) |
 | v1.73 | **Menubalk bovenaan hersteld** (losse `</div>` uit v1.70 in het instellingenscherm; `build.py` controleert nu de nesting van index.html en dat de menubalk binnen `#app` staat). Spreekoefeningen teruggezet naar **proef, standaard uit** (`speakingOn`, pas aan na een geslaagde microfoontest in Instellingen) en **geblokkeerd in de iPhone/iPad-app op het beginscherm** (`iosStandalone()` in speech.js): daar hoorde de herkenning niets en blokkeerde daarna het scherm. Uit de changelog gehaald tot het op een toestel bewezen werkt |
 | v1.72 | Spreekoefening kon blijven hangen op 'Ik luister…': waakhonden in `speech.js` (4 s niet gestart → 'failed', 9 s + 1,5 s → afsluiten), tweede tik op de microfoon stopt, twee keer niets gehoord → terugval |
@@ -342,7 +341,7 @@ Gebruik dit als maatlat bij het plannen van content en features.
 | **Lezen** | 30 leesteksten in de toetslessen (v1.45) + voorbeeldzinnen | Meer teksten per les, dialogen |
 | **Luisteren** | TTS per woord/zin | Dialogen (doel: 100–200 stuks) |
 | **Schrijven** | Type-oefening (los woord) | Zinnen typen, e-mails, meningen |
-| **Spreken** | Spreekoefeningen met spraakherkenning (v1.69) | Uitspraakfeedback, rollenspellen |
+| **Spreken** | Zeggen via het microfoontje van het toetsenbord (v1.76, proef) | Uitspraakfeedback, rollenspellen |
 
 ### Studietijd per niveau (Council of Europe)
 
@@ -361,7 +360,7 @@ Tot B2 = circa **600–800 uur** totale studie.
 - **Woordenschat A1/A2/B1**: alle drie op CEFR-doel (500 / 500 / 1500), sinds v1.44 zonder dubbels
 - **Frequentiedekking** (v1.44-analyse, OpenSubtitles-lemma's zonder functiewoorden): top-500 85%, top-1000 75%, top-2000 59%. Vóór v1.44 was dat 50 / 46 / 37%. Na de herbalancering zitten 99 van de meest frequente kernwoorden in A1/A2-lessen; de overige frequente woorden uit de v1.44-aanvulling (bijv. `potere`, `bastare`, `capitare`) staan bewust in B1-grammaticalessen als vervoegingsmateriaal, omdat de A1-vorm (`posso`) al bestaat
 - **B2**: niet aanwezig; pas zinvol na Spaans en leesteksten
-- **Spreken**: buiten scope van huidige app (Web Speech API biedt geen beoordelingsfunctie)
+- **Spreken**: spraakherkenning voor webapps bestaat niet in de iPhone-app op het beginscherm (Apple, WebKit-bug 225298). Jim wil de app op het beginscherm houden en geen eigen herkenning (model of clouddienst); wat overblijft is dicteren via het toetsenbord (v1.76)
 - **Leesteksten**: sinds v1.45 één tekst per blok in de toetsles; uitbreiding naar meerdere teksten per blok of dialogen is mogelijk
 - **Schrijven**: zinsdictee (v1.42) dekt nu het typen van hele zinnen; vrije schrijfopdrachten blijven buiten scope
 

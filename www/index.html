@@ -14,6 +14,9 @@
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060E08">
   <meta name="theme-color" content="#E2F0E5">
   <link rel="manifest" href="./manifest.json">
+  <!-- v1.76: eigen tabblad-icoon. Zonder deze regels nam de browser het icoon van een andere app op hetzelfde adres over (jimvanstratum.github.io/BladWijzer) -->
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <title>Vocado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,8 +148,7 @@
     .flag-bar { display: flex; height: 5px; border-radius: 3px; overflow: hidden; width: 60px; margin-bottom: 14px; }
     .flag-bar div { flex: 1; }
     .flag-g { background: #009246; } .flag-w { background: #ffffff; } .flag-r { background: #ce2b37; }
-    .home-logo { width: 100%; display: flex; justify-content: center; margin-bottom: 10px; }
-    .home-logo svg { height: 72px; width: auto; display: block; }
+    .home-brand { font-size: 24px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.1; color: var(--text); }
     .home-sub { font-size: 13px; color: var(--muted); }
 
     /* Sprint 9.1: Cursus-voortgangsbalk (vervangt Level/XP-balk) */
@@ -1199,22 +1201,15 @@
     .welcome-skip { background: none; border: none; color: var(--muted); font-family: inherit; font-size: 14px; padding: 14px; cursor: pointer; text-decoration: underline; }
     .welcome-note { font-size: 12px; color: var(--muted); max-width: 300px; margin: 4px 0 0; }
     .proef-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
-    /* v1.69: spreekoefeningen */
+    /* v1.76: zeggen via het toetsenbord (kaart met het woord of de zin) */
     .sp-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 22px 18px; text-align: center; margin-bottom: 18px; }
     .sp-target { font-size: 30px; font-weight: 900; color: var(--text); line-height: 1.2; }
     .sp-target.sp-sentence { font-size: 22px; }
     .sp-ph { font-size: 14px; color: var(--muted); margin-top: 6px; }
     .sp-nl { font-size: 15px; color: var(--muted); margin-top: 8px; }
     .sp-listen-btn { margin-top: 14px; background: var(--surface2); border: 1.5px solid var(--border); color: var(--text); border-radius: 12px; padding: 10px 18px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .sp-mic { display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 50%; border: none; background: var(--accent); cursor: pointer; transition: transform 0.15s; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
-    .sp-mic:active { transform: scale(0.94); }
-    .sp-mic-icon { font-size: 40px; line-height: 1; }
-    .sp-mic.listening { background: #ff5a4f; animation: sp-pulse 1.1s ease-in-out infinite; }
-    .sp-mic.sp-done { opacity: 0.35; cursor: default; }
-    @keyframes sp-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,90,79,0.55); } 50% { box-shadow: 0 0 0 18px rgba(255,90,79,0); } }
-    .sp-status { text-align: center; font-size: 14px; color: var(--muted); min-height: 20px; }
-    .sp-heard { text-align: center; font-size: 16px; font-weight: 700; color: var(--text); min-height: 24px; margin: 6px 0 10px; }
-    @media (prefers-reduced-motion: reduce) { .sp-mic.listening { animation: none; } }
+    .sp-status { text-align: center; font-size: 14px; color: var(--muted); min-height: 20px; margin-bottom: 10px; }
+    .sd-nl { margin-top: 6px; font-size: 14px; font-weight: 600; opacity: 0.85; }
     .name-ask-label { display: block; font-size: 15px; font-weight: 800; margin-bottom: 8px; text-align: center; }
     .name-input { width: 100%; padding: 14px 16px; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; color: var(--text); font-family: inherit; font-size: 17px; font-weight: 700; outline: none; transition: border-color 0.2s; }
     .name-input:focus { border-color: var(--accent); }
@@ -1256,6 +1251,8 @@
     .home-buddy { display: flex; align-items: flex-end; gap: 4px; padding: 10px 20px 0; --mas-iter: 1; }
     .buddy-mas { background: none; border: none; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .buddy-mas:active { transform: scale(0.96); }
+    .buddy-mas.buddy-still { cursor: default; }
+    .buddy-mas.buddy-still:active { transform: none; }
     .buddy-bubble { flex: 1; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px 16px 16px 4px; padding: 10px 14px; margin-bottom: 30px; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text); }
     .buddy-pop { animation: buddyPop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
     @keyframes buddyPop { from { transform: scale(0.85); opacity: 0.4; } to { transform: none; opacity: 1; } }
@@ -1330,9 +1327,11 @@
 <div id="screen-home" class="screen">
   <div class="screen-body">
     <div class="home-header">
-      <div class="home-logo" id="home-title"></div>
       <div class="home-header-bottom">
-        <div class="home-sub" id="home-streak">Begin vandaag!</div>
+        <div>
+          <div class="home-brand">Vocado</div>
+          <div class="home-sub" id="home-streak">Begin vandaag!</div>
+        </div>
         <div class="home-header-btns">
           <button class="settings-icon-btn" id="lang-btn" aria-label="Taal wisselen"><span id="lang-btn-flag">🌍</span></button>
           <button class="settings-icon-btn" id="settings-btn" aria-label="Instellingen">
@@ -1341,7 +1340,7 @@
         </div>
       </div>
     </div>
-    <div class="home-buddy" id="home-buddy" style="display:none"></div>
+    <div class="home-buddy" id="home-buddy"></div>
     <div class="course-progress-section">
       <div class="course-progress-header">
         <span class="cp-label" id="cp-label">0 van 60 lessen afgerond</span>
@@ -1506,13 +1505,12 @@
         </div>
       </div>
       <div class="settings-row">
-        <div class="settings-row-label">Spreekoefeningen <span class="proef-badge">proef</span></div>
-        <div class="settings-row-sub" id="speaking-sub">Zeg woorden en zinnen hardop; de app luistert of het klopt.</div>
-        <div class="settings-btn-group" id="speaking-group">
-          <button class="settings-seg-btn speaking-btn" data-on="1">🎤<br><span style="font-size:10px;font-weight:400">Aan</span></button>
-          <button class="settings-seg-btn speaking-btn" data-on="0">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
+        <div class="settings-row-label">Zeggen via het toetsenbord <span class="proef-badge">proef</span></div>
+        <div class="settings-row-sub">Oefeningen waarbij je een woord of zin zegt met het microfoontje van je toetsenbord; je telefoon typt wat hij verstaat. Zet je toetsenbord daarvoor op de taal van de les. Typen mag ook altijd.</div>
+        <div class="settings-btn-group">
+          <button class="settings-seg-btn dictate-btn" data-on="1">🎤<br><span style="font-size:10px;font-weight:400">Aan</span></button>
+          <button class="settings-seg-btn dictate-btn" data-on="0">🚫<br><span style="font-size:10px;font-weight:400">Uit</span></button>
         </div>
-        <div class="settings-row-sub" id="speaking-test" style="margin-top:10px;font-weight:700"></div>
       </div>
     </div>
 
@@ -1589,17 +1587,10 @@
         <button class="settings-seg-btn" id="diag-btn" style="width:100%;margin-top:0">Toon meetwaarden</button>
         <pre class="diag-out" id="diag-out" style="display:none"></pre>
       </div>
-      <div class="settings-row">
-        <div class="settings-row-label">🎤 Microfoontest <span class="proef-badge">proef</span></div>
-        <div class="settings-row-sub">Neemt vier seconden op en laat het je terughoren. Alleen om te zien of dit toestel de app laat opnemen; er wordt niets bewaard of verstuurd.</div>
-        <button class="settings-seg-btn" id="mic-btn" style="width:100%;margin-top:0">Test de microfoon</button>
-        <pre class="diag-out" id="mic-out" style="display:none"></pre>
-        <audio id="mic-player" controls playsinline style="display:none;width:100%;margin-top:10px"></audio>
-      </div>
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.75 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.76 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1801,7 +1792,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=70';
+  import './js/app.js?v=71';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {
@@ -1891,7 +1882,6 @@
     try {
       const resp = await fetch('./Vocado groot.svg');
       const text = await resp.text();
-      document.getElementById('home-title').replaceChildren(makeLogo(text, 72));
       const lo = document.getElementById('loading-logo');
       if (lo) lo.replaceChildren(makeLogo(text, 96));
       const pl = document.getElementById('placement-logo');
@@ -1899,7 +1889,6 @@
       const ll = document.getElementById('lang-logo');
       if (ll) ll.replaceChildren(makeLogo(text, 80));
     } catch(e) {
-      document.getElementById('home-title').textContent = 'Vocado';
       const pl = document.getElementById('placement-logo');
       if (pl) pl.textContent = 'Vocado';
       const ll = document.getElementById('lang-logo');

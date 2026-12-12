@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.76",
+    "date": "2026-12-12",
+    "title": "Rustiger startscherm en een uitweg bij het zinsdictee",
+    "items": [
+      "Op het startscherm staat nog maar één avocado: het logo bovenaan is weg, zodat er meer ruimte is voor je lessen. Staan de animaties uit, dan blijft de avocado met zijn begroeting gewoon staan.",
+      "Bovenaan het startscherm staat nu de taal die je leert en je reeks; je naam staat al in de begroeting.",
+      "Zin typen die je hoort: weet je het niet, dan kun je nu op 'Weet ik niet' tikken. Na je antwoord zie je ook wat de zin betekent."
+    ]
+  },
+  {
     "version": "1.75",
     "date": "2026-12-08",
     "title": "Nazeggen weggehaald",

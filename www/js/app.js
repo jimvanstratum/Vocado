@@ -5,13 +5,12 @@
 
 import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=28';
 import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=7';
-import { speechWhyNot, listen, stopListening } from './speech.js?v=6';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderSpeak, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=40';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderDictate, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=41';
 import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=26';
-import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=8';
+import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=9';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
 
 // ─── PWA INSTALL ──────────────────────────────────────────────────────────────
@@ -229,7 +228,6 @@ window.addEventListener('pagehide', savePartialNow);
 
 export function navigate(screen, data = {}) {
   stopSpeech();
-  stopListening();
 
   savePartialNow();
 
@@ -301,9 +299,8 @@ function renderHome() {
   if (cpPct)   cpPct.textContent   = `${coursePct}%`;
   if (cpFill)  cpFill.style.width  = coursePct + '%';
 
-  // v1.65: met een naam erbij als die is ingesteld ('🇮🇹 Hoi Jim · 3 dagen op rij 🔥')
-  const who = getName() ? `Hoi ${getName()}` : getLang().name;
-  $id('home-streak').textContent = streak === 0 ? `${getLang().flag} ${who} · Begin vandaag!` : `${getLang().flag} ${who} · ${streak} dag${streak !== 1 ? 'en' : ''} op rij 🔥`;
+  // v1.76: de naam staat al in de begroeting van de avocado; hier de taal en de reeks
+  $id('home-streak').textContent = streak === 0 ? `${getLang().name} · Begin vandaag!` : `${getLang().name} · ${streak} dag${streak !== 1 ? 'en' : ''} op rij 🔥`;
   // Sprint 12: quick-stats verwijderd van homescreen (verplaatst naar Voortgang)
 
   // ── Dagdoel-voortgang ──────────────────────────────────────────────────────
@@ -644,7 +641,7 @@ function renderHome() {
     }
   }
 
-  // v1.64: maatje op het homescherm (speelse modus)
+  // v1.64: maatje op het homescherm; v1.76: altijd, ook met de speelse modus uit (dan staat hij stil)
   const firstBuddy = isPlayful() && !settings.playfulIntroSeen;
   renderBuddy({
     streak, dueCount: dueIds.length, goalDone, langName: getLang().name, firstTime: firstBuddy,
@@ -750,8 +747,11 @@ function resumeLesson(lessonId, partial) {
     if (item.type === 'grammar')  return { type: 'grammar', grammarNote: currentLesson.grammar };
     const word = getWordById(item.wordId);
     if (!word) return null;
-    // v1.75: de nazeg-oefeningen van v1.74 bestaan niet meer; een bewaarde les kan ze nog bevatten
-    const type = item.type === 'say-word' ? 'type' : item.type === 'say-sentence' ? ((word.ex || '').split(/\s+/).length >= 3 ? 'word-order' : 'type') : item.type;
+    // Bewaarde lessen kunnen oefentypes bevatten die niet meer bestaan (nazeggen v1.74, spreken met herkenning v1.69)
+    const longEx = (word.ex || '').split(/\s+/).length >= 3;
+    const OLD = { 'say-word': 'type', 'say-sentence': longEx ? 'word-order' : 'type',
+                  'speak-word': 'type', 'speak-translate': 'type', 'speak-sentence': longEx ? 'word-order' : 'type' };
+    const type = OLD[item.type] || item.type;
     return { type, word };
   }).filter(Boolean);
 
@@ -953,8 +953,11 @@ function renderExercise() {
   else if (exercise.type === 'category-sort')       renderCategorySort(exercise, container, onDone);
   else if (exercise.type === 'conjugation')         renderConjugation(exercise, container, onDone);
   else if (exercise.type === 'reading')             renderReading(exercise, container, onDone);
-  else if (exercise.type.startsWith('speak-'))      renderSpeak(exercise, container, onDone);
+  else if (exercise.type.startsWith('dictate-'))    renderDictate(exercise, container, onDone);
   else if (exercise.type === 'grammar')             renderGrammarCard(exercise.grammarNote, container, onDone);
+  // v1.76 (proef, alleen met 'Zeggen via het toetsenbord' aan): tekstvelden krijgen de taal van de les mee,
+  // zodat het toestel weet in welke taal er getypt of gedicteerd wordt. Niet op een iPhone bewezen
+  if (getSettings().dictateOn === true) container.querySelectorAll('input[type="text"]').forEach(i => { if (!i.lang) i.lang = getLang().tts; });
 }
 
 function onDone(result) {
@@ -990,106 +993,8 @@ function onDone(result) {
   setTimeout(renderExercise, isMetaCard ? 0 : 250);
 }
 
-/**
- * Microfoontest (proef, na v1.75): kan dit toestel de app laten opnemen? Staat los van de spraakherkenning
- * (speech.js) en roept die nooit aan. Vier seconden opnemen, geluidssterkte meten, terug laten horen.
- * Elke stap heeft een tijdklok en de microfoon wordt altijd weer losgelaten, ook bij een fout.
- * Doel: weten of de app op het beginscherm van de iPhone van Jim de microfoon krijgt, vóór we iets bouwen.
- */
-function runMicTest() {
-  const out = $id('mic-out'), btn = $id('mic-btn'), player = $id('mic-player');
-  if (!out || !btn || btn.dataset.busy) return;
-  btn.dataset.busy = '1';
-  const lines = [];
-  const say = t => { lines.push(t); out.textContent = lines.join('\n'); out.style.display = ''; };
-  let stream = null, ctx = null, levelIv = null, closed = false;
-  const timers = [];
-  const cleanup = () => {
-    if (closed) return; closed = true;
-    timers.forEach(clearTimeout); clearInterval(levelIv);
-    try { stream?.getTracks().forEach(t => t.stop()); } catch (e) { /* al gestopt */ }
-    try { ctx?.close(); } catch (e) { /* al dicht */ }
-    delete btn.dataset.busy; btn.textContent = 'Test de microfoon';
-  };
-  if (player) { player.pause(); player.style.display = 'none'; }
-  const standalone = navigator.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches;
-  const hasGUM = !!navigator.mediaDevices?.getUserMedia, hasRec = typeof MediaRecorder !== 'undefined';
-  say(`app op beginscherm: ${standalone ? 'ja' : 'nee'}`);
-  say(`microfoon opvragen kan: ${hasGUM ? 'ja' : 'NEE'} · opnemen kan: ${hasRec ? 'ja' : 'NEE'}`);
-  if (!hasGUM) { say('✗ Dit toestel geeft de app geen toegang tot de microfoon.'); cleanup(); return; }
-  // de geluidsmeter moet tijdens de tik worden aangemaakt, anders weigert iOS hem
-  const AC = window.AudioContext || window.webkitAudioContext;
-  try { ctx = AC ? new AC() : null; } catch (e) { ctx = null; }
-  btn.textContent = 'Bezig…';
-  say('1. Toestemming vragen…');
-  let settled = false;
-  timers.push(setTimeout(() => {
-    if (settled) return; settled = true;
-    say('✗ Na 20 seconden geen antwoord op de vraag om toestemming.'); cleanup();
-  }, 20000));
-  navigator.mediaDevices.getUserMedia({ audio: true }).then(s => {
-    if (settled) { s.getTracks().forEach(t => t.stop()); return; }   // te laat: meteen weer loslaten
-    settled = true; stream = s;
-    const tr = s.getAudioTracks()[0];
-    say(`✓ Microfoon open: ${tr?.label || 'zonder naam'}${tr?.muted ? ' (gedempt)' : ''}`);
-    let peak = 0;
-    if (ctx) {
-      try {
-        ctx.resume?.();
-        const analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
-        ctx.createMediaStreamSource(s).connect(analyser);
-        const buf = new Uint8Array(analyser.fftSize);
-        levelIv = setInterval(() => {
-          analyser.getByteTimeDomainData(buf);
-          for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128));
-        }, 100);
-      } catch (e) { say(`(geluidsmeter lukt niet: ${e.name})`); }
-    }
-    let rec = null; const chunks = [];
-    if (hasRec) {
-      try {
-        rec = new MediaRecorder(s);
-        rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-        rec.onerror = e => say(`✗ Fout tijdens opnemen: ${e.error?.name || 'onbekend'}`);
-        rec.start();
-      } catch (e) { say(`✗ Opnemen start niet: ${e.name}`); rec = null; }
-    }
-    say('2. Zeg nu iets, vier seconden lang…');
-    let finished = false;
-    const finish = () => {
-      if (finished) return; finished = true;
-      const level = Math.round(peak / 128 * 100);
-      const size = chunks.reduce((n, c) => n + c.size, 0);
-      say(`geluidssterkte: ${ctx ? level + '%' : 'niet gemeten'} · opname: ${size ? Math.round(size / 1024) + ' kB ' + (rec?.mimeType || '') : 'leeg'}`);
-      if (size && player) {
-        try {
-          player.src = URL.createObjectURL(new Blob(chunks, { type: rec?.mimeType || chunks[0].type || 'audio/mp4' }));
-          player.style.display = '';
-          say('3. Tik hieronder op afspelen. Hoor je jezelf terug?');
-        } catch (e) { say(`✗ Afspelen lukt niet: ${e.name}`); }
-      }
-      say(!size ? '✗ Uitslag: er is niets opgenomen.'
-        : ctx && level < 3 ? '✗ Uitslag: er is opgenomen, maar het was stil. De microfoon geeft geen geluid door.'
-        : '✓ Uitslag: er is geluid opgenomen. Sluit de app nu helemaal af, open hem opnieuw en doe de test nog één keer.');
-      cleanup();
-    };
-    timers.push(setTimeout(() => {
-      if (rec && rec.state !== 'inactive') {
-        rec.onstop = finish;
-        try { rec.stop(); } catch (e) { /* al gestopt */ }
-        setTimeout(finish, 2000);   // komt er geen 'gestopt', dan zelf afronden
-      } else finish();
-    }, 4000));
-  }).catch(e => {
-    if (settled) return; settled = true;
-    say(`✗ Geen microfoon: ${e.name}${e.message ? ' (' + String(e.message).slice(0, 80) + ')' : ''}`);
-    cleanup();
-  });
-}
-
 // Ga één oefening terug — antwoord blijft bewaard (vergrendelde weergave)
 function goBack() {
-  stopListening();        // een lopende spreekoefening mag niet doorlopen op een kaart die uit beeld is
   cancelAdvanceTimer();   // stop pending auto-advance zodat de timer niet achteraf afvuurt
   if (exerciseIndex === 0) return;
   exerciseIndex--;
@@ -1361,42 +1266,11 @@ function renderSettings() {
     newBtn.addEventListener('click', () => { saveSettings({ [key]: val }); if (val) demo(); renderSettings(); });
   });
   onOff('.sounds-btn', 'sounds', () => playSound('correct', true));
-  // v1.73: spreekoefeningen zijn een proef en staan standaard uit. 'Aan' doet eerst een microfoontest:
-  // alleen als de herkenning op dit toestel echt iets verstaat, komen de oefeningen in de lessen.
-  const spWhy = speechWhyNot(), spOn = !spWhy && settings.speakingOn === true;
-  const spGroup = $id('speaking-group'), spTest = $id('speaking-test'), sps = $id('speaking-sub');
-  if (spGroup) spGroup.style.display = spWhy ? 'none' : 'flex';
-  if (spTest) spTest.textContent = '';
-  if (sps) sps.textContent = spWhy === 'ios-app'
-    ? 'Werkt niet in de app op het beginscherm van een iPhone of iPad: daar kan de app je stem niet horen. Je krijgt geen spreekoefeningen.'
-    : spWhy
-      ? 'Deze browser kan geen spraak herkennen. Je krijgt geen spreekoefeningen.'
-      : 'Zeg woorden en zinnen hardop; de app luistert of het klopt. Werkt niet op elk toestel, daarom test de app eerst je microfoon. Je stem wordt herkend door je toestel of door de spraakdienst van Apple of Google; Vocado bewaart niets.';
-  document.querySelectorAll('.speaking-btn').forEach(btn => {
+  // v1.76: zeggen via het microfoontje van het toetsenbord (proef, standaard uit)
+  document.querySelectorAll('.dictate-btn').forEach(btn => {
     const on = btn.dataset.on === '1';
-    btn.classList.toggle('active', on === spOn);
-    btn.onclick = () => {
-      if (!on) { stopListening(); saveSettings({ speakingOn: false }); renderSettings(); return; }
-      if (getSettings().speakingOn === true) return;
-      stopSpeech();
-      if (spTest) spTest.textContent = `🎤 Zeg nu iets in het ${getLang().name}, bijvoorbeeld “${(VOCAB[0] || {}).it || 'ciao'}”…`;
-      listen(getLang().tts, {
-        startTimeout: 20000,   // eerste keer: de browser vraagt eerst toestemming voor de microfoon
-        onInterim: t => { if (spTest) spTest.textContent = `🎤 “${t}”`; },
-        onFinal: alts => {
-          saveSettings({ speakingOn: true });
-          renderSettings();
-          const el = $id('speaking-test');
-          if (el) el.textContent = `✓ Ik verstond “${alts[0] || ''}”. Spreekoefeningen staan aan.`;
-        },
-        onError: code => {
-          const el = $id('speaking-test');
-          if (el) el.textContent = code === 'denied'
-            ? '✗ De microfoon is niet beschikbaar of geweigerd. Spreekoefeningen blijven uit.'
-            : '✗ Ik hoorde niets. Op dit toestel lukt het (nu) niet; spreekoefeningen blijven uit.';
-        },
-      });
-    };
+    btn.classList.toggle('active', on === (settings.dictateOn === true));
+    btn.onclick = () => { saveSettings({ dictateOn: on }); renderSettings(); };
   });
   // v1.64: speelse modus; v1.70: drie standen (gewoon, maximaal, uit)
   const pLevel = !isPlayful() ? 'off' : (settings.playfulLevel === 'max' ? 'max' : 'normal');
@@ -1927,7 +1801,6 @@ async function init() {
     out.textContent = lines.join('\n');
     out.style.display = out.style.display === 'none' ? '' : 'none';
   });
-  $id('mic-btn')?.addEventListener('click', runMicTest);
   $id('lang-modal-close')?.addEventListener('click', closeLangModal);
   $id('lang-modal')?.addEventListener('click', e => { if (e.target.id === 'lang-modal') closeLangModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLangModal(); });
