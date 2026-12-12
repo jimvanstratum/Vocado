@@ -1440,7 +1440,7 @@
     "lesson": 16,
     "level": "A1",
     "cat": "tijd",
-    "emoji": "🌆"
+    "emoji": "🌃"
   },
   {
     "id": "e126",
@@ -1816,7 +1816,7 @@
     "exNl": "Je bent heel sterk!",
     "lesson": 20,
     "level": "A1",
-    "cat": "sport",
+    "cat": "beschrijvingen",
     "emoji": "🏋️"
   },
   {
@@ -1853,7 +1853,7 @@
     "lesson": 20,
     "level": "A1",
     "cat": "natuur",
-    "emoji": "➕"
+    "emoji": "🏞️"
   },
   {
     "id": "e162",
@@ -4874,7 +4874,7 @@
     "lesson": 53,
     "level": "A1",
     "cat": "beroepen",
-    "emoji": "💷"
+    "emoji": "💶"
   },
   {
     "id": "e427",
@@ -7574,8 +7574,7 @@
     "exNl": "Ik spaar honderd euro per maand.",
     "lesson": 83,
     "level": "A2",
-    "cat": "economie",
-    "emoji": "🐷"
+    "cat": "economie"
   },
   {
     "id": "e667",
@@ -10379,7 +10378,7 @@
     "lesson": 115,
     "level": "A2",
     "cat": "cultuur",
-    "emoji": "🦕"
+    "emoji": "🖼️"
   },
   {
     "id": "e917",
@@ -11189,8 +11188,7 @@
     "exNl": "In mijn jeugd reisde ik veel.",
     "lesson": 124,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🧒"
+    "cat": "sostantivo"
   },
   {
     "id": "e990",
@@ -11224,7 +11222,7 @@
     "lesson": 124,
     "level": "B1",
     "cat": "sostantivo",
-    "emoji": "📖"
+    "emoji": "🧚"
   },
   {
     "id": "e993",
@@ -11268,8 +11266,7 @@
     "exNl": "Af en toe gingen we naar de bioscoop.",
     "lesson": 125,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🧺"
+    "cat": "espressione"
   },
   {
     "id": "e997",
@@ -11859,8 +11856,7 @@
     "exNl": "Ik zou je graag helpen.",
     "lesson": 131,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "😊"
+    "cat": "espressione"
   },
   {
     "id": "e1050",
@@ -12806,8 +12802,7 @@
     "exNl": "Ik ga, mits jij ook komt.",
     "lesson": 142,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🔒"
+    "cat": "espressione"
   },
   {
     "id": "e1135",
@@ -12906,8 +12901,7 @@
     "exNl": "Hij beweert dat het een fout was.",
     "lesson": 143,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🛡️"
+    "cat": "verbo"
   },
   {
     "id": "e1144",
@@ -13787,7 +13781,7 @@
     "lesson": 153,
     "level": "B1",
     "cat": "verbo",
-    "emoji": "🤗"
+    "emoji": "📬"
   },
   {
     "id": "e1223",
@@ -14693,8 +14687,7 @@
     "exNl": "We gaan met de trein of anders met de auto.",
     "lesson": 163,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "⏱️"
+    "cat": "espressione"
   },
   {
     "id": "e1304",
@@ -14862,8 +14855,7 @@
     "exNl": "Hij merkte op dat er een fout zat.",
     "lesson": 165,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "👀"
+    "cat": "verbo"
   },
   {
     "id": "e1319",
@@ -15572,8 +15564,7 @@
     "exNl": "Je mag komen, zolang je het laat weten.",
     "lesson": 173,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🔒"
+    "cat": "espressione"
   },
   {
     "id": "e1382",
@@ -15584,8 +15575,7 @@
     "exNl": "Schiet op; anders missen we de trein.",
     "lesson": 173,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "⏱️"
+    "cat": "espressione"
   },
   {
     "id": "e1383",
@@ -15618,8 +15608,7 @@
     "exNl": "Stel dat hij niet komt.",
     "lesson": 173,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🕊️"
+    "cat": "espressione"
   },
   {
     "id": "e1386",
@@ -15630,8 +15619,7 @@
     "exNl": "Ik neem geld mee voor het geval dat.",
     "lesson": 173,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "☂️"
+    "cat": "espressione"
   },
   {
     "id": "e1387",
@@ -15742,8 +15730,7 @@
     "exNl": "Een informele toon.",
     "lesson": 175,
     "level": "B1",
-    "cat": "aggettivo",
-    "emoji": "👕"
+    "cat": "aggettivo"
   },
   {
     "id": "e1397",
@@ -16008,8 +15995,7 @@
     "exNl": "Het was een heel vriendelijk gebaar.",
     "lesson": 178,
     "level": "B1",
-    "cat": "cultura",
-    "emoji": "💐"
+    "cat": "cultura"
   },
   {
     "id": "e1421",
@@ -17308,8 +17294,7 @@
     "exNl": "Ik zou het anders hebben gedaan.",
     "lesson": 192,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "⏱️"
+    "cat": "espressione"
   },
   {
     "id": "e1538",
@@ -17499,7 +17484,7 @@
     "lesson": 194,
     "level": "B1",
     "cat": "verbo",
-    "emoji": "🎥"
+    "emoji": "🏧"
   },
   {
     "id": "e1555",
@@ -18751,8 +18736,7 @@
     "exNl": "Het is een uitdrukking uit de spreektaal.",
     "lesson": 209,
     "level": "B1",
-    "cat": "aggettivo",
-    "emoji": "👕"
+    "cat": "aggettivo"
   },
   {
     "id": "e1668",
@@ -19383,8 +19367,7 @@
     "exNl": "Mijn voornemen is meer te lezen.",
     "lesson": 216,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🎯"
+    "cat": "sostantivo"
   },
   {
     "id": "e1725",
@@ -25493,8 +25476,7 @@
     "exNl": "Let op de details.",
     "lesson": 284,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "👀"
+    "cat": "verbo"
   },
   {
     "id": "e2272",
@@ -26248,8 +26230,7 @@
     "exNl": "Als ik jou was, zou ik accepteren.",
     "lesson": 293,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "👟"
+    "cat": "espressione"
   },
   {
     "id": "e2340",
@@ -26381,8 +26362,7 @@
     "exNl": "Studeer; anders zak je.",
     "lesson": 294,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "⏱️"
+    "cat": "espressione"
   },
   {
     "id": "e2352",
@@ -26415,8 +26395,7 @@
     "exNl": "Ik leen je de auto op voorwaarde dat je er zuinig op bent.",
     "lesson": 294,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🔒"
+    "cat": "espressione"
   },
   {
     "id": "e2355",
@@ -26904,8 +26883,7 @@
     "exNl": "Je hebt niveau B1 voltooid.",
     "lesson": 300,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "✅"
+    "cat": "verbo"
   },
   {
     "id": "e2399",

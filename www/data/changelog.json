@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.77",
+    "date": "2026-12-12",
+    "title": "Plaatjes die kloppen en duidelijker sorteren",
+    "items": [
+      "Plaatjes bij woorden nagelopen in alle drie de talen: bij 'meer' (het water) stond een plusteken, en zo waren er meer die niet bij het woord pasten. Ruim negentig plaatjes zijn vervangen of weggehaald.",
+      "Woorden sorteren: de twee vakken hadden soms bijna dezelfde naam, zoals 'Natura' en 'Natuur'. Je sorteert nu alleen nog tussen twee duidelijk verschillende onderwerpen, of tussen woordsoorten (werkwoord of zelfstandig naamwoord), met Nederlandse namen op de vakken.",
+      "Heb je bij het sorteren iets fout, dan zie je nu bij welk vak het woord hoorde."
+    ]
+  },
+  {
     "version": "1.76",
     "date": "2026-12-12",
     "title": "Rustiger startscherm en een uitweg bij het zinsdictee",

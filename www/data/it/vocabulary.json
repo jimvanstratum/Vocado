@@ -1102,7 +1102,7 @@
     "lesson": 12,
     "level": "A1",
     "cat": "kleding",
-    "emoji": "🧢"
+    "emoji": "👒"
   },
   {
     "id": "w097",
@@ -2226,8 +2226,7 @@
     "exNl": "Een portie spaghetti, dank je.",
     "lesson": 96,
     "level": "A2",
-    "cat": "cucina2",
-    "emoji": "🍟"
+    "cat": "cucina2"
   },
   {
     "id": "w1105",
@@ -2934,8 +2933,7 @@
     "it": "la cascata",
     "nl": "de waterval",
     "level": "A2",
-    "lesson": 0,
-    "emoji": "💦"
+    "lesson": 0
   },
   {
     "id": "w1191",
@@ -3472,8 +3470,7 @@
     "exNl": "Af en toe gingen we uit eten.",
     "lesson": 125,
     "level": "B1",
-    "cat": "avverbio",
-    "emoji": "🧺"
+    "cat": "avverbio"
   },
   {
     "id": "w1245",
@@ -3920,8 +3917,7 @@
     "exNl": "Ik zou graag naar het feest komen.",
     "lesson": 131,
     "level": "B1",
-    "cat": "avverbio",
-    "emoji": "😊"
+    "cat": "avverbio"
   },
   {
     "id": "w130",
@@ -4652,8 +4648,7 @@
     "exNl": "Hij beweert dat de situatie ernstig is.",
     "lesson": 143,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🛡️"
+    "cat": "verbo"
   },
   {
     "id": "w1392",
@@ -4675,8 +4670,7 @@
     "exNl": "Je hebt gelijk, ik had het mis.",
     "lesson": 143,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🟰"
+    "cat": "sostantivo"
   },
   {
     "id": "w1394",
@@ -5210,8 +5204,7 @@
     "exNl": "Ik geef het hem morgen terug.",
     "lesson": 151,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "↩️"
+    "cat": "verbo"
   },
   {
     "id": "w1453",
@@ -6450,7 +6443,7 @@
     "lesson": 20,
     "level": "A1",
     "cat": "natuur",
-    "emoji": "➕"
+    "emoji": "🏞️"
   },
   {
     "id": "w1610",
@@ -6538,8 +6531,7 @@
     "exNl": "We zijn allemaal gelijk.",
     "lesson": 171,
     "level": "B1",
-    "cat": "comparativo",
-    "emoji": "👯"
+    "cat": "comparativo"
   },
   {
     "id": "w1618",
@@ -6686,8 +6678,7 @@
     "exNl": "Ik kom, op voorwaarde dat jij ook komt.",
     "lesson": 173,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🔒"
+    "cat": "espressione"
   },
   {
     "id": "w163",
@@ -6743,8 +6734,7 @@
     "exNl": "Stel dat hij niet komt, wat doen we?",
     "lesson": 173,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🕊️"
+    "cat": "espressione"
   },
   {
     "id": "w1634",
@@ -6866,8 +6856,7 @@
     "exNl": "We gebruiken een informele toon onder vrienden.",
     "lesson": 175,
     "level": "B1",
-    "cat": "registro",
-    "emoji": "👕"
+    "cat": "registro"
   },
   {
     "id": "w1645",
@@ -7067,8 +7056,7 @@
     "exNl": "Italianen gebruiken veel gebaren.",
     "lesson": 178,
     "level": "B1",
-    "cat": "cultura",
-    "emoji": "💐"
+    "cat": "cultura"
   },
   {
     "id": "w167",
@@ -8152,8 +8140,7 @@
     "exNl": "Ik wil mijn fout goedmaken.",
     "lesson": 192,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🪡"
+    "cat": "verbo"
   },
   {
     "id": "w1783",
@@ -8784,8 +8771,7 @@
     "exNl": "Ik kom op voorwaarde dat jij ook komt.",
     "lesson": 201,
     "level": "B1",
-    "cat": "congiunzione",
-    "emoji": "🔒"
+    "cat": "congiunzione"
   },
   {
     "id": "w186",
@@ -9050,8 +9036,7 @@
     "exNl": "Wetenschappelijk onderzoek is essentieel.",
     "lesson": 206,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "📋"
+    "cat": "sostantivo"
   },
   {
     "id": "w1896",
@@ -10270,8 +10255,7 @@
     "exNl": "Het pad is goed gemarkeerd.",
     "lesson": 226,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🥾"
+    "cat": "sostantivo"
   },
   {
     "id": "w2053",
@@ -11143,8 +11127,7 @@
     "exNl": "Deze stof is van pure zijde.",
     "lesson": 238,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🧵"
+    "cat": "sostantivo"
   },
   {
     "id": "w2152",
@@ -11610,8 +11593,7 @@
     "exNl": "Italië vangt veel migranten op.",
     "lesson": 245,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🤗"
+    "cat": "verbo"
   },
   {
     "id": "w2208",
@@ -12770,8 +12752,7 @@
     "exNl": "Hij is drie dagen opgenomen geweest.",
     "lesson": 261,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🎥"
+    "cat": "verbo"
   },
   {
     "id": "w234",
@@ -13955,7 +13936,7 @@
     "lesson": 277,
     "level": "B1",
     "cat": "verbo",
-    "emoji": "🪡"
+    "emoji": "🔧"
   },
   {
     "id": "w2464",
@@ -14952,8 +14933,7 @@
     "exNl": "Je verdient het!",
     "lesson": 289,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🏅"
+    "cat": "verbo"
   },
   {
     "id": "w2563",
@@ -14986,8 +14966,7 @@
     "exNl": "Het is een informeel woord.",
     "lesson": 290,
     "level": "B1",
-    "cat": "aggettivo",
-    "emoji": "👕"
+    "cat": "aggettivo"
   },
   {
     "id": "w2566",
@@ -15427,8 +15406,7 @@
     "exNl": "Het vertrektijdstip is acht uur.",
     "lesson": 137,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🛫"
+    "cat": "sostantivo"
   },
   {
     "id": "w2640",
@@ -15702,7 +15680,7 @@
     "exNl": "We zien elkaar overmorgen.",
     "lesson": 170,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "avverbio"
   },
   {
     "id": "w315",
@@ -16101,7 +16079,8 @@
     "exNl": "Ik zal zeker plezier hebben!",
     "lesson": 130,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "avverbio",
+    "emoji": "💯"
   },
   {
     "id": "w351",
@@ -16281,7 +16260,7 @@
     "exNl": "Gelukkig was de trein op tijd.",
     "lesson": 163,
     "level": "B1",
-    "cat": "aggettivo",
+    "cat": "avverbio",
     "emoji": "🍀"
   },
   {
@@ -16293,7 +16272,7 @@
     "exNl": "Inderdaad, jij had gelijk!",
     "lesson": 141,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "avverbio"
   },
   {
     "id": "w368",
@@ -16371,7 +16350,7 @@
     "lesson": 67,
     "level": "A2",
     "cat": "werk",
-    "emoji": "💷"
+    "emoji": "💶"
   },
   {
     "id": "w375",
@@ -18279,7 +18258,7 @@
     "lesson": 53,
     "level": "A1",
     "cat": "professioni",
-    "emoji": "💷"
+    "emoji": "💶"
   },
   {
     "id": "w585",
@@ -21055,8 +21034,7 @@
     "exNl": "Deze wijn heeft een fruitige smaak.",
     "lesson": 108,
     "level": "A2",
-    "cat": "gastronomia",
-    "emoji": "👅"
+    "cat": "gastronomia"
   },
   {
     "id": "w862",
@@ -21435,7 +21413,7 @@
     "lesson": 115,
     "level": "A2",
     "cat": "arte",
-    "emoji": "🦕"
+    "emoji": "🖼️"
   },
   {
     "id": "w915",
@@ -21825,7 +21803,7 @@
     "exNl": "Om twaalf uur eten we samen.",
     "lesson": 290,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "sostantivo"
   },
   {
     "id": "w962",
@@ -22185,8 +22163,7 @@
     "exNl": "Hij heeft een heel duidelijk handschrift.",
     "lesson": 207,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "📜"
+    "cat": "sostantivo"
   },
   {
     "id": "w2661",
@@ -23213,8 +23190,7 @@
     "exNl": "Welk land wil je bezoeken?",
     "lesson": 58,
     "level": "A1",
-    "cat": "viaggi",
-    "emoji": "🌍"
+    "cat": "viaggi"
   },
   {
     "id": "w2753",
@@ -23627,7 +23603,7 @@
     "lesson": 153,
     "level": "B1",
     "cat": "verbo",
-    "emoji": "🤗"
+    "emoji": "📬"
   },
   {
     "id": "w2790",
@@ -23739,7 +23715,7 @@
     "exNl": "Je bent heel sterk!",
     "lesson": 20,
     "level": "A1",
-    "cat": "natuur",
+    "cat": "beschrijvingen",
     "emoji": "🏋️"
   },
   {
@@ -24045,8 +24021,7 @@
     "exNl": "Hij merkte dat ik moe was.",
     "lesson": 165,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "👀"
+    "cat": "verbo"
   },
   {
     "id": "w2827",
@@ -24418,8 +24393,7 @@
     "exNl": "Welke smaak ijs wil je?",
     "lesson": 177,
     "level": "B1",
-    "cat": "cucina",
-    "emoji": "👅"
+    "cat": "cucina"
   },
   {
     "id": "w2860",
@@ -24441,8 +24415,7 @@
     "exNl": "Mijn doel is goed Italiaans leren.",
     "lesson": 179,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🎯"
+    "cat": "sostantivo"
   },
   {
     "id": "w2862",
@@ -25043,8 +25016,7 @@
     "exNl": "Ik hoopte dat het nieuws hem blij zou maken.",
     "lesson": 202,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "↩️"
+    "cat": "verbo"
   },
   {
     "id": "w2916",
@@ -26689,7 +26661,7 @@
     "exNl": "Beide partijen zijn tevreden.",
     "lesson": 256,
     "level": "B1",
-    "cat": "aggettivo"
+    "cat": "pronome"
   },
   {
     "id": "w3064",
@@ -26964,8 +26936,7 @@
     "exNl": "Deze stof is gevaarlijk.",
     "lesson": 265,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🧵"
+    "cat": "sostantivo"
   },
   {
     "id": "w3089",
@@ -27552,8 +27523,7 @@
     "exNl": "Als hij was gebleven, had hij het niet overleefd.",
     "lesson": 294,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🏝️"
+    "cat": "verbo"
   },
   {
     "id": "w3142",

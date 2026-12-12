@@ -612,7 +612,8 @@
     .cs-buckets { display: flex; gap: 12px; padding: 0 16px 12px; }
     .cs-bucket { flex: 1; border: 2px dashed var(--border); border-radius: 14px; padding: 10px; min-height: 100px; cursor: pointer; transition: border-color 0.2s; }
     .cs-bucket.cs-bucket-active { border-color: var(--blue); border-style: solid; background: rgba(79,195,247,0.06); }
-    .cs-bucket-label { font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; text-transform: capitalize; margin-bottom: 8px; }
+    .cs-bucket-label { font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; margin-bottom: 8px; line-height: 1.25; }
+    .cs-hint { font-size: 13px; color: var(--muted); padding: 0 0 10px; }
     .cs-bucket-words { display: flex; flex-direction: column; gap: 6px; }
 
     /* ── SPRINT 5/8: DAGDOEL ──────────────────────────────────────────────── */
@@ -1590,7 +1591,7 @@
     </div>
 
     <p class="settings-footnote">Niveaus zijn gebaseerd op CEFR-richtlijnen, niet gecertificeerd.</p>
-    <div class="settings-version">Vocado · v1.76 <span id="version-detail"></span></div>
+    <div class="settings-version">Vocado · v1.77 <span id="version-detail"></span></div>
   </div>
 </div>
 
@@ -1792,7 +1793,7 @@
 </script>
 
 <script type="module">
-  import './js/app.js?v=71';
+  import './js/app.js?v=72';
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('loading').classList.add('hidden'), 600);
     if ('serviceWorker' in navigator) {

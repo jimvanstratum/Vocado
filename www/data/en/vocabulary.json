@@ -1832,7 +1832,7 @@
     "exNl": "Mijn broer is heel sterk.",
     "lesson": 20,
     "level": "A1",
-    "cat": "sport",
+    "cat": "beschrijvingen",
     "emoji": "🏋️"
   },
   {
@@ -1868,7 +1868,8 @@
     "exNl": "We zwemmen in het meer.",
     "lesson": 20,
     "level": "A1",
-    "cat": "natuur"
+    "cat": "natuur",
+    "emoji": "🏞️"
   },
   {
     "id": "g162",
@@ -7615,8 +7616,7 @@
     "exNl": "Ik spaar elke week een beetje geld.",
     "lesson": 83,
     "level": "A2",
-    "cat": "economie",
-    "emoji": "🐷"
+    "cat": "economie"
   },
   {
     "id": "g660",
@@ -8019,8 +8019,7 @@
     "exNl": "Ik heb besloten een schaakclub te beginnen.",
     "lesson": 87,
     "level": "A2",
-    "cat": "samenleving",
-    "emoji": "♟️"
+    "cat": "samenleving"
   },
   {
     "id": "g695",
@@ -8425,8 +8424,7 @@
     "exNl": "Pas op, breek het glas niet!",
     "lesson": 91,
     "level": "A2",
-    "cat": "verleden",
-    "emoji": "💔"
+    "cat": "verleden"
   },
   {
     "id": "g731",
@@ -9121,8 +9119,7 @@
     "exNl": "Pas op op de trap!",
     "lesson": 99,
     "level": "A2",
-    "cat": "wonen",
-    "emoji": "🪜"
+    "cat": "wonen"
   },
   {
     "id": "g793",
@@ -10525,7 +10522,7 @@
     "lesson": 115,
     "level": "A2",
     "cat": "cultuur",
-    "emoji": "🦕"
+    "emoji": "🖼️"
   },
   {
     "id": "g916",
@@ -11474,8 +11471,7 @@
     "exNl": "Af en toe hielden we een picknick.",
     "lesson": 125,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🧺"
+    "cat": "espressione"
   },
   {
     "id": "g1000",
@@ -12096,8 +12092,7 @@
     "exNl": "Hoe zou je reageren als je een spook zag?",
     "lesson": 132,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "👻"
+    "cat": "verbo"
   },
   {
     "id": "g1055",
@@ -12119,8 +12114,7 @@
     "exNl": "Hoe zou je overleven als je alleen op een eiland was?",
     "lesson": 132,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🏝️"
+    "cat": "verbo"
   },
   {
     "id": "g1057",
@@ -12421,8 +12415,7 @@
     "exNl": "Ik heb liever een kleine portie friet.",
     "lesson": 136,
     "level": "B1",
-    "cat": "ristorante",
-    "emoji": "🍟"
+    "cat": "ristorante"
   },
   {
     "id": "g1084",
@@ -13871,8 +13864,7 @@
     "exNl": "Mijn tante, die vlakbij woont, past op de kat.",
     "lesson": 152,
     "level": "B1",
-    "cat": "verbo",
-    "emoji": "🐈"
+    "cat": "verbo"
   },
   {
     "id": "g1213",
@@ -15008,8 +15000,7 @@
     "exNl": "Ik ben al dol op paarden sinds ik klein was.",
     "lesson": 164,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🐴"
+    "cat": "espressione"
   },
   {
     "id": "g1314",
@@ -15817,8 +15808,7 @@
     "exNl": "Neem een paraplu mee voor het geval het gaat regenen.",
     "lesson": 173,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "☂️"
+    "cat": "espressione"
   },
   {
     "id": "g1385",
@@ -15895,8 +15885,7 @@
     "exNl": "Stel dat je kon vliegen, waar zou je dan heen gaan?",
     "lesson": 174,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🕊️"
+    "cat": "espressione"
   },
   {
     "id": "g1392",
@@ -15918,8 +15907,7 @@
     "exNl": "In jouw plaats zou ik dat niet doen.",
     "lesson": 174,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "👟"
+    "cat": "espressione"
   },
   {
     "id": "g1394",
@@ -16226,8 +16214,7 @@
     "exNl": "Bloemen meenemen is een aardig gebaar.",
     "lesson": 178,
     "level": "B1",
-    "cat": "cultura",
-    "emoji": "💐"
+    "cat": "cultura"
   },
   {
     "id": "g1421",
@@ -16249,8 +16236,7 @@
     "exNl": "In Groot-Brittannië moet je nooit voordringen.",
     "lesson": 178,
     "level": "B1",
-    "cat": "cultura",
-    "emoji": "🚶"
+    "cat": "cultura"
   },
   {
     "id": "g1423",
@@ -18225,8 +18211,7 @@
     "exNl": "Ze had al haar spaargeld aan de reis uitgegeven.",
     "lesson": 200,
     "level": "B1",
-    "cat": "finanza",
-    "emoji": "🐷"
+    "cat": "finanza"
   },
   {
     "id": "g1598",
@@ -19670,8 +19655,7 @@
     "exNl": "Haar droombaan is het ontwerpen van videogames.",
     "lesson": 216,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🎮"
+    "cat": "sostantivo"
   },
   {
     "id": "g1727",
@@ -20393,8 +20377,7 @@
     "exNl": "Er is een hoge waterval in het noorden van Wales.",
     "lesson": 224,
     "level": "B1",
-    "cat": "geografia",
-    "emoji": "💦"
+    "cat": "geografia"
   },
   {
     "id": "g1790",
@@ -26417,8 +26400,7 @@
     "exNl": "\"Not bad\" is een typisch Brits understatement.",
     "lesson": 290,
     "level": "B1",
-    "cat": "sostantivo",
-    "emoji": "🇬🇧"
+    "cat": "sostantivo"
   },
   {
     "id": "g2320",
@@ -26563,8 +26545,7 @@
     "exNl": "Je hoort in de klas je telefoon uit te zetten.",
     "lesson": 292,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "📵"
+    "cat": "espressione"
   },
   {
     "id": "g2333",
@@ -26608,8 +26589,7 @@
     "exNl": "De bus is weg, dus we kunnen net zo goed lopen.",
     "lesson": 292,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🤷"
+    "cat": "espressione"
   },
   {
     "id": "g2337",
@@ -26733,8 +26713,7 @@
     "exNl": "Hij leende me de auto op voorwaarde dat ik voorzichtig reed.",
     "lesson": 294,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🔒"
+    "cat": "espressione"
   },
   {
     "id": "g2348",
@@ -26778,8 +26757,7 @@
     "exNl": "Schiet op, anders missen we de trein.",
     "lesson": 294,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "⏱️"
+    "cat": "espressione"
   },
   {
     "id": "g2352",
@@ -26801,8 +26779,7 @@
     "exNl": "Gebruik bij brand de lift niet.",
     "lesson": 294,
     "level": "B1",
-    "cat": "espressione",
-    "emoji": "🧯"
+    "cat": "espressione"
   },
   {
     "id": "g2354",

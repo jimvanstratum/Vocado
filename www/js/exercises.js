@@ -146,18 +146,86 @@ function checkSentenceAnswer(typed, correct) {
   return 'wrong';
 }
 
+// Categorie sorteren (v1.77). Het veld `cat` is een interne sleutel en door de jaren heen in twee talen gegroeid:
+// 'natura' en 'natuur', 'colori' en 'kleuren', 'tempo' en 'weer' zijn hetzelfde thema. Sorteren op die sleutels gaf
+// twee vakken met dezelfde naam. Daarom: elke sleutel hoort bij een thema met een Nederlandse naam, en sorteren kan
+// alleen tussen twee verschillende thema's die niet in elkaars vaarwater zitten, of tussen twee woordsoorten.
+// Sleutels die hier niet staan (grammatica-onderwerpen, 'basis', 'uitdrukkingen', 'tempo' = tijd én weer, …) doen niet mee.
+// Rijen met een sleutel van twee woorden ('vrije tijd') scheiden de sleutels met |, de andere met een spatie.
+const CAT_THEMES = [
+  ['natuur',    'Natuur en milieu',      'natuur natura milieu ambiente sostenibilita geografia animali'],
+  ['weer',      'Het weer',              'weer meteo'],
+  ['tijd',      'Tijd en agenda',        'tijd calendario afspraken appuntamenti dagen'],
+  ['maanden',   'Maanden',               'maanden'],
+  ['seizoenen', 'Seizoenen',             'seizoenen'],
+  ['sport',     'Sport en vrije tijd',   'sport|sport2|vrije tijd|passatempi|activiteiten|uitgaan'],
+  ['cultuur',   'Kunst en cultuur',      'cultuur|cultura|kunst & cultuur|arte|muziek|musica|cinema|teatro|tradizioni|tradities|feste|feest|eventi|storia|religione'],
+  ['media',     'Media en techniek',     'media media2 social technologie tecnologia digitale'],
+  ['eten',      'Eten en drinken',       'eten|eten & drinken|café|restaurant|ristorante|mercato|mercato2|koken|cucina|cucina2|gastronomia'],
+  ['huis',      'In en om het huis',     'thuis casa casa2 huishouden wonen'],
+  ['reizen',    'Reizen en vervoer',     'reizen viaggi viaggio viaggio2 vakantie turismo hotel alloggio aeroporto transport vervoer trasporti trasporto mobilita richting direzione deweg navigatie stad gebouwen luogo'],
+  ['kleding',   'Kleding en winkelen',   'kleding abbigliamento moda winkelen shopping'],
+  ['kleuren',   'Kleuren',               'kleuren colori'],
+  ['lichaam',   'Lichaam en gezondheid', 'lichaam corpo gezondheid salute welzijn benessere stile_vita noodgevallen nood bellezza'],
+  ['mensen',    'Familie en mensen',     'familie relaties relazioni vrienden amici mensen persone persona'],
+  ['gevoelens', 'Gevoelens',             'gevoelens emozione emozioni'],
+  ['werk',      'Werk en geld',          'werk lavoro carriera beroepen professioni professione ufficio zakelijk affari economia economie finanza bank banca marketing burocrazia posta'],
+  ['school',    'School en wetenschap',  'onderwijs istruzione istruzione2 scuola scienza wetenschap'],
+  ['bestuur',   'Politiek en samenleving', 'politica societa samenleving giustizia'],
+  ['cijfers',   'Cijfers',               'cijfers'],
+];
+const CAT_KINDS = [
+  ['znw', 'Zelfstandig naamwoord', 'sostantivo'],
+  ['ww',  'Werkwoord',             'verbo'],
+  ['bnw', 'Bijvoeglijk naamwoord', 'aggettivo'],
+];
+// Thema's die te dicht bij elkaar liggen om een woord met zekerheid in één vak te zetten
+const CAT_CLASH = ['sport cultuur', 'sport lichaam', 'cultuur media', 'eten huis', 'reizen natuur', 'reizen huis', 'werk school',
+  'werk bestuur', 'school media', 'tijd weer', 'tijd maanden', 'tijd seizoenen', 'weer seizoenen', 'weer natuur', 'mensen gevoelens',
+  'kleding kleuren', 'cultuur bestuur', 'cultuur school', 'huis kleding', 'eten kleding', 'reizen cultuur', 'werk media',
+  'lichaam werk', 'lichaam school', 'huis werk', 'natuur huis', 'natuur school', 'eten lichaam', 'eten natuur'];
+const CAT_INFO = (() => {
+  const map = {};
+  const add = (rows, kind) => rows.forEach(([id, label, keys]) =>
+    keys.split(keys.includes('|') ? '|' : ' ').forEach(k => { map[k.trim()] = { id, label, kind }; }));
+  add(CAT_THEMES, 'thema'); add(CAT_KINDS, 'soort');
+  return map;
+})();
+const catClash = (a, b) => CAT_CLASH.includes(`${a} ${b}`) || CAT_CLASH.includes(`${b} ${a}`);
+
+/** Thema of woordsoort van een woord voor de sorteeroefening: { id, label, kind } of null als het woord niet meedoet. */
+export function sortCategory(word) {
+  return (word && word.cat && CAT_INFO[word.cat]) || null;
+}
+
+/** Kan met deze woorden eerlijk gesorteerd worden? Precies twee groepen van dezelfde soort die niet door elkaar lopen. */
+export function categorySortOk(words) {
+  const cats = (words || []).map(sortCategory);
+  if (cats.some(c => !c)) return false;
+  const ids = [...new Set(cats.map(c => c.id))];
+  if (ids.length !== 2 || catClash(ids[0], ids[1])) return false;
+  return new Set(cats.map(c => c.kind)).size === 1 && ids.every(id => cats.filter(c => c.id === id).length >= 2);
+}
+
 /**
- * Groepeer woorden per categorie. Geeft null als er geen 2 categorieën met elk 2+ woorden zijn.
+ * Groepeer woorden per thema (of woordsoort). Geeft twee groepen van 2–3 woorden, of null als er geen twee
+ * duidelijk verschillende groepen met elk 2+ woorden zijn. Thema's gaan voor woordsoorten. In de herhaling en de
+ * toetsles alleen woordsoorten (`kinds = ['soort']`).
  */
-export function buildCategoryGroups(words) {
+export function buildCategoryGroups(words, kinds = ['thema', 'soort']) {
   const groups = {};
   words.forEach(w => {
-    if (w.cat) (groups[w.cat] = groups[w.cat] || []).push(w);
+    const c = sortCategory(w);
+    if (c) (groups[c.id] = groups[c.id] || { cat: c, words: [] }).words.push(w);
   });
-  const valid = Object.values(groups).filter(g => g.length >= 2);
-  if (valid.length < 2) return null;
-  valid.sort((a, b) => b.length - a.length);
-  return [shuffleEx(valid[0]).slice(0, 3), shuffleEx(valid[1]).slice(0, 3)];
+  const valid = Object.values(groups).filter(g => g.words.length >= 2).sort((a, b) => b.words.length - a.words.length);
+  for (const kind of kinds) {
+    const list = valid.filter(g => g.cat.kind === kind);
+    for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+      if (!catClash(list[a].cat.id, list[b].cat.id)) return [shuffleEx(list[a].words).slice(0, 3), shuffleEx(list[b].words).slice(0, 3)];
+    }
+  }
+  return null;
 }
 
 // ─── Gat-invullen helpers ─────────────────────────────────────────────────────
@@ -791,18 +859,19 @@ export function renderDictate(exercise, container, onComplete) {
  */
 export function renderCategorySort(exercise, container, onComplete) {
   const { words } = exercise;
-  const cats = [...new Set(words.map(w => w.cat))].slice(0, 2);
-  if (cats.length < 2) {
-    onComplete({ result: 'correct', word: words[0], xp: 2 });
-    return;
-  }
+  // Vangnet: kloppen de twee groepen niet (zou niet mogen voorkomen), dan een gewone typ-oefening
+  if (!categorySortOk(words)) { renderTypeExercise({ type: 'type', word: words[0] }, container, onComplete); return; }
+  const catOf = w => sortCategory(w);
+  const cats = [...new Map(words.map(w => [catOf(w).id, catOf(w)])).values()];
+  const isKind = cats[0].kind === 'soort';
 
   const shuffled = shuffleEx([...words]);
   const assignments = {};
   let selectedId = null;
 
   container.innerHTML = `
-    <div class="ex-label">Sorteer de woorden in de juiste categorie</div>
+    <div class="ex-label">${isKind ? 'Wat voor woord is het?' : 'Bij welk onderwerp hoort het woord?'}</div>
+    <div class="cs-hint">Tik op een woord en daarna op het vak waar het bij hoort.</div>
     <div class="cs-pool" id="cs-pool">
       ${shuffled.map(w => `
         <button class="cs-chip" data-id="${w.id}">
@@ -810,12 +879,12 @@ export function renderCategorySort(exercise, container, onComplete) {
         </button>`).join('')}
     </div>
     <div class="cs-buckets">
-      <div class="cs-bucket" id="cs-b0" data-cat="${cats[0]}">
-        <div class="cs-bucket-label">${capitalize(cats[0])}</div>
+      <div class="cs-bucket" id="cs-b0" data-cat="${cats[0].id}">
+        <div class="cs-bucket-label">${cats[0].label}</div>
         <div class="cs-bucket-words" id="cs-bw0"></div>
       </div>
-      <div class="cs-bucket" id="cs-b1" data-cat="${cats[1]}">
-        <div class="cs-bucket-label">${capitalize(cats[1])}</div>
+      <div class="cs-bucket" id="cs-b1" data-cat="${cats[1].id}">
+        <div class="cs-bucket-label">${cats[1].label}</div>
         <div class="cs-bucket-words" id="cs-bw1"></div>
       </div>
     </div>
@@ -860,10 +929,11 @@ export function renderCategorySort(exercise, container, onComplete) {
       // Zijn alle woorden geplaatst?
       if (Object.keys(assignments).length === words.length) {
         let correct = 0;
+        const missed = [];
         words.forEach(x => {
           const c = container.querySelector(`.cs-chip[data-id="${x.id}"]`);
-          if (assignments[x.id] === x.cat) { correct++; c.classList.add('cs-correct'); }
-          else c.classList.add('cs-wrong');
+          if (assignments[x.id] === catOf(x).id) { correct++; c.classList.add('cs-correct'); }
+          else { c.classList.add('cs-wrong'); missed.push(x); }
         });
 
         const allCorrect = correct === words.length;
@@ -871,7 +941,7 @@ export function renderCategorySort(exercise, container, onComplete) {
         fb.className = `mc-feedback ${allCorrect ? 'correct' : 'wrong'} show`;
         fb.innerHTML = allCorrect
           ? `✓ Perfect! Alle woorden correct gesorteerd.`
-          : `${correct} van ${words.length} correct gesorteerd.`;
+          : `${correct} van ${words.length} goed.<br>${missed.map(x => `<strong>${x.it}</strong> (${x.nl}) hoort bij ${catOf(x).label}`).join('<br>')}`;
 
         words.forEach(x => updateWordState(x.id, allCorrect ? 4 : 2));
         recordAnswer(allCorrect);
@@ -989,7 +1059,9 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   }
 
   // Categorie sorteren review: als review-woorden 2+ categorieën bevatten
-  const csReview = buildCategoryGroups(reviewWords);
+  // Alleen op woordsoort: het thema van een woord is het etiket van zijn les ('ontbijt' staat bij het hotel), en dat
+  // is buiten die les niet te raden
+  const csReview = buildCategoryGroups(reviewWords, ['soort']);
   if (csReview) queue.push({ type: 'category-sort', words: [...csReview[0], ...csReview[1]], isNew: false });
 
   // Flashcards eerst (introductie), rest geschud en daarna uit elkaar gezet (v1.65)
