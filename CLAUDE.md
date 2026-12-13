@@ -58,7 +58,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.77**, cache buster **?v=72**
+- Huidige versie: **v1.78**, cache buster **?v=73**
 
 ### Build & deploy
 
@@ -134,7 +134,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.77)
+## Huidige staat (v1.78)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -176,7 +176,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | `fill-in-blank-type` | Zin met gat, typ het ontbrekende woord |
 | `matching` | Koppel 4 Italiaanse woorden aan hun Nederlandse vertaling |
 | `find-error` | Fout zoeken: zin met één fout woord, tik op het foute woord (v1.42). Toont sinds v1.63 de Nederlandse vertaling van de bedoelde zin (`exNl`) — zonder die hint is een afleider uit dezelfde categorie (bijv. een ander getal) niet te herkennen; TTS spreekt de getoonde (foute) zin |
-| `sentence-dictation` | Zinsdictee: TTS spreekt een hele zin uit, typ de zin (Levenshtein-tolerantie per woord); zonder TTS fallback naar word-order (v1.42) |
+| `sentence-dictation` | Zinsdictee: TTS spreekt een hele zin uit, typ de zin (Levenshtein-tolerantie per woord); zonder TTS fallback naar word-order (v1.42). Sinds v1.78: de zin wordt op 0,85 × de ingestelde snelheid voorgelezen (`SD_RATE`), knop 🐢 Langzaam leest hem op 0,7 × in stukjes met 350 ms stilte; geknipt wordt op leestekens en vóór een voorzetsel of voegwoord (`PHRASE_START` per taal, stukjes van 2 tot 5 woorden) en elk niet-laatste stukje krijgt bij het uitspreken een komma zodat de stem de toon vasthoudt. Meer invloed op de intonatie is er niet: de Web Speech API kent alleen snelheid en toonhoogte, geen SSML (`speakPhrases`/`splitPhrases` in audio.js; elk stukje een eigen uitspraak, volgende na `onend` of een waakhond; elke `speak()`/`stopSpeech()` breekt de reeks af via `_chainId`, en `renderExercise` roept `stopPhrases()` aan zodat de zin niet door de volgende oefening heen klinkt; geen lookbehind in de regex, die breekt iOS ouder dan 16.4), en zinnen van meer dan negen woorden doen niet mee (`dictationOk`). De knop 🐢 staat **niet in de changelog** tot Jim op zijn iPhone heeft bevestigd dat het zo verstaanbaar is |
 | `category-sort` | Sorteren in twee vakken: 6 woorden (2 groepen × 3). Sinds v1.77 niet meer op de ruwe `cat`-sleutel (die gaf vakken als 'Natura' naast 'Natuur'), maar op **thema** (`CAT_THEMES` in exercises.js: elke sleutel hoort bij een thema met een Nederlandse naam) of op **woordsoort** (`CAT_KINDS`: zelfstandig naamwoord, werkwoord, bijvoeglijk naamwoord). Twee thema's die door elkaar lopen (`CAT_CLASH`) of een thema naast een woordsoort worden nooit gecombineerd; sleutels die niet in de tabel staan doen niet mee. In de praktijk: thema's alleen in les 18 en 20, woordsoorten in B1 (± 60 lessen Italiaans, ± 30 Spaans, ± 35 Engels). In de herhaling, de foute-woorden-ronde en de toetsles alleen op woordsoort: het thema van een woord is het etiket van zijn les en is daarbuiten niet te raden. Bij een fout staat erbij waar het woord hoorde. **Nieuwe `cat`-sleutel in de data → ook in `CAT_THEMES` zetten, anders sorteert die les niet** |
 | `conjugation` | Vervoegen: infinitief + persoon + tijd, kies (MC) of typ de vorm; bij fout het volledige schema (v1.45) |
 | `reading` | Leestekst: tekst van het blok met 3 meerkeuze-begripsvragen (NL), alleen in de toetsles (v1.45) |
@@ -277,6 +277,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.78 | **Zinsdictee beter te verstaan** (klacht van Jim: lange zinnen te vluchtig en onduidelijk): rustiger tempo, knop 🐢 Langzaam (in stukjes), geen zinnen boven negen woorden. In de browser met de echte spraakfunctie getest, niet op de iPhone |
 | v1.77 | **Plaatjes nagelopen** in drie talen (aanleiding: 'il lago = meer' had het plusteken van 'more = meer'): ruim 90 plaatjes vervangen of weggehaald, `add_emoji.py` neemt dubbelzinnige Nederlandse woorden alleen nog binnen hetzelfde thema over en heeft correctietabellen. **Sorteeroefening** op thema of woordsoort met Nederlandse vaknamen (zie oefentypes); 7 verkeerde `cat`-waarden in de Italiaanse lijst hersteld (bijwoorden die als bijvoeglijk naamwoord stonden), 'sterk' in drie talen naar `beschrijvingen` (ook in de generators van Engels en Spaans A1) |
 | v1.76 | **Alle spraakherkenning verwijderd** (`speech.js`, `renderSpeak`, microfoontest; het dode `speakingOn` in settings.js is blijven staan om geen nieuw `?v=` voor alle modules nodig te hebben) en vervangen door **zeggen via het toetsenbord** (`renderDictate`, proef, standaard uit). Uitslag microfoontest op de iPhone van Jim: opnemen in de app op het beginscherm werkt (ook na herstart, wel elke keer opnieuw toestemming); Jim wilde geen eigen herkenning (model op de telefoon of dienst op internet). **Home**: logo bovenaan weg, tekst 'Vocado' + taal en reeks linksboven (naam staat al in de begroeting), de mascotte staat er altijd, ook met de speelse modus uit (dan `still`, zonder accessoire en zonder kunstje). **Zinsdictee**: knop 'Weet ik niet' en de Nederlandse vertaling in de uitslag. **Tabblad-icoon**: `<link rel="icon">` toegevoegd; zonder nam de browser het icoon van BladWijzer (zelfde adres jimvanstratum.github.io) over. Met de proef aan krijgen tekstvelden in oefeningen `lang` van de les (`renderExercise`). `resumeLesson` zet bewaarde `speak-*`/`say-*`-items om naar typen/woordvolgorde |
 | v1.75 | Nazeggen zonder microfoon (v1.74: `say-word`/`say-sentence`, luisteren, hardop zeggen, zelf beoordelen) **weer verwijderd**: Jim vond het een stomme lesvorm. Niet opnieuw voorstellen. `resumeLesson` zet bewaarde `say-*`-items om naar typen/woordvolgorde. De spraakherkenning in de iPhone-app is niet te repareren: Apple biedt die daar niet (WebKit-bug 225298) |

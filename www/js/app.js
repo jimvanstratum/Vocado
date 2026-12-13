@@ -3,12 +3,12 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=28';
+import { initAudio, setTTSRate, stopSpeech, stopPhrases, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=29';
 import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=7';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderDictate, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=42';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderDictate, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=43';
 import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=26';
 import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=9';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
@@ -910,6 +910,7 @@ function renderLockedExercise(entry) {
 }
 
 function renderExercise() {
+  stopPhrases();   // een zin die nog in stukjes wordt voorgelezen hoort niet door de volgende oefening heen te klinken
   if (exerciseIndex >= exerciseQueue.length) {
     if (isMilestoneMode) {
       const acc = sessionTotal > 0 ? Math.round(sessionCorrect / sessionTotal * 100) : 100;

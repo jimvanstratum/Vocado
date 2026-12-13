@@ -5,7 +5,7 @@
  * dictate-word, dictate-sentence, dictate-translate (v1.76): zeggen via het microfoontje van het toetsenbord
  */
 
-import { speak, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=28';
+import { speak, speakPhrases, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=29';
 import { updateWordState, qualityFromResult } from './srs.js?v=22';
 import { recordAnswer } from './progress.js?v=21';
 import { introMascot, wordEmoji } from './mascot.js?v=9';
@@ -634,6 +634,13 @@ export function renderFindError(exercise, container, allWords, onComplete) {
  * Zinsdictee — TTS spreekt een volledige zin; typ de Italiaanse zin.
  * Vereist TTS; fallback naar word-order als TTS niet beschikbaar.
  */
+const SD_RATE = 0.85;        // zinsdictee: snelheid t.o.v. de instelling
+const SD_MAX_WORDS = 9;      // langere zinnen zijn op het gehoor niet te onthouden en te typen
+/** Geschikt voor het zinsdictee: een voorbeeldzin van hooguit negen woorden. */
+export function dictationOk(word) {
+  return !!(word && word.ex) && word.ex.trim().split(/\s+/).length <= SD_MAX_WORDS;
+}
+
 export function renderSentenceDictation(exercise, container, onComplete) {
   const { word } = exercise;
   const hasTTS = isTTSAvailable();
@@ -645,8 +652,11 @@ export function renderSentenceDictation(exercise, container, onComplete) {
 
   container.innerHTML = `
     <div class="ex-label">Typ de zin die je hoort</div>
-    <button class="sd-play-btn" id="sd-tts">🔊 Speel zin af</button>
-    <div class="sd-hint">Tip: tik nogmaals op 🔊 om opnieuw te luisteren</div>
+    <div class="sd-play-row">
+      <button class="sd-play-btn" id="sd-tts">🔊 Nog een keer</button>
+      <button class="sd-play-btn" id="sd-slow">🐢 Langzaam</button>
+    </div>
+    <div class="sd-hint">Niet verstaan? 🐢 leest de zin langzaam en in stukjes voor.</div>
     <div class="type-input-wrap">
       <input class="type-input" id="sd-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ de ${getLang().adj} zin...">
     </div>
@@ -656,8 +666,12 @@ export function renderSentenceDictation(exercise, container, onComplete) {
     <button class="ex-next-btn" id="ex-next" style="display:none">Volgende →</button>
   `;
 
-  setTimeout(() => speak(word.ex), 400);
-  container.querySelector('#sd-tts').addEventListener('click', () => speak(word.ex));
+  // v1.78: een hele zin wordt rustiger voorgelezen dan een los woord; 🐢 leest hem langzaam en in stukjes
+  const sdRate = Math.max(0.5, getTTSRate() * SD_RATE);
+  let played = false;   // zelf al op een knop getikt: dan niet meer automatisch afspelen (dat zou 🐢 afbreken)
+  setTimeout(() => { if (!played && container.contains(input) && input.offsetParent !== null) speak(word.ex, sdRate); }, 400);
+  container.querySelector('#sd-tts').addEventListener('click', () => { played = true; speak(word.ex, sdRate); });
+  container.querySelector('#sd-slow').addEventListener('click', () => { played = true; speakPhrases(word.ex); });
 
   let answered = false;
   const input = container.querySelector('#sd-input');
@@ -685,10 +699,10 @@ export function renderSentenceDictation(exercise, container, onComplete) {
       feedback.innerHTML = `✓ Correct! <em>"${word.ex}"</em>${nlLine}`;
     } else if (isClose) {
       feedback.innerHTML = `≈ Bijna! De juiste zin is: <strong>"${word.ex}"</strong>${nlLine}`;
-      setTimeout(() => speak(word.ex), 500);
+      setTimeout(() => speak(word.ex, sdRate), 500);
     } else {
       feedback.innerHTML = `${skipped ? '' : '✗ '}De juiste zin is: <strong>"${word.ex}"</strong>${nlLine}`;
-      setTimeout(() => speak(word.ex), 600);
+      setTimeout(() => speak(word.ex, sdRate), 600);
     }
 
     updateWordState(word.id, qualityFromResult(result));
@@ -1007,7 +1021,7 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
   pickSpread(gapWords, 2).forEach(word => queue.push({ type: 'find-error', word, isNew: false }));
 
   // Zinsdictee: max 2 per les, alleen als TTS beschikbaar
-  if (ttsOk) pickSpread(newWords.filter(w => w.ex), 2).forEach(word => queue.push({ type: 'sentence-dictation', word, isNew: false }));
+  if (ttsOk) pickSpread(newWords.filter(dictationOk), 2).forEach(word => queue.push({ type: 'sentence-dictation', word, isNew: false }));
 
   // Zeggen via het toetsenbord (v1.76, proef): per les één woord nazeggen en één zin hardop zeggen
   if (dictateEnabled()) {
@@ -1035,7 +1049,7 @@ export function buildExerciseQueue(newWords, reviewWords, allWords) {
     if (ttsOk) {
       types.push('listen-choose');
       types.push('listen-type');
-      if (word.ex) types.push('sentence-dictation');
+      if (dictationOk(word)) types.push('sentence-dictation');
     }
     if (sentenceToTokens(word.ex).length >= 3) types.push('word-order');
     if (word.ex && word.exNl) types.push('sentence-choice');

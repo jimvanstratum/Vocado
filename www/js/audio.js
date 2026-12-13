@@ -225,6 +225,7 @@ function playClip(url, rate, fallback) {
  */
 export function speak(text, overrideRate) {
   if (!text) return;
+  _chainId++;   // een lopende voorleesbeurt in stukjes stopt hier
   const url = studioClipUrl(text);
   if (url) { playClip(url, overrideRate ?? _globalRate, () => deviceSpeak(text, overrideRate)); return; }
   if (_clipEl) { try { _clipEl.pause(); } catch (e) {} }
@@ -276,6 +277,110 @@ function deviceSpeak(text, overrideRate) {
   }
 }
 
+// ── Voorlezen in stukjes (v1.78) ─────────────────────────────────────────────
+// Een lange zin in één adem is op de toestelstem slecht te volgen: woorden lopen in elkaar over. Voor het
+// zinsdictee kan de zin daarom langzaam en in stukjes van twee tot vier woorden worden voorgelezen, met een
+// korte stilte ertussen. Elk stukje is een eigen uitspraak; het volgende start als het vorige klaar is, of
+// na een geschatte tijd als het toestel het einde niet meldt.
+let _chainId = 0, _chainTimer = null, _chainActive = 0;
+
+// Woorden waarmee een nieuw zinsdeel begint (voorzetsels, voegwoorden, betrekkelijke woorden). Daar valt bij
+// gewoon spreken ook een natuurlijke grens, dus daar knippen we, in plaats van na een vast aantal woorden.
+const PHRASE_START = {
+  it: 'e ed ma o che perché quando se come dove mentre con per di da a ad in su tra fra senza dopo prima al allo alla ai agli alle all\' del dello della dei degli delle dell\' dal dallo dalla dai dalle dall\' nel nello nella nei negli nelle nell\' sul sulla sui sulle',
+  es: 'y e o u pero que porque cuando si como donde mientras aunque con para por de del a al en sobre sin desde hasta entre después antes',
+  en: 'and but or that because when if while where which who although with for to of from in on at by about after before until than into without',
+};
+const _starters = {};
+function phraseStarters() {
+  const code = getLang().code;
+  if (!_starters[code]) _starters[code] = new Set((PHRASE_START[code] || '').split(' ').filter(Boolean));
+  return _starters[code];
+}
+
+/**
+ * Verdeel een zin in stukjes voor het langzaam voorlezen: eerst op leestekens, daarna op de grens van een
+ * zinsdeel (vóór een voorzetsel of voegwoord). Een stukje heeft minstens twee en hooguit vijf woorden.
+ */
+export function splitPhrases(text) {
+  const starters = phraseStarters();
+  const isStart = w => { const k = w.toLowerCase().replace(/^[¿¡"'«(]+/, ''); return starters.has(k) || starters.has(k.replace(/'.*$/, "'")); };
+  const out = [];
+  // Geen lookbehind in de regex: Safari kent die pas sinds iOS 16.4 en dan laadt het hele bestand niet
+  String(text || '').split(/\s+[–—-]\s+/).flatMap(seg => seg.match(/[^,;:!?…]+[,;:!?…]*/g) || []).forEach(part => {
+    const words = part.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    if (words.length <= 4) { out.push(words.join(' ')); return; }
+    let cur = [];
+    words.forEach((w, i) => {
+      const left = words.length - i;                       // woorden die nog komen, dit woord meegeteld
+      const natural = cur.length >= 2 && left >= 2 && isStart(w);
+      const forced = cur.length >= 5 && left >= 2;
+      if (natural || forced) { out.push(cur.join(' ')); cur = []; }
+      cur.push(w);
+    });
+    if (cur.length) out.push(cur.join(' '));
+  });
+  return out;
+}
+
+/**
+ * Lees een zin langzaam en in stukjes voor (toestelstem). Zonder Web Speech of bij een zin van één stukje
+ * gewoon langzaam in één keer.
+ * @param {string} text
+ * @param {number} [rate] - snelheid t.o.v. de instelling (standaard 0.7 × de ingestelde snelheid)
+ */
+export function speakPhrases(text, rate) {
+  if (!text) return;
+  const r = rate ?? Math.max(0.5, _globalRate * 0.7);
+  const parts = splitPhrases(text);
+  if (!('speechSynthesis' in window) || parts.length < 2 || studioClipUrl(text)) { speak(text, r); return; }
+  if (_clipEl) { try { _clipEl.pause(); } catch (e) {} }
+  const id = ++_chainId;         // breekt een eerdere reeks af
+  _chainActive = id;
+  // Intonatie: een stukje zonder leesteken spreekt de stem uit als een afgeronde zin (toon omlaag). Met een
+  // komma erachter houdt de stem de toon vast, zoals midden in een zin; alleen het laatste stukje sluit af.
+  const say = k => (k < parts.length - 1 && !/[,;:!?…]$/.test(parts[k]) ? parts[k] + ',' : parts[k]);
+  deviceSpeak(say(0), r);        // altijd de toestelstem: een opname van een los stukje meldt geen einde
+  let i = 0;
+  const next = () => {
+    clearTimeout(_chainTimer);
+    if (id !== _chainId) return;
+    i++;
+    if (i >= parts.length) { _chainActive = 0; return; }
+    _chainTimer = setTimeout(() => {
+      if (id !== _chainId) return;
+      deviceSpeak(say(i), r);
+      watch();
+    }, 350);
+  };
+  const watch = () => {
+    const u = _lastUtter;
+    let done = false;
+    const once = () => { if (done) return; done = true; next(); };
+    if (u) {
+      u.onend = once;
+      const prevErr = u.onerror;
+      u.onerror = ev => {
+        const err = ev && ev.error;
+        if (err === 'interrupted' || err === 'canceled' || err === 'not-allowed') { done = true; return; }   // afgebroken: keten stopt
+        if (prevErr) prevErr(ev);
+      };
+    }
+    // Waakhond: meldt het toestel het einde niet, ga dan na een ruime schatting toch door
+    clearTimeout(_chainTimer);
+    _chainTimer = setTimeout(once, 2500 + parts[i].length * 140);
+  };
+  watch();
+}
+
+/** Breek het voorlezen in stukjes af als dat nog loopt (bij de volgende oefening); gewone spraak blijft ongemoeid. */
+export function stopPhrases() {
+  if (!_chainActive || _chainActive !== _chainId) return;
+  _chainActive = 0;
+  stopSpeech();
+}
+
 /** Spreek langzaam uit (voor luisteroefeningen). */
 export function speakSlow(text) { speak(text, 0.6); }
 
@@ -284,6 +389,8 @@ export function isTTSAvailable() { return 'speechSynthesis' in window || studioI
 
 /** Stop alle spraak. */
 export function stopSpeech() {
+  _chainId++;
+  clearTimeout(_chainTimer);
   clearTimeout(_speakTimer);
   if (_clipEl) { try { _clipEl.pause(); } catch (e) {} }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
