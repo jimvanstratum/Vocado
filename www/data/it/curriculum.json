@@ -82,7 +82,7 @@
     ],
     "grammar": {
       "title": "Samengestelde getallen",
-      "body": "21 = ventuno, 22 = ventidue, 25 = venticinque. Getallen met 'uno' en 'otto' laten de laatste klinker van het tientalwoord weg: vent'uno, trent'otto. Maar: ventisette (27) behoudt de e."
+      "body": "21 = ventuno, 22 = ventidue, 25 = venticinque. Getallen met 'uno' en 'otto' laten de laatste klinker van het tientalwoord weg: ventuno, trentotto. Maar: ventisette (27) behoudt de i."
     }
   },
   {
@@ -460,7 +460,7 @@
     ],
     "grammar": {
       "title": "Kleuradjectieven die nooit veranderen",
-      "body": "Sommige kleuren zijn onveranderlijk: blu, rosa, viola, beige, arancione — deze passen zich NIET aan aan het geslacht of getal: 'un vestito rosa', 'due vestiti rosa'. Andere kleuren veranderen wel: bianco/bianca/bianchi/bianche. Patronen: 'a righe' (gestreept), 'a quadri' (geruit), 'a pois' (gestippeld)."
+      "body": "Sommige kleuren zijn onveranderlijk: blu, rosa, viola, beige — deze passen zich NIET aan aan het geslacht of getal: 'un vestito rosa', 'due vestiti rosa'. Andere kleuren veranderen wel: bianco/bianca/bianchi/bianche. Patronen: 'a righe' (gestreept), 'a quadri' (geruit), 'a pois' (gestippeld)."
     }
   },
   {
@@ -565,7 +565,7 @@
     ],
     "grammar": {
       "title": "Andare a/in + bestemming of vervoermiddel",
-      "body": "'Andare a' voor steden: 'Vado a Roma'. 'Andare in' voor landen en vervoer: 'Vado in Italia', 'vado in treno'. 'Andare a piedi' = te voet gaan. 'Prendere' = nemen: 'prendo il treno/bus/taxi'. Onthoud: Italiaanse treinen valideer je vóór instap — anders boete!"
+      "body": "'Andare a' voor steden: 'Vado a Roma'. 'Andare in' voor landen en vervoer: 'Vado in Italia', 'vado in treno'. 'Andare a piedi' = te voet gaan. 'Prendere' = nemen: 'prendo il treno/bus/taxi'. Onthoud: je treinkaartje stempel je af vóór het instappen — anders boete!"
     }
   },
   {
@@ -586,7 +586,7 @@
     ],
     "grammar": {
       "title": "Voorzetsels van plaats: sul, nel, sotto, davanti a…",
-      "body": "Voorzetsels + lidwoorden versmelten: in + il = nel, su + il = sul, su + la = sulla. 'Il libro è sul tavolo' (op tafel). 'La chiave è nella borsa' (in de tas). 'Il gatto è sotto il letto' (onder het bed). 'Davanti a' (voor), 'dietro a' (achter), 'accanto a' (naast) versmelten niet."
+      "body": "Voorzetsels + lidwoorden versmelten: in + il = nel, su + il = sul, su + la = sulla. 'Il libro è sul tavolo' (op tafel). 'La chiave è nella borsa' (in de tas). 'Il gatto è sotto il letto' (onder het bed). Ook bij 'davanti a' (voor), 'dietro a' (achter) en 'accanto a' (naast) versmelt 'a' met het lidwoord: 'davanti al bar', 'accanto alla porta'."
     }
   },
   {
@@ -606,8 +606,8 @@
       "w965"
     ],
     "grammar": {
-      "title": "Data uitdrukken: il + rangtelwoord + maand",
-      "body": "'Il primo maggio' (1 mei — alleen 'primo' voor de eerste). Daarna: 'il due giugno', 'il quindici agosto'. 'Quanti ne abbiamo oggi?' = welke datum is het? 'Ne abbiamo il tre' = het is de derde. Voor verjaardagen: 'Il mio compleanno è il venti marzo'."
+      "title": "Data uitdrukken: il + getal + maand",
+      "body": "'Il primo maggio' (1 mei — alleen 'primo' voor de eerste). Daarna: 'il due giugno', 'il quindici agosto'. 'Quanti ne abbiamo oggi?' = welke datum is het? 'Ne abbiamo tre' = het is de derde. Voor verjaardagen: 'Il mio compleanno è il venti marzo'."
     }
   },
   {
@@ -628,7 +628,7 @@
     ],
     "grammar": {
       "title": "Essere + bijvoeglijk naamwoord voor gemoedstoestand",
-      "body": "'Sono felice/triste/stanco/arrabbiato' = ik ben gelukkig/verdrietig/moe/boos. Bijvoeglijke naamwoorden passen zich aan: 'Sono stanca' (vrouw), 'Sono stanchi' (mannen mv). 'Mi sento' (ik voel me) klinkt gevoeliger: 'Mi sento un po' triste'. Je kent nu al 240 Italiaanse woorden — goed bezig!"
+      "body": "'Sono felice/triste/stanco/arrabbiato' = ik ben gelukkig/verdrietig/moe/boos. Bijvoeglijke naamwoorden passen zich aan: 'Sono stanca' (vrouw), 'Siamo stanchi' (mannen mv). 'Mi sento' (ik voel me) klinkt gevoeliger: 'Mi sento un po' triste'. Je kent nu al 240 Italiaanse woorden — goed bezig!"
     }
   },
   {
@@ -648,7 +648,7 @@
       "w170"
     ],
     "grammar": {
-      "title": "Potalis — 'potere' voor verzoeken",
+      "title": "'Potere' voor verzoeken",
       "body": "'Posso' = mag ik / kan ik (ik + mogelijkheid): 'Posso avere un asciugamano?' 'Può' = kunt u (formeel verzoek): 'Può chiamare un taxi?' Dit zijn de twee meest gebruikte vormen van 'potere' in een hotel."
     }
   },
@@ -754,7 +754,7 @@
     ],
     "grammar": {
       "title": "Regelmatige werkwoorden: -are, -ere, -ire",
-      "body": "Werkwoorden op -are (parlare): parlo, parli, parla, parliamo, parlate, parlano. Op -ere (bere): bevo, bevi, beve, beviamo, bevete, bevono. Op -ire (dormire): dormo, dormi, dorme, dormiamo, dormite, dormono. Leer de ik-vorm (parlo, bevo, dormo) als eerste!"
+      "body": "Werkwoorden op -are (parlare): parlo, parli, parla, parliamo, parlate, parlano. Op -ere (prendere): prendo, prendi, prende, prendiamo, prendete, prendono. Op -ire (dormire): dormo, dormi, dorme, dormiamo, dormite, dormono. Leer de ik-vorm (parlo, prendo, dormo) als eerste!"
     }
   },
   {
@@ -837,7 +837,7 @@
       "w2736"
     ],
     "grammar": {
-      "title": "Op de helft — goed bezig!",
+      "title": "Al een heel eind — goed bezig!",
       "body": "Je beheerst de basisgrammatica van Italiaans én een stevige woordenschat. Nog 20 lessen en je rondt A1 compleet af! 'Continua così!' — Ga zo door! 🇮🇹"
     }
   },
@@ -943,7 +943,7 @@
     ],
     "grammar": {
       "title": "Bezittelijk voornaamwoord + familie",
-      "body": "Bij familieleden in enkelvoud: GEEN lidwoord! 'Mia madre' (niet 'la mia madre'). 'Mio padre', 'mia sorella', 'mio fratello'. Met lidwoord bij meervoud of bijvoeglijk naamwoord: 'la mia sorella maggiore' (mijn oudere zus). Uitzondering: 'il mio nonno' — opa en oma wél met lidwoord!"
+      "body": "Bij familieleden in enkelvoud: GEEN lidwoord! 'Mia madre' (niet 'la mia madre'). 'Mio padre', 'mia sorella', 'mio fratello'. Met lidwoord bij meervoud of bijvoeglijk naamwoord: 'la mia sorella maggiore' (mijn oudere zus). Uitzondering: 'il loro padre' — bij 'loro' altijd met lidwoord!"
     }
   },
   {
@@ -972,7 +972,7 @@
     "title": "Het weer",
     "emoji": "☀️",
     "level": "A1",
-    "description": "Praat over het weer — altijd een goed gesprekonderwerp!",
+    "description": "Praat over het weer — altijd een goed gespreksonderwerp!",
     "words": [
       "w294",
       "w296",
@@ -1090,7 +1090,7 @@
     ],
     "grammar": {
       "title": "Da + tijdsduur — hoe lang al?",
-      "body": "'Da' + tijdsduur geeft aan hoe lang iets al gaande is: 'Ho la febbre da tre giorni' (ik heb al drie dagen koorts). 'Sono in Italia da due settimane' (ik ben al twee weken in Italië). Let op: in het Italiaans gebruik je de tegenwoordige tijd + 'da', niet de verleden tijd zoals in het Nederlands."
+      "body": "'Da' + tijdsduur geeft aan hoe lang iets al gaande is: 'Ho la febbre da tre giorni' (ik heb al drie dagen koorts). 'Sono in Italia da due settimane' (ik ben al twee weken in Italië). Let op: in het Italiaans gebruik je de tegenwoordige tijd + 'da', net als in het Nederlands, en niet de voltooide tijd zoals in het Engels."
     }
   },
   {
@@ -1195,7 +1195,7 @@
     ],
     "grammar": {
       "title": "Dagelijkse routine: reflexieve werkwoorden",
-      "body": "Reflexieve werkwoorden beschrijven acties die je op jezelf uitvoert. Ze eindigden op -si: 'alzar-si' (opstaan), 'lavar-si' (wassen), 'vestir-si' (aankleden). Vervoeging: mi alzo / ti alzi / si alza / ci alziamo / vi alzate / si alzano. 'Mi sveglio alle sette' = ik word wakker om zeven uur. 'Si lava le mani' = hij wast zijn handen. Dit zijn vaste dagelijksroutine-woorden die je constant hoort."
+      "body": "Reflexieve werkwoorden beschrijven acties die je op jezelf uitvoert. Ze eindigen op -si: 'alzar-si' (opstaan), 'lavar-si' (wassen), 'vestir-si' (aankleden). Vervoeging: mi alzo / ti alzi / si alza / ci alziamo / vi alzate / si alzano. 'Mi sveglio alle sette' = ik word wakker om zeven uur. 'Si lava le mani' = hij wast zijn handen. Dit zijn vaste dagelijksroutine-woorden die je constant hoort."
     }
   },
   {
@@ -1279,7 +1279,7 @@
     ],
     "grammar": {
       "title": "Meningen uitdrukken: secondo me, penso di...",
-      "body": "'Secondo me' (volgens mij) is de meest gebruikte manier voor meningen. 'Penso di + infinitief' gebruik je als het onderwerp gelijk is: 'Penso di avere ragione' = ik denk dat ik gelijk heb. Informeel en heel gangbaar: 'Credo che è una buona idea'. 'Hai ragione!' = je hebt gelijk! 'Non sono d'accordo' = ik ben het er niet mee eens. 'A mio parere' = naar mijn mening (iets formeler)."
+      "body": "'Secondo me' (volgens mij) is de meest gebruikte manier voor meningen. 'Penso di + infinitief' gebruik je als het onderwerp gelijk is: 'Penso di avere ragione' = ik denk dat ik gelijk heb. Ook heel gangbaar: 'Credo che sia una buona idea'. 'Hai ragione!' = je hebt gelijk! 'Non sono d'accordo' = ik ben het er niet mee eens. 'A mio parere' = naar mijn mening (iets formeler)."
     }
   },
   {
@@ -1300,7 +1300,7 @@
     ],
     "grammar": {
       "title": "Passato prossimo — avere of essere?",
-      "body": "De voltooide tijd gebruik je met 'avere' of 'essere'. Avere voor transitive werkwoorden: 'ho mangiato', 'ho visto'. Essere voor bewegingswerkwoorden en reflexieve werkwoorden: 'sono andato', 'mi sono divertito'. Met essere past het deelwoord zich aan: 'sono andato' (man) / 'sono andata' (vrouw)."
+      "body": "De voltooide tijd gebruik je met 'avere' of 'essere'. Avere voor transitieve werkwoorden: 'ho mangiato', 'ho visto'. Essere voor bewegingswerkwoorden en reflexieve werkwoorden: 'sono andato', 'mi sono divertito'. Met essere past het deelwoord zich aan: 'sono andato' (man) / 'sono andata' (vrouw)."
     }
   },
   {
@@ -1350,7 +1350,7 @@
     "title": "Vergelijken",
     "emoji": "⚖️",
     "level": "A2",
-    "description": "Vergelij k mensen, plaatsen en dingen als een pro.",
+    "description": "Vergelijk mensen, plaatsen en dingen als een pro.",
     "words": [
       "w353",
       "w354",
@@ -1363,7 +1363,7 @@
     ],
     "grammar": {
       "title": "Comparatief en superlatief",
-      "body": "Comparatief: 'più ... di/che' (meer dan) en 'meno ... di/che' (minder dan). Ongeregelmatig: buono → meglio/il migliore, cattivo → peggio/il peggiore, grande → maggiore, piccolo → minore. Superlatief: 'il più bello' (de mooiste). Absoluut superlatief: 'bellissimo' (heel mooi, -issimo achtervoegsel)."
+      "body": "Comparatief: 'più ... di/che' (meer dan) en 'meno ... di/che' (minder dan). Onregelmatig: buono → migliore/il migliore, cattivo → peggiore/il peggiore, grande → maggiore, piccolo → minore. Superlatief: 'il più bello' (de mooiste). Absoluut superlatief: 'bellissimo' (heel mooi, -issimo achtervoegsel)."
     }
   },
   {
@@ -1552,7 +1552,7 @@
     ],
     "grammar": {
       "title": "Gezondheidsadvies geven — dovere & bisognare",
-      "body": "'Dovere + infinitief' = moeten: 'Devi riposare di più' (je moet meer rusten). 'Bisogna + infinitief' = het is nodig om...: 'Bisogna fare sport' (je moet sporten). 'Stare bene/male' = goed/slecht voelen: 'Come stai? — Sto bene, grazie!' Italianen kennen 'la pausa pranzo' — de lunchpauze is heilig en duurt soms 2 uur!"
+      "body": "'Dovere + infinitief' = moeten: 'Devi riposare di più' (je moet meer rusten). 'Bisogna + infinitief' = het is nodig om...: 'Bisogna fare sport' (je moet sporten). 'Stare bene/male' = zich goed/slecht voelen: 'Come stai? — Sto bene, grazie!' Italianen kennen 'la pausa pranzo' — de lunchpauze is heilig en duurt soms 2 uur!"
     }
   },
   {
@@ -1636,7 +1636,7 @@
     ],
     "grammar": {
       "title": "Formeel vs. informeel in zakelijke context",
-      "body": "In Italië begin je altijd formeel: gebruik 'Lei' en 'Buongiorno'. Pas over op 'tu' als de Italiaan dat aangeeft. Handige zakelijke zinnen: 'Le mando un'email' (ik stuur u een e-mail), 'Possiamo fissare un appuntamento?' (kunnen we een afspraak maken?), 'In allegato troverà...' (in de bijlage vindt u...). Stiptheid is in de zakelijke wereld gebruikelijk."
+      "body": "In Italië begin je altijd formeel: gebruik 'Lei' en 'Buongiorno'. Stap pas over op 'tu' als de Italiaan dat aangeeft. Handige zakelijke zinnen: 'Le mando un'email' (ik stuur u een e-mail), 'Possiamo fissare un appuntamento?' (kunnen we een afspraak maken?), 'In allegato troverà...' (in de bijlage vindt u...). Stiptheid is in de zakelijke wereld gebruikelijk."
     }
   },
   {
@@ -1665,7 +1665,7 @@
     "title": "Dolce Vita!",
     "emoji": "☀️",
     "level": "A2",
-    "description": "Het Italiaanse levensgenieten — jouw B1 afsluiting.",
+    "description": "Het Italiaanse levensgenieten.",
     "words": [
       "w473",
       "w474",
@@ -1677,8 +1677,8 @@
       "w480"
     ],
     "grammar": {
-      "title": "A2 halverwege — la dolce vita begint!",
-      "body": "Je bent halverwege A2! Je kunt je nu redden in alledaagse Italiaanse situaties — in het restaurant, op reis, bij de dokter en over je werk en hobby's. Je begrijpt nieuws, kunst en cultuur. La dolce vita wacht op je: een aperitivo op een Italiaans terras, een passeggiata door een historisch centrum. Ancora la metà da fare — ga zo door! 🇮🇹"
+      "title": "A2 goed op weg — la dolce vita begint!",
+      "body": "Je bent goed op weg in A2! Je kunt je nu redden in alledaagse Italiaanse situaties — in het restaurant, op reis, bij de dokter en over je werk en hobby's. Je begrijpt nieuws, kunst en cultuur. La dolce vita wacht op je: een aperitivo op een Italiaans terras, een passeggiata door een historisch centrum. Ancora quaranta lezioni — ga zo door! 🇮🇹"
     }
   },
   {
@@ -1699,7 +1699,7 @@
     ],
     "grammar": {
       "title": "Meningen over maatschappij: a mio parere, sono a favore",
-      "body": "'A mio parere' (naar mijn mening) en 'secondo me' zijn de kernuitdrukkingen. 'Sono a favore di...' = ik ben voor... 'Sono contro...' = ik ben tegen. 'Da un lato… dall'altro lato' = aan de ene kant… aan de andere kant. 'Mi sembra importante che...' + gewone tijd: 'Mi sembra importante che tutti votino'. 'È un problema serio' = het is een serieus probleem. Zo bespreek je maatschappelijke onderwerpen op A2-niveau."
+      "body": "'A mio parere' (naar mijn mening) en 'secondo me' zijn de kernuitdrukkingen. 'Sono a favore di...' = ik ben voor... 'Sono contro...' = ik ben tegen. 'Da un lato… dall'altro lato' = aan de ene kant… aan de andere kant. 'Mi sembra importante che...' + congiuntivo (alleen herkennen): 'Mi sembra importante che tutti votino'. 'È un problema serio' = het is een serieus probleem. Zo bespreek je maatschappelijke onderwerpen op A2-niveau."
     }
   },
   {
@@ -1803,7 +1803,7 @@
       "w688"
     ],
     "grammar": {
-      "title": "Prima di, dopo di + infinitief",
+      "title": "Prima di + infinitief, dopo, senza",
       "body": "'Prima di + infinitief' = voordat: 'Prima di analizzare i dati, bisogna raccoglierli'. 'Dopo + zelfstandig naamwoord': 'Dopo la scoperta, tutto è cambiato'. 'Senza + infinitief': 'Senza esperimentare, non si scopre nulla'. Formeel en precies taalgebruik voor wetenschappelijke context!"
     }
   },
@@ -1867,7 +1867,7 @@
     ],
     "grammar": {
       "title": "Tijdsbijzinnen: quando, mentre, dopo che",
-      "body": "'Quando' = wanneer: 'Quando guardo le notizie, mi informo'. 'Mentre' = terwijl: 'Mentre leggevo il giornale, arrivò una notifica'. 'Dopo che' = nadat: 'Dopo che ha verificato la fonte, ha condiviso la notizia'. Na 'mentre' gebruik je imperfecto, na 'dopo che' passato prossimo."
+      "body": "'Quando' = wanneer: 'Quando guardo le notizie, mi informo'. 'Mentre' = terwijl: 'Mentre leggevo il giornale, arrivò una notifica'. 'Dopo che' = nadat: 'Dopo che ha verificato la fonte, ha condiviso la notizia'. Na 'mentre' gebruik je de imperfetto, na 'dopo che' passato prossimo."
     }
   },
   {
@@ -1875,7 +1875,7 @@
     "title": "Toekomst & dromen",
     "emoji": "🔮",
     "level": "A2",
-    "description": "Jouw B1-afsluiting — droom groot en spreek vloeiend Italiaans!",
+    "description": "Droom groot en spreek vloeiend Italiaans!",
     "words": [
       "w713",
       "w714",
@@ -1888,7 +1888,7 @@
     ],
     "grammar": {
       "title": "Toekomstplannen: ho intenzione di, spero di",
-      "body": "'Ho intenzione di + infinitief' = ik ben van plan om: 'Ho intenzione di visitare Roma l'estate prossima'. 'Spero di + infinitief' = ik hoop te: 'Spero di imparare bene l'italiano'. 'Prima o poi' = vroeg of laat. 'Un giorno' = ooit. 'Nel prossimo futuro' = in de nabije toekomst. Je hebt nu de tweede helft van A2 afgerond — ancora un blocco e sei a metà! Bravissimo/a! 🇮🇹"
+      "body": "'Ho intenzione di + infinitief' = ik ben van plan om: 'Ho intenzione di visitare Roma l'estate prossima'. 'Spero di + infinitief' = ik hoop te: 'Spero di imparare bene l'italiano'. 'Prima o poi' = vroeg of laat. 'Un giorno' = ooit. 'Nel prossimo futuro' = in de nabije toekomst. Je bent nu halverwege A2 — sei a metà strada! Bravissimo/a! 🇮🇹"
     }
   },
   {
@@ -2339,8 +2339,8 @@
     "level": "A2",
     "description": "Praat over smartphones, apps en het digitale leven.",
     "grammar": {
-      "title": "Technologisch woordenschat in Italiaans",
-      "body": "Veel technologische termen zijn Engels in Italiaans: 'il click', 'il file', 'lo smartphone'. Anderen zijn geïtalianiseerd: 'scaricare' = downloaden, 'caricare' = uploaden/opladen. 'Mandare un messaggio' = een bericht sturen. 'Condividere' = delen. 'La connessione' = de verbinding. 'Il WiFi' = wifi (uitgesproken als 'wi-fi'). Jongere Italianen gebruiken veel Engelse technologietermen direct."
+      "title": "Technologische woordenschat in het Italiaans",
+      "body": "Veel technologische termen zijn Engels in Italiaans: 'il click', 'il file', 'lo smartphone'. Andere zijn geïtalianiseerd: 'scaricare' = downloaden, 'caricare' = uploaden/opladen. 'Mandare un messaggio' = een bericht sturen. 'Condividere' = delen. 'La connessione' = de verbinding. 'Il WiFi' = wifi (uitgesproken als 'wi-fi'). Jongere Italianen gebruiken veel Engelse technologietermen direct."
     },
     "words": [
       "w890",
@@ -2838,7 +2838,7 @@
   },
   {
     "id": 136,
-    "title": "Op restaurant",
+    "title": "Uit eten",
     "emoji": "🍽️",
     "level": "B1",
     "description": "Bestel beleefd, vraag aanbevelingen en bespreek het menu.",
@@ -3159,7 +3159,7 @@
     "description": "Combineer twee voornaamwoorden: 'ik geef het aan jou'.",
     "grammar": {
       "title": "Gecombineerde voornaamwoorden",
-      "body": "Twee voornaamwoorden combineren:\n\n• me lo (het aan mij) — Me lo ha dato. (Hij heeft het aan mij gegeven.)\n• te la (haar/het aan jou) — Te la mando domani.\n• glielo (het aan hem/haar/u) — Glielo dico subito.\n• ce lo (het aan ons) — Ce lo hanno spiegato.\n\nVolgorde: indirect (aan wie) + direct (wat), vóór het werkwoord.\nMe/te/gli/ci/vi + lo/la/li/le/ne."
+      "body": "Twee voornaamwoorden combineren:\n\n• me lo (het aan mij) — Me lo ha dato. (Hij heeft het aan mij gegeven.)\n• te la (haar/het aan jou) — Te la mando domani.\n• glielo (het aan hem/haar/u) — Glielo dico subito.\n• ce lo (het aan ons) — Ce lo hanno spiegato.\n\nVolgorde: indirect (aan wie) + direct (wat), vóór het werkwoord.\nMe/te/glie-/ce/ve + lo/la/li/le/ne."
     },
     "words": [
       "w1451",
@@ -3348,7 +3348,7 @@
     "description": "Test je kennis van voornaamwoorden, passief, gezondheid en milieu.",
     "grammar": {
       "title": "Samenvatting Blok 4",
-      "body": "Wat je hebt geleerd:\n\n• Gecombineerde voornaamwoorden (me lo, glielo, ce la…)\n• Passieve vorm (essere/venire + voltooid deelwoord)\n• Medische woordenschat en bij de dokter\n• Sport, voeding en gezonde levensstijl\n• Milieu en duurzaamheid\n\nJe bent al halverwege B1 — geweldig!"
+      "body": "Wat je hebt geleerd:\n\n• Gecombineerde voornaamwoorden (me lo, glielo, ce la…)\n• Passieve vorm (essere/venire + voltooid deelwoord)\n• Medische woordenschat en bij de dokter\n• Sport, voeding en gezonde levensstijl\n• Milieu en duurzaamheid\n\nJe hebt al vier blokken van B1 af — geweldig!"
     },
     "words": [
       "w777",
@@ -3453,7 +3453,7 @@
     "description": "Vertel wat iemand anders heeft gezegd.",
     "grammar": {
       "title": "Indirecte rede",
-      "body": "Van directe naar indirecte rede:\n\n• Direct: Marco dice: 'Sono stanco.'\n• Indirect: Marco dice che è stanco. (Marco zegt dat hij moe is.)\n\n• Direct: Anna ha detto: 'Vado al cinema.'\n• Indirect: Anna ha detto che andava al cinema.\n\nBij 'ha detto' verschuift de tijd:\n• presente → imperfetto\n• passato prossimo → trapassato prossimo\n• futuro → condizionale"
+      "body": "Van directe naar indirecte rede:\n\n• Direct: Marco dice: 'Sono stanco.'\n• Indirect: Marco dice che è stanco. (Marco zegt dat hij moe is.)\n\n• Direct: Anna ha detto: 'Vado al cinema.'\n• Indirect: Anna ha detto che andava al cinema.\n\nBij 'ha detto' verschuift de tijd:\n• presente → imperfetto\n• passato prossimo → trapassato prossimo\n• futuro → condizionale passato"
     },
     "words": [
       "w1563",
@@ -3762,12 +3762,12 @@
   },
   {
     "id": 180,
-    "title": "🎓 B1 afgerond!",
+    "title": "🎓 B1 — eerste deel afgerond!",
     "emoji": "🎓",
     "level": "B1",
-    "description": "Gefeliciteerd! Je hebt B1 afgerond. Kijk terug en blik vooruit.",
+    "description": "Gefeliciteerd! Je hebt het eerste deel van B1 afgerond. Kijk terug en blik vooruit.",
     "grammar": {
-      "title": "Gefeliciteerd — B1 compleet!",
+      "title": "Gefeliciteerd — eerste deel van B1 compleet!",
       "body": "Wat je nu kunt:\n\n• Verhalen vertellen in het verleden (imperfetto + passato prossimo)\n• Beleefd verzoeken en wensen uitdrukken (condizionale)\n• Meningen geven en discussiëren (congiuntivo)\n• Complexe zinnen bouwen (bijzinnen, indirecte rede)\n• Vergelijken en hypothesen maken\n\nJe beheerst nu ~1500 Italiaanse woorden — meer dan genoeg voor dagelijkse conversaties, reizen en het lezen van eenvoudige teksten. Complimenti! 🇮🇹"
     },
     "words": [
@@ -4293,7 +4293,7 @@
     "description": "Woorden over school, studie en opleidingen.",
     "grammar": {
       "title": "Over onderwijs praten",
-      "body": "Het Italiaanse onderwijssysteem:\n\nla scuola elementare — de basisschool (6–11 jaar)\nla scuola media — de middelbare school (11–14 jaar)\nil liceo — het gymnasium/atheneum (14–19 jaar)\nl'università — de universiteit\n\nFrequentare la scuola — naar school gaan\nLaurearai in… — afstuderen in…"
+      "body": "Het Italiaanse onderwijssysteem:\n\nla scuola elementare — de basisschool (6–11 jaar)\nla scuola media — de middelbare school (11–14 jaar)\nil liceo — het gymnasium/atheneum (14–19 jaar)\nl'università — de universiteit\n\nFrequentare la scuola — naar school gaan\nLaurearsi in… — afstuderen in…"
     },
     "words": [
       "w1883",
@@ -4461,7 +4461,7 @@
     "description": "Praat over ruzies, conflicten en verzoening.",
     "grammar": {
       "title": "Conflicten beschrijven",
-      "body": "Uitdrukkingen voor conflicten:\n\nlitigare con — ruziën met\nfare la pace — vrede sluiten\nchiedere scusa — excuses vragen\nandare d'accordo — het eens zijn\nnon sopportare — niet kunnen uitstaan\n\nAbbiamo litigato, ma poi abbiamo fatto la pace. — We hadden ruzie, maar daarna hebben we vrede gesloten."
+      "body": "Uitdrukkingen voor conflicten:\n\nlitigare con — ruziën met\nfare la pace — vrede sluiten\nchiedere scusa — excuses aanbieden\nandare d'accordo — goed met elkaar overweg kunnen\nnon sopportare — niet kunnen uitstaan\n\nAbbiamo litigato, ma poi abbiamo fatto la pace. — We hadden ruzie, maar daarna hebben we vrede gesloten."
     },
     "words": [
       "w2961",
@@ -4545,7 +4545,7 @@
     "description": "Woorden over succes, mislukking en doorzettingsvermogen.",
     "grammar": {
       "title": "Succes en falen beschrijven",
-      "body": "Nuttige werkwoorden:\n\nriuscire a + infinito — erin slagen om…\nfallire — falen, mislukken\nfarcela — het redden, het voor elkaar krijgen\narendersi — zich overgeven, opgeven\n\nCe l'ho fatta! — Ik heb het gered!\nNon mollare! — Geef niet op!"
+      "body": "Nuttige werkwoorden:\n\nriuscire a + infinito — erin slagen om…\nfallire — falen, mislukken\nfarcela — het redden, het voor elkaar krijgen\narrendersi — zich overgeven, opgeven\n\nCe l'ho fatta! — Ik heb het gered!\nNon mollare! — Geef niet op!"
     },
     "words": [
       "w2972",
@@ -4629,7 +4629,7 @@
     "description": "Woorden over huisdieren en dierenverzorging.",
     "grammar": {
       "title": "Verkleinwoorden (-ino/-etto)",
-      "body": "In het Italiaans maak je verkleinwoorden met suffixen:\n\n-ino/a: gatto → gattino (katje), cane → cagnolino (hondje)\n-etto/a: casa → casetta (huisje), gonna → gonnelletta (rokje)\n-ello/a: albero → alberello (boompje)\n-uccio/a: freddo → fredduccio (een beetje koud)\n\nVerkleinwoorden drukken ook genegenheid uit: amore → amorino"
+      "body": "In het Italiaans maak je verkleinwoorden met suffixen:\n\n-ino/a: gatto → gattino (katje), cane → cagnolino (hondje)\n-etto/a: casa → casetta (huisje), libro → libretto (boekje)\n-ello/a: albero → alberello (boompje)\n-uccio/a: freddo → fredduccio (een beetje koud)\n\nVerkleinwoorden drukken ook genegenheid uit: amore → amorino"
     },
     "words": [
       "w2011",
@@ -4923,7 +4923,7 @@
     "description": "Woorden over nieuws, kranten en journalistiek.",
     "grammar": {
       "title": "Krantenkoppen lezen",
-      "body": "Italiaanse krantenkoppen gebruiken vaak:\n\n• Het presens voor recente gebeurtenissen\n• Geen lidwoord: Governo approva legge (i.p.v. Il governo ha approvato la legge)\n• Condizionale voor onbevestigd nieuws: Il ministro sarebbe dimesso — De minister zou afgetreden zijn"
+      "body": "Italiaanse krantenkoppen gebruiken vaak:\n\n• Het presens voor recente gebeurtenissen\n• Geen lidwoord: Governo approva legge (i.p.v. Il governo ha approvato la legge)\n• Condizionale voor onbevestigd nieuws: Il ministro si sarebbe dimesso — De minister zou afgetreden zijn"
     },
     "words": [
       "w3011",
@@ -5091,7 +5091,7 @@
     "description": "Woorden over burgerrechten en plichten.",
     "grammar": {
       "title": "Rechten en plichten",
-      "body": "De Italiaanse grondwet garandeert fundamentele rechten:\n\nil diritto di voto — het stemrecht\nla libertà di espressione — de vrijheid van meningsuiting\nil dovere civico — de burgerplicht\nla parità di diritti — gelijke rechten\n\nTutti i cittadini hanno pari dignità sociale. — Alle burgers hebben gelijke sociale waardigheid (Art. 3 Constituzione)."
+      "body": "De Italiaanse grondwet garandeert fundamentele rechten:\n\nil diritto di voto — het stemrecht\nla libertà di espressione — de vrijheid van meningsuiting\nil dovere civico — de burgerplicht\nla parità di diritti — gelijke rechten\n\nTutti i cittadini hanno pari dignità sociale. — Alle burgers hebben gelijke sociale waardigheid (Art. 3 Costituzione)."
     },
     "words": [
       "w3034",
@@ -5469,7 +5469,7 @@
     "description": "Woordenschat voor het ziekenhuis en medische situaties.",
     "grammar": {
       "title": "Imperativo formale voor instructies",
-      "body": "Artsen en verpleegkundigen gebruiken de formele gebiedende wijs (Lei-vorm = congiuntivo presente):\n\nSi sieda, per favore. — Gaat u zitten, alstublieft.\nPrenda questa medicina. — Neem dit medicijn.\nRisposi profondamente. — Adem diep in.\nNon si preoccupi. — Maakt u zich geen zorgen."
+      "body": "Artsen en verpleegkundigen gebruiken de formele gebiedende wijs (Lei-vorm = congiuntivo presente):\n\nSi sieda, per favore. — Gaat u zitten, alstublieft.\nPrenda questa medicina. — Neem dit medicijn.\nRespiri profondamente. — Adem diep in.\nNon si preoccupi. — Maakt u zich geen zorgen."
     },
     "words": [
       "w3073",
@@ -5616,7 +5616,7 @@
     "description": "Belangrijke uitvindingen en ontdekkingen.",
     "grammar": {
       "title": "Uitvindingen beschrijven",
-      "body": "Gebruik de passato remoto of passato prossimo:\n\nGalilei inventò il telescopio. — Galilei vond de telescoop uit.\nMarconi ha inventato la radio. — Marconi heeft de radio uitgevonden.\nVolta scoprì la pila elettrica. — Volta ontdekte de elektrische batterij.\n\ninventare = uitvinden | scoprire = ontdekken"
+      "body": "Gebruik de passato remoto of passato prossimo:\n\nGalilei scoprì i satelliti di Giove. — Galilei ontdekte de manen van Jupiter.\nMarconi ha inventato la radio. — Marconi heeft de radio uitgevonden.\nVolta inventò la pila elettrica. — Volta vond de elektrische batterij uit.\n\ninventare = uitvinden | scoprire = ontdekken"
     },
     "words": [
       "w3091",
@@ -6015,7 +6015,7 @@
     "description": "Woorden en uitdrukkingen voor telefoongesprekken.",
     "grammar": {
       "title": "Telefoneren in het Italiaans",
-      "body": "Telefoongesprekken:\n\nProonto? — Hallo? (bij het opnemen)\nVorrei parlare con… — Ik zou graag spreken met…\nChi parla? — Met wie spreek ik?\nUn momento, glielo/gliela passo. — Een moment, ik verbind u door.\nPosso lasciare un messaggio? — Kan ik een bericht achterlaten?\nLa linea è disturbata. — De verbinding is slecht."
+      "body": "Telefoongesprekken:\n\nPronto? — Hallo? (bij het opnemen)\nVorrei parlare con… — Ik zou graag spreken met…\nChi parla? — Met wie spreek ik?\nUn momento, glielo/gliela passo. — Een moment, ik verbind u door.\nPosso lasciare un messaggio? — Kan ik een bericht achterlaten?\nLa linea è disturbata. — De verbinding is slecht."
     },
     "words": [
       "w2539",
@@ -6225,7 +6225,7 @@
     "description": "Leer hoe Italiaanse woorden worden gevormd.",
     "grammar": {
       "title": "Woordvorming",
-      "body": "Italiaanse prefixen en suffixen:\n\nPrefixen:\nri- = opnieuw (riscrivere = herschrijven)\ns- = ontkenning (scontento = ontevreden)\nin-/im- = niet (impossibile = onmogelijk)\n\nSuffixen:\n-mente = bijwoord (velocemente = snel)\n-zione = actie/resultaat (educazione = onderwijs)\n-ista = beoefenaar (giornalista = journalist)\n-abile/-ibile = mogelijkheid (possibile = mogelijk)"
+      "body": "Italiaanse prefixen en suffixen:\n\nPrefixen:\nri- = opnieuw (riscrivere = herschrijven)\ns- = ontkenning (scontento = ontevreden)\nin-/im- = niet (impossibile = onmogelijk)\n\nSuffixen:\n-mente = bijwoord (velocemente = snel)\n-zione = actie/resultaat (educazione = opvoeding)\n-ista = beoefenaar (giornalista = journalist)\n-abile/-ibile = mogelijkheid (possibile = mogelijk)"
     },
     "words": [
       "w2619",
@@ -6246,7 +6246,7 @@
     "description": "Woorden die lijken op Nederlands maar iets anders betekenen.",
     "grammar": {
       "title": "Valse vrienden",
-      "body": "Pas op voor deze valse vrienden:\n\nbravo = goed/knap (NIET braaf)\nsimpatico = sympathiek/leuk (NIET simpel)\neventualmente = eventueel (NIET per ongeluk)\ncamera = kamer (NIET camera → macchina fotografica)\nfirma = handtekening (NIET bedrijf → azienda/ditta)\nnoioso = saai (NIET naïef)\nfatto = feit/gedaan (NIET vet)"
+      "body": "Pas op voor deze valse vrienden:\n\nbravo = goed/knap (NIET braaf)\nsimpatico = sympathiek/leuk (NIET simpel)\ncaldo = warm (NIET koud)\ncamera = kamer (NIET camera → macchina fotografica)\nfirma = handtekening (NIET bedrijf → azienda/ditta)\nnoioso = saai (NIET naïef)\nfatto = feit/gedaan (NIET vet)"
     },
     "words": [
       "w3151",
@@ -6285,7 +6285,7 @@
     "title": "🎓 B1 volledig afgerond!",
     "emoji": "🎓",
     "level": "B1",
-    "description": "Gefeliciteerd! Je hebt alle B1-lessen voltooid. Je beheerst nu meer dan 1400 Italiaanse woorden en de belangrijkste grammaticale structuren van het B1-niveau.",
+    "description": "Gefeliciteerd! Je hebt alle B1-lessen voltooid. Je beheerst nu zo'n 2500 Italiaanse woorden en de belangrijkste grammaticale structuren van het B1-niveau.",
     "grammar": {
       "title": "🎓 B1 — Complimenti!",
       "body": "Wat je nu kunt:\n\n✓ Verleden tijden gebruiken (passato prossimo, imperfetto, passato remoto)\n✓ De congiuntivo (presente, imperfetto)\n✓ De condizionale (presente en passato)\n✓ Hypothetische zinnen (periodo ipotetico)\n✓ Indirecte rede\n✓ Formeel en informeel register\n✓ Over kunst, wetenschap, politiek en dagelijks leven praten\n✓ Italiaanse uitdrukkingen en spreekwoorden\n\nJe bent nu op B1-niveau. Complimenti e in bocca al lupo per il tuo viaggio linguistico! 🇮🇹"

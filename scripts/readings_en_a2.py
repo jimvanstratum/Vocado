@@ -8,7 +8,7 @@ from en_common import R, check_readings
 
 PART = [
 R(70, 'A2', 'A journey to remember', """
-Last summer we travelled abroad for the first time. Two years ago we went to Wales, but this journey was different: we took the train to Scotland.
+Last summer we travelled by train for the first time. Two years ago we went to Wales, but this journey was different: we took the train to Scotland.
 I packed my rucksack the night before. Unfortunately, there was a delay of two hours. While we were waiting, a friendly tourist told us a strange but true story about a ghost in a castle. My brother didn't believe it. "In my opinion, ghosts are not real," he said. I disagreed!
 Although the journey was long, I enjoyed it. The mountains were amazing, and the people were kind and polite. Dad was busy with his diary, so he didn't see much. Next year we will probably go again. I think it was the best holiday ever!
 """,
@@ -34,7 +34,7 @@ Maya's dream is to study at university and invent a rocket that flies to the moo
 R(100, 'A2', "A surprise for Grandma", """
 "Have you ever organised a party?" my sister asked. "No, never," I said. "But let's try!" Grandma has lived in her flat on the second floor for thirty years, and tomorrow she is moving to a small house with a garden.
 We have already written a shopping list and we have just bought fresh strawberries at the market. I haven't found the recipe for her favourite cake yet, but Mum has promised to help. First, we cut the fruit. Then we mix the ingredients and put the cake in the oven.
-We are inviting every guest for four o'clock, and Dad is taking Grandma to the cinema first, so she won't see anything. I look forward to her face when she opens the door. "Sounds good!" says my sister. "You are making great progress as a cook!"
+We are inviting every guest for four o'clock, and Dad is taking Grandma to the cinema first, so she won't see anything. I am looking forward to seeing her face when she opens the door. "Sounds good!" says my sister. "You are making great progress as a cook!"
 """,
   ('Waarom organiseren de kinderen een feest?', ['Oma is jarig', 'Oma komt terug van vakantie', 'Het is kerst', 'Oma gaat verhuizen'], 3),
   ('Wat hebben ze net op de markt gekocht?', ['Een taart', 'Verse aardbeien', 'Bloemen', 'Eieren en melk'], 1),

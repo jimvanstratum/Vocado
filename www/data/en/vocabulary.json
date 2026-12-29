@@ -6533,7 +6533,7 @@
   {
     "id": "g565",
     "it": "salty",
-    "nl": "zout / hartig",
+    "nl": "zout",
     "ph": "SOOL-tie",
     "ex": "The soup is a bit salty.",
     "exNl": "De soep is een beetje zout.",
@@ -17011,7 +17011,7 @@
     "nl": "Gemenebest",
     "ph": "KOM-men-welth",
     "ex": "By 1970 many former colonies had joined the Commonwealth.",
-    "exNl": "In 1970 waren veel voormalige koloniën lid geworden van het Gemenebest.",
+    "exNl": "Tegen 1970 waren veel voormalige koloniën lid geworden van het Gemenebest.",
     "lesson": 187,
     "level": "B1",
     "cat": "storia",
@@ -20633,7 +20633,7 @@
     "nl": "opwarming van de aarde",
     "ph": "gloow-bel WOO-ming",
     "ex": "Global warming may well change our summers.",
-    "exNl": "De opwarming van de aarde kan onze zomers goed veranderen.",
+    "exNl": "De opwarming van de aarde zou onze zomers best eens kunnen veranderen.",
     "lesson": 227,
     "level": "B1",
     "cat": "ambiente",
@@ -20702,7 +20702,7 @@
     "nl": "uitstoot",
     "ph": "i-MIS-sjenz",
     "ex": "Emissions may well fall if more people cycle.",
-    "exNl": "De uitstoot kan goed dalen als meer mensen gaan fietsen.",
+    "exNl": "De uitstoot zou best eens kunnen dalen als meer mensen gaan fietsen.",
     "lesson": 227,
     "level": "B1",
     "cat": "ambiente"
@@ -22881,7 +22881,7 @@
   {
     "id": "g2011",
     "it": "strength",
-    "nl": "sterke punt",
+    "nl": "sterk punt",
     "ph": "strength",
     "ex": "My greatest strength is that I stay calm.",
     "exNl": "Mijn sterkste punt is dat ik rustig blijf.",
@@ -22893,7 +22893,7 @@
   {
     "id": "g2012",
     "it": "weakness",
-    "nl": "zwakke punt",
+    "nl": "zwak punt",
     "ph": "WIEK-nes",
     "ex": "Be honest when they ask about a weakness.",
     "exNl": "Wees eerlijk als ze naar een zwak punt vragen.",

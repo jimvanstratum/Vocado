@@ -58,7 +58,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.78**, cache buster **?v=73**
+- Huidige versie: **v1.79**, cache buster **?v=74**
 
 ### Build & deploy
 
@@ -134,7 +134,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.78)
+## Huidige staat (v1.79)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -277,6 +277,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.79 | **Inhoud nagelopen** (aanleiding: bij 'Vorrei una camera per due notti' stond de vertaling van een andere zin): twaalf subagents hebben alle woorden met voorbeeldzinnen, de grammatica-uitleg en de leesteksten van de drie talen regel voor regel gelezen; de bevindingen zijn nagelopen en verwerkt: 101 in de woordenlijsten (it 72, es 23, en 6) en ruim 80 in grammatica en leesteksten (it 58, es 13, en 13). Spaans en Engels ook in de generators en leestekstscripts aangepast, Italiaanse leesteksten ook in `build_readings.py`; de Italiaanse woordenlijst en het Italiaanse curriculum hebben geen bron meer dan de JSON. Niet door een moedertaalspreker gecontroleerd. Les 136 heet in alle talen 'Uit eten' (was 'Op restaurant'). **Teller** op het afsluitscherm loopt door tot N/N (`renderExercise` roept `updateProgress()` aan vóór het afsluitscherm) |
 | v1.78 | **Zinsdictee beter te verstaan** (klacht van Jim: lange zinnen te vluchtig en onduidelijk): rustiger tempo, knop 🐢 Langzaam (in stukjes), geen zinnen boven negen woorden. In de browser met de echte spraakfunctie getest, niet op de iPhone |
 | v1.77 | **Plaatjes nagelopen** in drie talen (aanleiding: 'il lago = meer' had het plusteken van 'more = meer'): ruim 90 plaatjes vervangen of weggehaald, `add_emoji.py` neemt dubbelzinnige Nederlandse woorden alleen nog binnen hetzelfde thema over en heeft correctietabellen. **Sorteeroefening** op thema of woordsoort met Nederlandse vaknamen (zie oefentypes); 7 verkeerde `cat`-waarden in de Italiaanse lijst hersteld (bijwoorden die als bijvoeglijk naamwoord stonden), 'sterk' in drie talen naar `beschrijvingen` (ook in de generators van Engels en Spaans A1) |
 | v1.76 | **Alle spraakherkenning verwijderd** (`speech.js`, `renderSpeak`, microfoontest; het dode `speakingOn` in settings.js is blijven staan om geen nieuw `?v=` voor alle modules nodig te hebben) en vervangen door **zeggen via het toetsenbord** (`renderDictate`, proef, standaard uit). Uitslag microfoontest op de iPhone van Jim: opnemen in de app op het beginscherm werkt (ook na herstart, wel elke keer opnieuw toestemming); Jim wilde geen eigen herkenning (model op de telefoon of dienst op internet). **Home**: logo bovenaan weg, tekst 'Vocado' + taal en reeks linksboven (naam staat al in de begroeting), de mascotte staat er altijd, ook met de speelse modus uit (dan `still`, zonder accessoire en zonder kunstje). **Zinsdictee**: knop 'Weet ik niet' en de Nederlandse vertaling in de uitslag. **Tabblad-icoon**: `<link rel="icon">` toegevoegd; zonder nam de browser het icoon van BladWijzer (zelfde adres jimvanstratum.github.io) over. Met de proef aan krijgen tekstvelden in oefeningen `lang` van de les (`renderExercise`). `resumeLesson` zet bewaarde `speak-*`/`say-*`-items om naar typen/woordvolgorde |

@@ -912,6 +912,7 @@ function renderLockedExercise(entry) {
 function renderExercise() {
   stopPhrases();   // een zin die nog in stukjes wordt voorgelezen hoort niet door de volgende oefening heen te klinken
   if (exerciseIndex >= exerciseQueue.length) {
+    updateProgress();   // v1.79: op het afsluitscherm stond de teller nog op één te weinig (8/9)
     if (isMilestoneMode) {
       const acc = sessionTotal > 0 ? Math.round(sessionCorrect / sessionTotal * 100) : 100;
       showMilestoneComplete(currentMilestone, acc, sessionXP);

@@ -153,7 +153,7 @@ Due giorni dopo è arrivata la telefonata. Il contratto comincia il primo del me
 R(160, 'B1', 'Una vita sana', """
 Da quando lavoro da casa, mi muovo meno e mangio peggio. Il medico me lo ha detto chiaramente: "Il suo corpo ha bisogno di esercizio, non di pillole." Così ho deciso di cambiare abitudini.
 Ogni mattina faccio una corsa di mezz'ora nel parco. All'inizio le gambe mi facevano male e il fiato era corto, ma dopo tre settimane mi sento più forte. A pranzo preparo qualcosa di semplice: verdure, un uovo, un pezzo di pane integrale. Il cioccolato lo mangio solo la domenica.
-Anche l'ambiente ne guadagna: vado al lavoro in bicicletta invece che in macchina e compro frutta e verdura al mercato, senza plastica. Lo spreco di cibo è diminuito perché faccio la lista della spesa.
+Anche l'ambiente ne guadagna: faccio la spesa in bicicletta invece che in macchina e compro frutta e verdura al mercato, senza plastica. Lo spreco di cibo è diminuito perché faccio la lista della spesa.
 Non sono ancora un atleta, ma dormo meglio e ho più energia. Il peso? È sceso di quattro chili.
 """,
   ('Wat zei de dokter?', ['Neem meer medicijnen', 'Het lichaam heeft beweging nodig', 'Stop met werken', 'Eet meer chocolade'], 1),
@@ -264,7 +264,7 @@ Cordiali saluti,
 Andrea Conti
 """,
   ('Wat vraagt de leverancier?', ['Een korting van tien procent', 'Een prijsverhoging van tien procent', 'Een langere levertermijn', 'Een nieuw contract'], 1),
-  ('Wat is het voorstel van Andrea?', ['Vijf procent, mits levering vóór de vijftiende', 'Geen verhoging', 'Tien procent zonder voorwaarden', 'Een andere leverancier'], 0),
+  ('Wat is het voorstel van Andrea?', ['Vijf procent, mits levering uiterlijk de vijftiende', 'Geen verhoging', 'Tien procent zonder voorwaarden', 'Een andere leverancier'], 0),
   ('Wat is er gebeurd met de lading voor de klant in Bologna?', ['Ze is te laat geleverd', 'Ze is bij de douane beschadigd', 'Ze is verdwenen', 'Ze is naar Frankrijk gestuurd'], 1)),
 
 R(270, 'B1', 'Samantha Cristoforetti', """
@@ -296,7 +296,7 @@ La signora Ricci si scusa di cuore e promette un tecnico entro domani, più un r
 "Crepi!" ride la signora Ricci.
 """,
   ('Waarom belt Giovanni?', ['Om een koelkast te bestellen', 'Om een klacht in te dienen over een kapotte koelkast', 'Om een baan te vragen', 'Om een afspraak te verzetten'], 1),
-  ('Wat belooft mevrouw Ricci?', ['Een nieuwe koelkast volgende maand', 'Een technicus vóór morgen en een terugbetaling', 'Niets', 'Een korting op een volgende aankoop'], 1),
+  ('Wat belooft mevrouw Ricci?', ['Een nieuwe koelkast volgende maand', 'Uiterlijk morgen een technicus en een terugbetaling', 'Niets', 'Een korting op een volgende aankoop'], 1),
   ('Wat betekent "in bocca al lupo" in dit gesprek?', ['Eet smakelijk', 'Succes', 'Tot ziens', 'Het spijt me'], 1)),
 
 R(300, 'B1', "Lettera di un'insegnante", """

@@ -7716,7 +7716,7 @@
     "it": "interpretar",
     "nl": "interpreteren",
     "ph": "in-ter-pre-TAR",
-    "ex": "Cada uno interpreta el cuadro.",
+    "ex": "Cada uno interpreta el cuadro de forma diferente.",
     "exNl": "Iedereen interpreteert het schilderij anders.",
     "lesson": 85,
     "level": "A2",
@@ -7925,7 +7925,7 @@
   {
     "id": "e698",
     "it": "incluir",
-    "nl": "insluiten",
+    "nl": "opnemen, erbij betrekken",
     "ph": "in-KLWIER",
     "ex": "Hay que incluir a todos.",
     "exNl": "Iedereen moet erbij horen.",
@@ -8126,7 +8126,7 @@
   {
     "id": "e716",
     "it": "el plan",
-    "nl": "project / plan",
+    "nl": "plan",
     "ph": "el plan",
     "ex": "¿Tienes planes para el verano?",
     "exNl": "Heb je plannen voor de zomer?",
@@ -8418,7 +8418,7 @@
   {
     "id": "e742",
     "it": "lo siento",
-    "nl": "helaas / het spijt me",
+    "nl": "het spijt me / sorry",
     "ph": "lo SJEN-to",
     "ex": "Lo siento, no puedo.",
     "exNl": "Sorry, ik kan niet.",
@@ -8474,7 +8474,7 @@
   {
     "id": "e747",
     "it": "pensar en",
-    "nl": "van plan zijn / denken aan",
+    "nl": "denken aan / erover denken om",
     "ph": "pen-SAR en",
     "ex": "Pienso en cambiar de trabajo.",
     "exNl": "Ik denk erover om van baan te veranderen.",
@@ -8844,7 +8844,7 @@
     "nl": "samen uitgaan",
     "ph": "sa-LIER CHOEN-tos",
     "ex": "Salimos juntos los viernes.",
-    "exNl": "We gaan vrijdag samen uit.",
+    "exNl": "We gaan op vrijdag samen uit.",
     "lesson": 98,
     "level": "A2",
     "cat": "vrienden"
@@ -9717,7 +9717,7 @@
   {
     "id": "e858",
     "it": "tendría que",
-    "nl": "ik had moeten",
+    "nl": "ik zou moeten",
     "ph": "ten-DRIE-a ke",
     "ex": "Tendría que haber llamado.",
     "exNl": "Ik had moeten bellen.",
@@ -10769,7 +10769,7 @@
   {
     "id": "e952",
     "it": "el compost",
-    "nl": "het compost",
+    "nl": "de compost",
     "ph": "el kom-POST",
     "ex": "Hago compost en el jardín.",
     "exNl": "Ik maak compost in de tuin.",
@@ -11916,7 +11916,7 @@
   {
     "id": "e1055",
     "it": "haber",
-    "nl": "er zijn (hulpwerkwoord)",
+    "nl": "hebben (hulpwerkwoord) / er zijn",
     "ph": "a-BER",
     "ex": "Habría que preguntar.",
     "exNl": "Men zou het moeten vragen.",
@@ -12777,7 +12777,7 @@
     "nl": "waar dan ook",
     "ph": "don-de-KJE-ra",
     "ex": "Dondequiera que vayas, te seguiré.",
-    "exNl": "Waar je ook gaat, ik volg je.",
+    "exNl": "Waar je ook heen gaat, ik volg je.",
     "lesson": 142,
     "level": "B1",
     "cat": "espressione"
@@ -14382,7 +14382,7 @@
   {
     "id": "e1276",
     "it": "servir para",
-    "nl": "dienen om / nodig zijn",
+    "nl": "dienen voor / dienen om",
     "ph": "ser-VIER PA-ra",
     "ex": "¿Para qué sirve esto?",
     "exNl": "Waar dient dit voor?",
@@ -14563,7 +14563,7 @@
     "nl": "gezien het feit dat",
     "ph": "PWES-to ke",
     "ex": "Puesto que llueve, nos quedamos.",
-    "exNl": "Gezien het regent, blijven we.",
+    "exNl": "Aangezien het regent, blijven we.",
     "lesson": 162,
     "level": "B1",
     "cat": "espressione"
@@ -14852,7 +14852,7 @@
     "nl": "opmerken / wijzen op",
     "ph": "se-nja-LAR",
     "ex": "Señaló que había un error.",
-    "exNl": "Hij merkte op dat er een fout zat.",
+    "exNl": "Hij merkte op dat er een fout in zat.",
     "lesson": 165,
     "level": "B1",
     "cat": "verbo"
@@ -15804,7 +15804,7 @@
     "nl": "de autonome regio",
     "ph": "la ko-moe-ni-DAD au-TO-no-ma",
     "ex": "Andalucía es la comunidad autónoma más poblada.",
-    "exNl": "Andalusië is de dichtstbevolkte regio.",
+    "exNl": "Andalusië is de autonome regio met de meeste inwoners.",
     "lesson": 176,
     "level": "B1",
     "cat": "geografia"
@@ -15967,10 +15967,10 @@
   {
     "id": "e1418",
     "it": "sabroso",
-    "nl": "smaakvol",
+    "nl": "smakelijk",
     "ph": "sa-BRO-so",
     "ex": "Un guiso muy sabroso.",
-    "exNl": "Een heel smaakvolle stoofpot.",
+    "exNl": "Een heel smakelijke stoofpot.",
     "lesson": 177,
     "level": "B1",
     "cat": "aggettivo"
@@ -16626,7 +16626,7 @@
     "it": "criarse",
     "nl": "opgroeien",
     "ph": "kri-AR-se",
-    "ex": "Se crió en un pueblo de Jaén.",
+    "ex": "Se crio en un pueblo de Jaén.",
     "exNl": "Hij groeide op in een dorp bij Jaén.",
     "lesson": 185,
     "level": "B1",
@@ -19229,10 +19229,10 @@
   {
     "id": "e1712",
     "it": "tener mal genio",
-    "nl": "een slecht humeur hebben",
+    "nl": "een opvliegend karakter hebben / snel kwaad worden",
     "ph": "te-NER mal CHE-njo",
     "ex": "Mi abuelo tenía mal genio.",
-    "exNl": "Mijn opa had een slecht humeur.",
+    "exNl": "Mijn opa had een opvliegend karakter.",
     "lesson": 214,
     "level": "B1",
     "cat": "espressione"
@@ -22580,7 +22580,7 @@
   },
   {
     "id": "e2013",
-    "it": "dárselo bien a alguien",
+    "it": "dársele bien a alguien",
     "nl": "goed zijn in",
     "ph": "DAR-se-lo bjen",
     "ex": "Se me dan bien los idiomas.",
@@ -24757,7 +24757,7 @@
     "nl": "de was ophangen",
     "ph": "ten-DER la RRO-pa",
     "ex": "Tiende la ropa en la terraza.",
-    "exNl": "Hang de was op het terras.",
+    "exNl": "Hang de was op het terras op.",
     "lesson": 276,
     "level": "B1",
     "cat": "espressione",
@@ -25605,7 +25605,7 @@
     "nl": "cool / tof",
     "ph": "gwai",
     "ex": "¡Qué guay tu moto!",
-    "exNl": "Wat een toffe scooter!",
+    "exNl": "Wat is je motor tof!",
     "lesson": 286,
     "level": "B1",
     "cat": "aggettivo"
@@ -26345,7 +26345,7 @@
   {
     "id": "e2350",
     "it": "con tal de",
-    "nl": "als het maar / mits",
+    "nl": "om maar te / als ... maar",
     "ph": "kon tal de",
     "ex": "Haría cualquier cosa con tal de verla.",
     "exNl": "Ik zou alles doen om haar te zien.",

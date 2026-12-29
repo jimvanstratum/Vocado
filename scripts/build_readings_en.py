@@ -45,7 +45,7 @@ At twelve they take the bus home. Ben sits next to the driver. For lunch there i
   ('Hoe gaan Ben en oma naar huis?', ['Met de bus', 'Te voet', 'Met de auto', 'Met de trein'], 0),
   ('Wat gaat Ben volgende week doen?', ['Naar het zwembad', 'Zijn oom en tante bezoeken', 'Naar de tandarts', 'Soep koken'], 1)),
 R(60, 'A1', 'A school trip to London', """
-Mrs Green is a teacher in a small village. Today her class makes a trip to London. They travel by train. In the city they visit an old castle and see the palace of the King. A police officer tells them a story about a queen.
+Mrs Green is a teacher in a small village. Today her class goes on a trip to London. They travel by train. In the city they visit an old castle and see the palace of the King. A police officer tells them a story about a queen.
 In the park they see birds, a dog and a small mouse! After lunch the children sing a song. Then they write a message to their parents: "London is great!" Well done, class!
 """,
   ('Wat is het beroep van Mrs Green?', ['Politieagent', 'Dokter', 'Lerares', 'Piloot'], 2),

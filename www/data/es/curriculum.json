@@ -825,9 +825,9 @@
     "title": "Klaar voor vertrek! 🇪🇸",
     "emoji": "✈️",
     "level": "A1",
-    "description": "Vaste uitdrukkingen voor onderweg — je bent op de helft!",
+    "description": "Vaste uitdrukkingen voor onderweg — je bent al over de helft van A1!",
     "grammar": {
-      "title": "Op de helft — goed bezig!",
+      "title": "Over de helft van A1 — goed bezig!",
       "body": "Je kent nu ruim 300 woorden. Deze uitdrukkingen hoor je overal in Spanje. ¡Buen viaje!"
     },
     "words": [
@@ -1395,7 +1395,7 @@
     "description": "Praten over je werk.",
     "grammar": {
       "title": "Zakelijke uitdrukkingen",
-      "body": "Trabajo en / trabajo como (ik werk bij / als). Tengo una reunión a las diez. Con \"usted\" tegen klanten en de baas: ¿Podría enviarme el contrato?"
+      "body": "Trabajo en / trabajo como (ik werk bij / als). Tengo una reunión a las diez. Met \"usted\" tegen klanten en de baas: ¿Podría enviarme el contrato?"
     },
     "words": [
       "e531",
@@ -1665,9 +1665,9 @@
     "title": "¡Fiesta!",
     "emoji": "☀️",
     "level": "A2",
-    "description": "Halverwege A2: de Spaanse levensstijl.",
+    "description": "Goed op weg in A2: de Spaanse levensstijl.",
     "grammar": {
-      "title": "A2 halverwege: het goede leven",
+      "title": "A2: het goede leven",
       "body": "Je kent nu ruim 600 woorden. Deze uitdrukkingen horen bij het Spaanse leven: la siesta, la sobremesa (natafelen), ir de tapas."
     },
     "words": [
@@ -1983,7 +1983,7 @@
     "description": "Hoeveelheden vragen op de markt.",
     "grammar": {
       "title": "Hoeveelheden en gewichten",
-      "body": "Un kilo de, medio kilo de, cuarto kilo de, una docena de, un litro de. ¿Me pone un kilo de naranjas? — ¿Algo más? — Nada más, gracias."
+      "body": "Un kilo de, medio kilo de, un cuarto de kilo de, una docena de, un litro de. ¿Me pone un kilo de naranjas? — ¿Algo más? — Nada más, gracias."
     },
     "words": [
       "e755",
@@ -2340,7 +2340,7 @@
     "description": "Online communiceren.",
     "grammar": {
       "title": "Technologische woordenschat",
-      "body": "Subir una foto (uploaden), bajar / descargar (downloaden), la nube (de cloud), el enlace (de link). Muchos términos ingleses se usan también: el wifi, el email."
+      "body": "Subir una foto (uploaden), bajar / descargar (downloaden), la nube (de cloud), el enlace (de link). Veel Engelse termen worden ook gebruikt: el wifi, el email."
     },
     "words": [
       "e891",
@@ -2838,7 +2838,7 @@
   },
   {
     "id": 136,
-    "title": "Op restaurant",
+    "title": "Uit eten",
     "emoji": "🍽️",
     "level": "B1",
     "description": "Beleefd bestellen en betalen.",
@@ -2907,7 +2907,7 @@
     "description": "Onderweg met de auto en het openbaar vervoer.",
     "grammar": {
       "title": "Vervoer en richting",
-      "body": "Gire en la rotonda (neem de rotonde), coja la autopista, adelante con cuidado (haal voorzichtig in). Despacio (langzaam)."
+      "body": "Gire en la rotonda (sla af op de rotonde), coja la autopista, adelante con cuidado (haal voorzichtig in). Despacio (langzaam)."
     },
     "words": [
       "e1107",
@@ -4209,7 +4209,7 @@
     "description": "De verleden tijd van de subjuntivo.",
     "grammar": {
       "title": "Imperfecto de subjuntivo",
-      "body": "Vorming: indefinido ellos (hablaron) → stam hablar- + -ra: hablara, hablaras, hablara, habláramos, hablarais, hablaran. Ook -se is mogelijk (hablase). Gebruik na verleden hoofdzin: Quería que vinieras."
+      "body": "Vorming: indefinido ellos (hablaron) → stam habla- + -ra: hablara, hablaras, hablara, habláramos, hablarais, hablaran. Ook -se is mogelijk (hablase). Gebruik na verleden hoofdzin: Quería que vinieras."
     },
     "words": [
       "e1603",
@@ -5048,7 +5048,7 @@
     "level": "B1",
     "description": "De passieve vorm met ser en se.",
     "grammar": {
-      "title": "Passiva met ser en pasiva refleja",
+      "title": "Passief met ser en pasiva refleja",
       "body": "Ser + participio: La ley fue aprobada por el Parlamento. Pasiva refleja (vaker): Se aprobó la ley. Se eligen los diputados cada cuatro años. Herkenning volstaat op B1."
     },
     "words": [

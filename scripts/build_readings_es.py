@@ -12,7 +12,7 @@ R(10, 'A1', 'Me llamo Carlos', """
 ¡Hola! Me llamo Carlos y tengo treinta años. Soy español, de Sevilla. Vivo en una casa pequeña con mi mujer Laura y nuestro hijo Pablo. Pablo tiene cuatro años.
 Por la mañana tomo un café con leche y como pan con tomate. Al mediodía comemos en casa. Por la noche vamos al restaurante con los amigos. ¡Buenas noches y buen provecho!
 """,
-  ('Waar woont Carlos?', ['In Madrid', 'In Sevilla', 'In Barcelona', 'In Valencia'], 1),
+  ('Waar komt Carlos vandaan?', ['In Madrid', 'In Sevilla', 'In Barcelona', 'In Valencia'], 1),
   ('Hoe oud is Pablo?', ['Drie jaar', 'Vier jaar', 'Dertig jaar', 'Veertien jaar'], 1),
   ("Wat eet Carlos 's ochtends?", ['Paella', 'Tortilla', 'Brood met tomaat', 'Fruit'], 2)),
 R(20, 'A1', 'Un sábado en Madrid', """
@@ -85,7 +85,7 @@ El sábado invité a mis amigos a ver una película. Por desgracia, Carlos tuvo 
 R(110, 'A2', 'La fiesta de cumpleaños', """
 El sábado pasado celebramos el cumpleaños de mi abuela: ¡ochenta años! Lo organizamos todo en secreto. Mi tío reservó un restaurante de cocina gallega, con marisco fresco.
 Saqué dinero del cajero para el regalo: un viaje a Sevilla. Cuando llegó, la abuela llevaba el pelo recién arreglado y gafas nuevas. "¡Felicidades!", gritamos todos juntos.
-Solo hubo un problema: el horno del restaurante tenía una avería y la tarta llegó tarde. Pero la abuela se rio y dijo: "¡Salud, y que cumplas muchos más!"
+Solo hubo un problema: el horno del restaurante tenía una avería y la tarta llegó tarde. Pero la abuela se rio y dijo: "¡Salud, y que cumpla muchos más!"
 """,
   ('Hoe oud wordt de oma?', ['Zeventig', 'Vijfenzeventig', 'Tachtig', 'Negentig'], 2),
   ('Wat is het cadeau?', ['Een bril', 'Een reis naar Sevilla', 'Een taart', 'Een boek'], 1),
@@ -212,7 +212,7 @@ Entonces decidí ser sincero. Le pedí disculpas, le expliqué lo ocurrido sin e
   ('Waarom kreeg hij toch de baan?', ['Hij had de beste opleiding', 'Hij kende de directeur', 'Hij toonde dat hij eerlijk problemen kan oplossen', 'Niemand anders had gesolliciteerd'], 2)),
 R(270, 'B1', 'Una noche en urgencias', """
 Era medianoche cuando mi hijo pequeño empezó a tener fiebre muy alta. Le di un jarabe, pero no bajaba, y cuando vi que respiraba con dificultad, no lo pensé más: cogimos el coche y fuimos a urgencias.
-En la sala de espera había mucha gente. Una enfermera nos atendió enseguida: le tomó la temperatura, le midió el oxígeno y nos dijo con calma que no nos preocupáramos, que lo verían pronto. Media hora después, una médica joven lo examinó. "Respire hondo, campeón", le decía, y mi hijo, asustado, obedecía. Le hicieron una radiografía y un análisis de sangre.
+En la sala de espera había mucha gente. Una enfermera nos atendió enseguida: le tomó la temperatura, le midió el oxígeno y nos dijo con calma que no nos preocupáramos, que lo verían pronto. Media hora después, una médica joven lo examinó. "Respira hondo, campeón", le decía, y mi hijo, asustado, obedecía. Le hicieron una radiografía y un análisis de sangre.
 El diagnóstico fue una infección respiratoria. Nos recetaron un antibiótico y nos explicaron la dosis exacta. A las cuatro de la mañana ya estábamos en casa. Al día siguiente, agotada pero aliviada, pensé en todas las personas que trabajan de noche para que los demás podamos dormir tranquilos. No se lo agradecemos lo suficiente.
 """,
   ('Waarom ging de moeder naar de spoedeisende hulp?', ['Het kind had buikpijn', 'De koorts daalde niet en het kind ademde moeilijk', 'Het kind was gevallen', 'De apotheek was dicht'], 1),
@@ -228,7 +228,7 @@ El sábado, cuando mi hermana entró y gritamos "¡Sorpresa!", ella se echó a r
   ('Hoe reageerde de zus uiteindelijk?', ['Ze was boos', 'Ze vertrok vroeg', 'Ze lachte en zei dat doen alsof het beste cadeau was', 'Ze wilde het feest afzeggen'], 2)),
 R(290, 'B1', 'Lo que aprendí hablando por teléfono', """
 Cuando empecé a trabajar en atención al cliente, lo que más miedo me daba era el teléfono. Entender a alguien sin verle la cara, con ruido de fondo y a veces con acento andaluz o argentino, me parecía imposible. Las primeras semanas pedía que me repitieran todo y colgaba agotado.
-Mi compañera Rosa, que lleva veinte años en el puesto, me dio tres consejos. Primero: no tengas miedo de decir "¿me lo puede repetir, por favor?". Segundo: resume lo que has entendido antes de actuar. Tercero: cuando un cliente está enfadado, no es contigo; va al grano, pide disculpas y ofrece una solución.
+Mi compañera Rosa, que lleva veinte años en el puesto, me dio tres consejos. Primero: no tengas miedo de decir "¿me lo puede repetir, por favor?". Segundo: resume lo que has entendido antes de actuar. Tercero: cuando un cliente está enfadado, no es contigo; ve al grano, pide disculpas y ofrece una solución.
 Hoy ya no me tiembla la voz cuando suena el teléfono. Incluso he aprendido a reconocer las expresiones de cada región: en Canarias dicen "guagua" para el autobús y en Argentina "vos" en lugar de "tú". Rosa tenía razón: hablar bien por teléfono no es cuestión de oído, sino de paciencia. Y, como dice el refrán, la práctica hace al maestro.
 """,
   ('Wat vond de schrijver aanvankelijk het moeilijkst?', ['De computer', 'Mensen verstaan aan de telefoon zonder gezicht, met lawaai en accenten', 'De werktijden', 'Zijn collega Rosa'], 1),

@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.79",
+    "date": "2026-12-29",
+    "title": "Inhoud nagelopen en teller hersteld",
+    "items": [
+      "Alle woorden, voorbeeldzinnen, grammatica-uitleg en leesteksten in de drie talen zijn nagelezen. Bij een aantal Italiaanse zinnen stond de vertaling van een heel andere zin, zoals 'De slaapkamer is op de eerste verdieping' bij een zin over een hotelkamer. Ruim 180 fouten zijn hersteld: verkeerde vertalingen, taalfouten en onjuiste uitleg.",
+      "Aan het eind van een les of herhaling stond de teller op één te weinig (8/9). Die loopt nu door tot het einde."
+    ]
+  },
+  {
     "version": "1.78",
     "date": "2026-12-13",
     "title": "Zinnen beter te verstaan bij het dictee",

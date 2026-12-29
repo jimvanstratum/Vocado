@@ -33,7 +33,7 @@ Her advice to young people is simple: stay curious, do your own experiment, and 
   ('Wat liet de röntgenfoto zien?', ['Dat haar pols gebroken was', 'Dat er niets gebroken was', 'Dat ze geopereerd moest worden', 'Dat ze een week moest blijven'], 1),
   ('Waarvoor dient een microscoop volgens Amira?', ['Om heel kleine dingen te bekijken', 'Om naar de sterren te kijken', 'Om de zwaartekracht te meten', 'Om foto\'s van de maan te maken'], 0)),
 R(280, 'B1', 'The big weekend', """
-Next Saturday is Grandad's eightieth birthday, and the whole family is planning a surprise party in his garden. There is only one problem: the garden looks terrible.
+Last Saturday was Grandad's eightieth birthday, and the whole family planned a surprise party in his garden. There was only one problem: the garden looked terrible.
 So on Friday everyone got to work. Dad mowed the lawn and cut the hedge, while Aunt Carol swept the path and mended the old deckchair. My brother Jack found a leak in the hosepipe. "It keeps dripping," he said, "and the shed door won't close." Luckily, our neighbour is a handyman, and he lent us his toolbox.
 Mum had her hair cut in the morning and spent the afternoon in the kitchen. She chopped vegetables, stirred a huge pan of soup and let it simmer on a low heat. I did the washing-up, twice, and helped to decorate the garden.
 On Saturday we threw the party. Thirty guests turned up, some of them in fancy dress. Grandad gave a short speech and blew out the candles. "The garden has never looked so tidy," he said. "You should throw a party every week!"

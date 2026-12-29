@@ -589,7 +589,7 @@
     "milestone": 160,
     "level": "B1",
     "title": "Una vita sana",
-    "text": "Da quando lavoro da casa, mi muovo meno e mangio peggio. Il medico me lo ha detto chiaramente: \"Il suo corpo ha bisogno di esercizio, non di pillole.\" Così ho deciso di cambiare abitudini.\nOgni mattina faccio una corsa di mezz'ora nel parco. All'inizio le gambe mi facevano male e il fiato era corto, ma dopo tre settimane mi sento più forte. A pranzo preparo qualcosa di semplice: verdure, un uovo, un pezzo di pane integrale. Il cioccolato lo mangio solo la domenica.\nAnche l'ambiente ne guadagna: vado al lavoro in bicicletta invece che in macchina e compro frutta e verdura al mercato, senza plastica. Lo spreco di cibo è diminuito perché faccio la lista della spesa.\nNon sono ancora un atleta, ma dormo meglio e ho più energia. Il peso? È sceso di quattro chili.",
+    "text": "Da quando lavoro da casa, mi muovo meno e mangio peggio. Il medico me lo ha detto chiaramente: \"Il suo corpo ha bisogno di esercizio, non di pillole.\" Così ho deciso di cambiare abitudini.\nOgni mattina faccio una corsa di mezz'ora nel parco. All'inizio le gambe mi facevano male e il fiato era corto, ma dopo tre settimane mi sento più forte. A pranzo preparo qualcosa di semplice: verdure, un uovo, un pezzo di pane integrale. Il cioccolato lo mangio solo la domenica.\nAnche l'ambiente ne guadagna: faccio la spesa in bicicletta invece che in macchina e compro frutta e verdura al mercato, senza plastica. Lo spreco di cibo è diminuito perché faccio la lista della spesa.\nNon sono ancora un atleta, ma dormo meglio e ho più energia. Il peso? È sceso di quattro chili.",
     "questions": [
       {
         "q": "Wat zei de dokter?",
@@ -994,7 +994,7 @@
       {
         "q": "Wat is het voorstel van Andrea?",
         "options": [
-          "Vijf procent, mits levering vóór de vijftiende",
+          "Vijf procent, mits levering uiterlijk de vijftiende",
           "Geen verhoging",
           "Tien procent zonder voorwaarden",
           "Een andere leverancier"
@@ -1112,7 +1112,7 @@
         "q": "Wat belooft mevrouw Ricci?",
         "options": [
           "Een nieuwe koelkast volgende maand",
-          "Een technicus vóór morgen en een terugbetaling",
+          "Uiterlijk morgen een technicus en een terugbetaling",
           "Niets",
           "Een korting op een volgende aankoop"
         ],

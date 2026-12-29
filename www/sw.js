@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocado-20261213-0759';
+const CACHE_NAME = 'vocado-20261229-1608';
 const ASSETS = [
   './',
   './index.html',
