@@ -869,11 +869,19 @@ function startErrorRetry() {
 }
 
 // ─── OEFENING RENDEREN ────────────────────────────────────────────────────────
+// v1.80: in de herhaling telt de teller woorden, net als het getal op het startscherm en het label '4 woorden'.
+// De extra groepsoefening (koppelen, sorteren) herhaalt dezelfde woorden en telt daarom niet als stap.
+function progressCounts() {
+  if (!isReviewMode || isMilestoneMode) return { done: exerciseIndex, total: exerciseQueue.length };
+  const single = e => !!e.word;
+  return { done: exerciseQueue.slice(0, exerciseIndex).filter(single).length, total: exerciseQueue.filter(single).length };
+}
+
 function updateProgress() {
-  const total = exerciseQueue.length;
-  const pct   = total > 0 ? Math.round(exerciseIndex / total * 100) : 0;
+  const { done, total } = progressCounts();
+  const pct   = total > 0 ? Math.round(done / total * 100) : 0;
   getProgressBar().style.width  = pct + '%';
-  getProgressText().textContent = `${exerciseIndex}/${total}`;
+  getProgressText().textContent = `${done}/${total}`;
   setRunner(pct);   // v1.64: mascotte loopt mee op de balk (speelse modus)
   // Toon terug-knop zodra er een vorige oefening is
   const backBtn = $id('ex-back-btn');
@@ -1089,7 +1097,7 @@ function showReviewComplete() {
       <div class="lc-stats">
         <div class="lc-stat"><div class="lc-stat-val">+${sessionXP}</div><div class="lc-stat-label">XP verdiend</div></div>
         <div class="lc-stat"><div class="lc-stat-val">${accuracy}%</div><div class="lc-stat-label">Nauwkeurig</div></div>
-        <div class="lc-stat"><div class="lc-stat-val">${sessionTotal}</div><div class="lc-stat-label">Herhaald</div></div>
+        <div class="lc-stat"><div class="lc-stat-val">${progressCounts().total}</div><div class="lc-stat-label">Herhaald</div></div>
       </div>
       ${errorsHtml}
       <div class="lc-grammar-recap">

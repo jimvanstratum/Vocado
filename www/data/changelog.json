@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.80",
+    "date": "2026-12-30",
+    "title": "Teller van de herhaling klopt",
+    "items": [
+      "Dagelijkse herhaling: de teller telde een oefening meer dan het aantal woorden (4 woorden, maar 0/5). Hij telt nu de woorden, net als het getal op het startscherm. De oefening waarin je dezelfde woorden nog eens koppelt of sorteert, telt niet als extra stap."
+    ]
+  },
+  {
     "version": "1.79",
     "date": "2026-12-29",
     "title": "Inhoud nagelopen en teller hersteld",
