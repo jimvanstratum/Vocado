@@ -3,12 +3,12 @@
  * Sprint 10: segment-locking, thema, XP-migratie, vorige-knop fix.
  */
 
-import { initAudio, setTTSRate, stopSpeech, stopPhrases, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=29';
+import { initAudio, setTTSRate, stopSpeech, stopPhrases, speak, listVoices, isGenderMissing, studioInfo } from './audio.js?v=30';
 import { initFx, feedback, playSound, haptic, hapticsSupported, resetFxStreak } from './fx.js?v=7';
 import { isWordSeen, isWordLearned, getDueWordIds, getLearnedPercent, isWordDue, snoozeWordUntilTomorrow, migrateWordIds } from './srs.js?v=22';
 import { ID_MAP } from './idmap.js?v=1';
 import { getProgress, addXP, completeLesson, isLessonCompleted, isLessonSkipped, skipLesson, getSkippedCount, getStreak, updateStreak, getAccuracy, getAchievements, checkAchievements, resetProgress, addTodayXP, getTodayXP, passMilestone, isMilestonePassed, skipMilestone, isMilestoneSkipped, unpassMilestone, migrateOldSkipped, cleanupSkippedCompleted, migrateXPToV10, migrateToV14, savePartialLesson, getPartialLesson, clearPartialLesson, migratePartialLessonsV144 } from './progress.js?v=21';
-import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderDictate, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=43';
+import { buildExerciseQueue, renderLessonIntro, renderFlashcard, renderMultipleChoice, renderListenChoose, renderListenType, renderTypeExercise, renderWordOrder, renderSentenceChoice, renderFillBlankMC, renderFillBlankType, renderMatching, renderFindError, renderSentenceDictation, renderCategorySort, renderConjugation, renderReading, renderDictate, renderGrammarCard, cancelAdvanceTimer } from './exercises.js?v=44';
 import { getSettings, saveSettings, isPlacementDone, markPlacementDone, migrateSettingsV10, getName, setName } from './settings.js?v=26';
 import { initPlayful, isPlayful, setPlayful, renderBuddy, sceneHTML, playScene, setRunner, resetCombo, mascotSVG } from './mascot.js?v=9';
 import { LANGS, getLang, setActiveLangCode, hasChosenLang } from './lang.js?v=4';
@@ -869,19 +869,23 @@ function startErrorRetry() {
 }
 
 // ─── OEFENING RENDEREN ────────────────────────────────────────────────────────
-// v1.80: in de herhaling telt de teller woorden, net als het getal op het startscherm en het label '4 woorden'.
-// De extra groepsoefening (koppelen, sorteren) herhaalt dezelfde woorden en telt daarom niet als stap.
+// v1.80/v1.81: in de herhaling telt de teller woorden, net als het getal op het startscherm en het label
+// '4 woorden'. De extra groepsoefening (koppelen, sorteren) herhaalt dezelfde woorden: tijdens die oefening
+// staat er 'extra' in plaats van een getal. De balk volgt alle oefeningen en is dus pas vol als alles klaar is.
 function progressCounts() {
-  if (!isReviewMode || isMilestoneMode) return { done: exerciseIndex, total: exerciseQueue.length };
+  if (!isReviewMode || isMilestoneMode) return { done: exerciseIndex, total: exerciseQueue.length, extra: false };
   const single = e => !!e.word;
-  return { done: exerciseQueue.slice(0, exerciseIndex).filter(single).length, total: exerciseQueue.filter(single).length };
+  const cur = exerciseQueue[exerciseIndex];
+  return { done: exerciseQueue.slice(0, exerciseIndex).filter(single).length, total: exerciseQueue.filter(single).length,
+           extra: !!cur && !single(cur) };
 }
 
 function updateProgress() {
-  const { done, total } = progressCounts();
-  const pct   = total > 0 ? Math.round(done / total * 100) : 0;
+  const { done, total, extra } = progressCounts();
+  const all   = exerciseQueue.length;
+  const pct   = all > 0 ? Math.round(exerciseIndex / all * 100) : 0;
   getProgressBar().style.width  = pct + '%';
-  getProgressText().textContent = `${done}/${total}`;
+  getProgressText().textContent = extra ? 'extra' : `${done}/${total}`;
   setRunner(pct);   // v1.64: mascotte loopt mee op de balk (speelse modus)
   // Toon terug-knop zodra er een vorige oefening is
   const backBtn = $id('ex-back-btn');

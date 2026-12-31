@@ -5,7 +5,7 @@
  * dictate-word, dictate-sentence, dictate-translate (v1.76): zeggen via het microfoontje van het toetsenbord
  */
 
-import { speak, speakPhrases, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=29';
+import { speak, speakPhrases, stopSpeech, isTTSAvailable, getTTSRate } from './audio.js?v=30';
 import { updateWordState, qualityFromResult } from './srs.js?v=22';
 import { recordAnswer } from './progress.js?v=21';
 import { introMascot, wordEmoji } from './mascot.js?v=9';

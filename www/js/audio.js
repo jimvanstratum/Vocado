@@ -24,6 +24,8 @@ let _genderMissing = false;   // gevraagd geslacht niet gevonden op dit toestel
 // De ingestelde snelheid wordt met deze factor vermenigvuldigd: 'Normaal' (1.0) klinkt voor een leerder te snel.
 // Tot v1.62 bereikte de instelling de oefeningen niet en was de snelheid altijd 0.85; v1.62–v1.64 spraken op 1.0.
 const RATE_BASE = 0.9;
+const SLOW_RATE = 0.53;   // 🐢 Langzaam: ruim een derde trager dan het gewone zinsdictee (0,85)
+const SLOW_MIN  = 0.3;    // ondergrens voor 🐢; gewoon voorlezen houdt 0,5
 
 const norm = l => (l || '').replace('_', '-').toLowerCase();
 
@@ -233,7 +235,7 @@ export function speak(text, overrideRate) {
 }
 
 /** Spreek uit met de stem van het toestel (Web Speech API). */
-function deviceSpeak(text, overrideRate) {
+function deviceSpeak(text, overrideRate, minRate = 0.5) {
   if (!('speechSynthesis' in window) || !text) return;
   const synth = window.speechSynthesis;
   const rate = overrideRate ?? _globalRate;
@@ -242,7 +244,7 @@ function deviceSpeak(text, overrideRate) {
 
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = code;
-  utter.rate = Math.max(0.5, Math.min(1.6, rate * RATE_BASE));
+  utter.rate = Math.max(minRate, Math.min(1.6, rate * RATE_BASE));
   utter.pitch = 1;
   utter.volume = 1;
   if (voice) utter.voice = voice;
@@ -332,16 +334,24 @@ export function splitPhrases(text) {
  */
 export function speakPhrases(text, rate) {
   if (!text) return;
-  const r = rate ?? Math.max(0.5, _globalRate * 0.7);
+  // v1.81: 0,53 × de instelling (was 0,7) en een lagere ondergrens. Met de instelling op Langzaam kwamen
+  // 🔊 en 🐢 allebei op de ondergrens van 0,5 uit en klonken ze even snel.
+  const r = rate ?? _globalRate * SLOW_RATE;
   const parts = splitPhrases(text);
-  if (!('speechSynthesis' in window) || parts.length < 2 || studioClipUrl(text)) { speak(text, r); return; }
+  if (!('speechSynthesis' in window) || parts.length < 2 || studioClipUrl(text)) {
+    if (studioClipUrl(text)) { speak(text, r); return; }
+    _chainId++;
+    if (_clipEl) { try { _clipEl.pause(); } catch (e) {} }
+    deviceSpeak(text, r, SLOW_MIN);
+    return;
+  }
   if (_clipEl) { try { _clipEl.pause(); } catch (e) {} }
   const id = ++_chainId;         // breekt een eerdere reeks af
   _chainActive = id;
   // Intonatie: een stukje zonder leesteken spreekt de stem uit als een afgeronde zin (toon omlaag). Met een
   // komma erachter houdt de stem de toon vast, zoals midden in een zin; alleen het laatste stukje sluit af.
   const say = k => (k < parts.length - 1 && !/[,;:!?…]$/.test(parts[k]) ? parts[k] + ',' : parts[k]);
-  deviceSpeak(say(0), r);        // altijd de toestelstem: een opname van een los stukje meldt geen einde
+  deviceSpeak(say(0), r, SLOW_MIN);        // altijd de toestelstem: een opname van een los stukje meldt geen einde
   let i = 0;
   const next = () => {
     clearTimeout(_chainTimer);
@@ -350,7 +360,7 @@ export function speakPhrases(text, rate) {
     if (i >= parts.length) { _chainActive = 0; return; }
     _chainTimer = setTimeout(() => {
       if (id !== _chainId) return;
-      deviceSpeak(say(i), r);
+      deviceSpeak(say(i), r, SLOW_MIN);
       watch();
     }, 350);
   };
