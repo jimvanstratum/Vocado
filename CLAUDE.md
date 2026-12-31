@@ -58,7 +58,7 @@ De doelgroep is Nederlandssprekend. Alle UI-tekst is in het Nederlands.
 
 - Versiestring in `www/index.html`: `Vocado · v1.XX · Italiaans · N lessen · M woorden`
 - Cache buster: `import './js/app.js?v=N';` — verhoog N bij elke release
-- Huidige versie: **v1.81**, cache buster **?v=76**
+- Huidige versie: **v1.82**, cache buster **?v=77**
 
 ### Build & deploy
 
@@ -134,7 +134,7 @@ Array van woord-objecten:
 
 ---
 
-## Huidige staat (v1.81)
+## Huidige staat (v1.82)
 
 ### Inhoud
 - **300 lessen**: A1 = lessen 1–60, A2 = lessen 61–120, B1 = lessen 121–300
@@ -277,6 +277,7 @@ Controleer deze lijst vóór je een feature voorstelt — stel niets voor dat er
 | v1.42b | Fix: buildCategoryGroups geëxporteerd voor category-sort |
 | v1.42c | Fix terug-knop: meta-kaarten in history opgeslagen zodat de lock altijd werkt |
 | v1.43 | Sprint 7: 60 extra B1-woorden (B1 = 1500, CEFR-doel gehaald) + CLAUDE.md bijgewerkt |
+| v1.82 | **Teller in de les telt vragen**: introductie- en grammaticakaart tellen niet mee in `progressCounts()`, zodat de teller (37/37) gelijk is aan 'Correct x/37' op het afsluitscherm (was 39/39 naast 28/37). De balk volgt nog steeds alle kaarten |
 | v1.81 | **Herhaling**: de balk volgt weer alle oefeningen (pas vol als alles klaar is); de teller telt woorden en toont 'extra' tijdens de groepsoefening (v1.80 liet daar 8/8 met een volle balk zien terwijl er nog een oefening kwam). **🐢 Langzaam echt langzamer**: 0,53 × de instelling met ondergrens 0,3 (`SLOW_RATE`, `SLOW_MIN` in audio.js; was 0,7 met ondergrens 0,5, waardoor 🔊 en 🐢 met de instelling op Langzaam allebei op 0,5 uitkwamen). 🔊 is ongewijzigd. Nog steeds niet in de changelog |
 | v1.80 | **Teller in de herhaling telt woorden** (`progressCounts()` in app.js): in de dagelijkse herhaling en de foute-woorden-ronde telt alleen een oefening met één woord als stap; de extra groepsoefening (koppelen, sorteren) niet. Zo is de teller gelijk aan het getal op het startscherm en het label 'N woorden'; 'Herhaald' op het afsluitscherm toont hetzelfde aantal. Lessen en toetslessen tellen oefeningen, zoals voorheen |
 | v1.79 | **Inhoud nagelopen** (aanleiding: bij 'Vorrei una camera per due notti' stond de vertaling van een andere zin): twaalf subagents hebben alle woorden met voorbeeldzinnen, de grammatica-uitleg en de leesteksten van de drie talen regel voor regel gelezen; de bevindingen zijn nagelopen en verwerkt: 101 in de woordenlijsten (it 72, es 23, en 6) en ruim 80 in grammatica en leesteksten (it 58, es 13, en 13). Spaans en Engels ook in de generators en leestekstscripts aangepast, Italiaanse leesteksten ook in `build_readings.py`; de Italiaanse woordenlijst en het Italiaanse curriculum hebben geen bron meer dan de JSON. Niet door een moedertaalspreker gecontroleerd. Les 136 heet in alle talen 'Uit eten' (was 'Op restaurant'). **Teller** op het afsluitscherm loopt door tot N/N (`renderExercise` roept `updateProgress()` aan vóór het afsluitscherm) |

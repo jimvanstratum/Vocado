@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.82",
+    "date": "2026-12-31",
+    "title": "Teller van de les gelijk aan de uitslag",
+    "items": [
+      "De teller in een les telt alleen nog de vragen. De kaart met de nieuwe woorden en de uitleg van de grammatica tellen niet meer mee, zodat de teller (37/37) gelijk is aan het aantal vragen in de uitslag (28/37)."
+    ]
+  },
+  {
     "version": "1.81",
     "date": "2026-12-31",
     "title": "Voortgangsbalk van de herhaling duidelijker",

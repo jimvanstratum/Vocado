@@ -873,11 +873,14 @@ function startErrorRetry() {
 // '4 woorden'. De extra groepsoefening (koppelen, sorteren) herhaalt dezelfde woorden: tijdens die oefening
 // staat er 'extra' in plaats van een getal. De balk volgt alle oefeningen en is dus pas vol als alles klaar is.
 function progressCounts() {
-  if (!isReviewMode || isMilestoneMode) return { done: exerciseIndex, total: exerciseQueue.length, extra: false };
-  const single = e => !!e.word;
+  // v1.82: de uitlegkaarten (introductie, grammatica) zijn geen vragen en tellen niet mee, zodat de teller
+  // gelijk is aan 'Correct x/N' op het afsluitscherm
+  const meta   = e => e.type === 'intro' || e.type === 'grammar';
+  const review = isReviewMode && !isMilestoneMode;
+  const counts = e => !meta(e) && (!review || !!e.word);
   const cur = exerciseQueue[exerciseIndex];
-  return { done: exerciseQueue.slice(0, exerciseIndex).filter(single).length, total: exerciseQueue.filter(single).length,
-           extra: !!cur && !single(cur) };
+  return { done: exerciseQueue.slice(0, exerciseIndex).filter(counts).length, total: exerciseQueue.filter(counts).length,
+           extra: review && !!cur && !counts(cur) };
 }
 
 function updateProgress() {
